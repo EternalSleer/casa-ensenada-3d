@@ -3,7 +3,7 @@
 // Todo lleva estampadas las semanas en que está ahí, como la casa. Coordenadas de Casa Ensenada (plano -> mundo con CX, CZ).
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { V, stamp, merge, addMesh, worldUV, canopy, DM } from './world.js';
+import { V, stamp, fall, merge, addMesh, worldUV, canopy, DM } from './world.js';
 
 const rb = (w, h, d, r, x = 0, y = 0, z = 0, seg = 3) => {
   const g = new RoundedBoxGeometry(w, h, d, seg, Math.max(0.002, Math.min(r, w / 2 - 1e-3, h / 2 - 1e-3, d / 2 - 1e-3)));
@@ -28,15 +28,17 @@ export function buildStage(R) {
   const drawn = {}, real = {};
   // `piece` coloca geometrías en el mundo, les da UV en metros y manda las formas limpias a `drawn` (lámina 06)
   // y los accesorios finos a `real` (para que la lámina 06 no se sature).
-  const piece = (bucket, list, x, y, z, ry, week, out = 0) => {
+  // cada pieza cae 25 cm a su lugar; las plantas (elemento [mat, g, fino, pie]) crecen desde su pie. abs: la semana ya es la real
+  const piece = (bucket, list, x, y, z, ry, week, out = 0, abs = false) => {
     // el calendario de obra se alargó: los muebles se reparten de 34 a 39.5 (las semanas escritas abajo son las originales)
-    const RW = (w) => (w < 30 ? w : 34 + (w - 30.5) * (5.5 / 9));
+    const RW = (w) => (abs || w < 30 ? w : 34 + (w - 30.5) * (5.5 / 9));
     week = RW(week); out = out ? RW(out) : 0;
     const m = new THREE.Matrix4().makeRotationY(ry).setPosition(x, y, z);
-    for (const [mat, g, realOnlyItem] of list) {
+    for (const [mat, g, realOnlyItem, foot] of list) {
       g.applyMatrix4(m);
       if (mat !== 'art') worldUV(g);
       stamp(g, week, out);
+      if (foot) fall(g, -1, 0.3, V(...foot).applyMatrix4(m).toArray()); else fall(g, mat === 'rugM' ? 0.1 : 0.25, 0.3);
       const target = realOnlyItem ? real : bucket;
       (target[mat] || (target[mat] = [])).push(g);
     }
@@ -69,53 +71,52 @@ export function buildStage(R) {
   };
   const plant = (h, r, big) => [
     ['terracotta', lathe([[0, 0], [r, 0], [r * 1.25, h], [0, h]], 0, 0, 0)],
-    ['bark', merge([tube(V(0, h, 0), V(0.05, h + 0.8, 0.03), 0.03, 6), tube(V(0.05, h + 0.8, 0.03), V(0.3, h + 1.2, 0.1), 0.02, 5)]), true],
-    ['olive', canopy([[0.08, h + 1.35, 0.02, big, big * 0.7, big * 0.9, 70]], 0.04, 0.08), true],
+    ['bark', merge([tube(V(0, h, 0), V(0.05, h + 0.8, 0.03), 0.03, 6), tube(V(0.05, h + 0.8, 0.03), V(0.3, h + 1.2, 0.1), 0.02, 5)]), true, [0, h, 0]],
+    ['olive', canopy([[0.08, h + 1.35, 0.02, big, big * 0.7, big * 0.9, 70]], 0.04, 0.08), true, [0, h, 0]],
   ];
 
   // ================================================================ TERRAZA (base F2 = 5.60), semanas 30.5 a 32
   {
-    const y0 = F2 + 0.006;
+    const y0 = F2 + 0.041;
     [4.28, 5.81].forEach((yy, i) => {
       const [x, z] = at(11.08, yy);
       const L = [['teak', rb(0.74, 0.065, 1.96, 0.02, 0, 0.29, 0)], ['sofa', rb(0.68, 0.095, 1.32, 0.04, 0, 0.37, 0.2)]];
       const back = rb(0.68, 0.095, 0.62, 0.04); back.rotateX(0.72); back.translate(0, 0.58, -0.72); L.push(['sofa', back]);
       for (const sx of [-0.31, 0.31]) for (const sz of [-0.84, 0.84]) L.push(['teak', cyl(0.024, 0.03, 0.27, sx, 0, sz, 8), true]);
-      piece(drawn, L, x, y0, z, 0, 30.5 + i * 0.3);
+      piece(drawn, L, x, y0, z, 0, 33.62 + i * 0.14, 0, true);
     });
     {
       const [x, z] = at(3.01, 10.17);
       const T = [['teak', rb(1.3, 0.05, 0.85, 0.02, 0, 0.74, 0)]];
       for (const sx of [-0.5, 0.5]) for (const sz of [-0.3, 0.3]) T.push(['teak', cyl(0.05, 0.05, 0.72, sx, 0, sz, 8), true]);
-      piece(drawn, T, x, y0, z, 0, 31.1);
+      piece(drawn, T, x, y0, z, 0, 32.88, 0, true);
       [[0, -0.8, 0], [0, 0.8, Math.PI], [-0.95, 0, Math.PI / 2], [0.95, 0, -Math.PI / 2]].forEach(([dx, dz, ry], i) => {
-        piece(drawn, sideChair('teak'), x + dx, y0, z + dz, ry, 31.3 + i * 0.1);
+        piece(drawn, sideChair('teak'), x + dx, y0, z + dz, ry, 32.96 + i * 0.05, 0, true);
       });
     }
-    { const [x, z] = at(10.9, 9.0); piece(real, plant(0.45, 0.22, 0.6), x, y0, z, 0.3, 31.8); }
-    { const [x, z] = at(2.0, 12.6); piece(real, plant(0.5, 0.25, 0.7), x, y0, z, 0, 31.9); }
+    { const [x, z] = at(2.0, 8.4); piece(real, plant(0.45, 0.22, 0.6), x, y0, z, 0.3, 33.05, 0, true); }
+    { const [x, z] = at(2.0, 12.6); piece(real, plant(0.5, 0.25, 0.7), x, y0, z, 0, 33.12, 0, true); }
   }
 
   // ================================================================ COCINA (semanas 35 a 36.5)
   {
+    const C = (w) => 30.5 + (w - 34) * (9 / 5.5);   // inversa de RW: estas semanas son las reales (cubierta, tarja y refrigerador van en detalles.js)
     const [ix, iz] = at(9.89, 5.36);
-    piece(drawn, [['oak', rb(1.15, 0.88, 1.6, 0.02, 0, 0.44, 0)], ['travertine', rb(1.25, 0.045, 1.7, 0.015, 0, 0.9, 0)]], ix, 0, iz, 0, 35.0);
-    piece(real, [['brass', cyl(0.014, 0.016, 0.28, 0, 0.92, 0, 10), true], ['ceramic', lathe([[0, 0], [0.11, 0], [0.14, 0.08], [0, 0.08]], -0.3, 0.925, 0.55), true]], ix, 0, iz, 0, 35.3);
+    piece(drawn, [['oak', rb(1.15, 0.88, 1.6, 0.02, 0, 0.44, 0)], ['travertine', rb(1.25, 0.045, 1.7, 0.015, 0, 0.9, 0)]], ix, 0, iz, 0, C(35.1));
+    piece(real, [['brass', cyl(0.014, 0.016, 0.28, 0, 0.92, 0, 10), true], ['ceramic', lathe([[0, 0], [0.11, 0], [0.14, 0.08], [0, 0.08]], -0.3, 0.925, 0.55), true]], ix, 0, iz, 0, C(36.3));
     [4.86, 5.42, 5.98].forEach((yy, i) => {
       const [x, z] = at(8.75, yy);
       piece(real, [
         ['walnut', tube(V(-0.12, 0, -0.12), V(-0.09, 0.62, -0.09), 0.014, 6), true], ['walnut', tube(V(0.12, 0, -0.12), V(0.09, 0.62, -0.09), 0.014, 6), true],
         ['walnut', tube(V(-0.12, 0, 0.12), V(-0.09, 0.62, 0.09), 0.014, 6), true], ['walnut', tube(V(0.12, 0, 0.12), V(0.09, 0.62, 0.09), 0.014, 6), true],
         ['walnut', cyl(0.18, 0.18, 0.025, 0, 0.6, 0, 18), true], ['leather', cyl(0.17, 0.18, 0.05, 0, 0.625, 0, 18), true],
-      ], x, 0, z, 0, 35.5 + i * 0.1);
+      ], x, 0, z, 0, C(36.3 + i * 0.1));
     });
     [4.95, 5.36, 5.77].forEach((yy) => {
       const [x, z] = at(9.55, yy);
-      piece(real, [['ink', cyl(0.003, 0.003, 0.6, 0, 1.95, 0, 5), true], ['brass', cyl(0.04, 0.06, 0.22, 0, 1.73, 0, 14), true], ['shade', cyl(0.05, 0.05, 0.02, 0, 1.72, 0, 14), true]], x, 0, z, 0, 35.9);
+      piece(real, [['ink', cyl(0.003, 0.003, 0.6, 0, 1.95, 0, 5), true], ['brass', cyl(0.04, 0.06, 0.22, 0, 1.73, 0, 14), true], ['shade', cyl(0.05, 0.05, 0.02, 0, 1.72, 0, 14), true]], x, 0, z, 0, C(36.6));
     });
     { const [x, z] = at(9.55, 5.36); lights.push({ p: V(x, 1.7, z), k: 0.85 }); }
-    const [ax, az] = at(12.08, 4.85);
-    piece(drawn, [['oak', rb(0.55, 2.2, 3.2, 0.02, 0, 1.1, 0)]], ax, 0, az, 0, 36.3);
   }
 
   // ================================================================ COMEDOR (semanas 36.2 a 37.4)

@@ -6,10 +6,15 @@
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const E = 1e-6;
 
+// el aplanado sube por franjas (world.js): el bruto que cubre sale APL semanas despues de finPl
+export const APL = 0.42;
+// llegada: mientras FH != 0, cada vertice emitido lleva aFall = (FH, FS). Solo alrededor de piezas con semana constante
+let FH = 0, FS = 0.24;
+const drop = (h, fn, s = 0.24) => { FH = h; FS = s; fn(); FH = 0; };
 export const DALA = 0.20, DALA_P = 0.10;           // peralte de la dala de cerramiento (pretiles: cadena de remate)
 export const LVP = {                               // calendario del block: inicio W0 + SP·Fhat, duración D (semanas)
   0: { W0: 6.2, SP: 3.0, D: 1.4 }, 1: { W0: 13.2, SP: 3.0, D: 1.4 }, 2: { W0: 19.6, SP: 1.6, D: 1.2 },
-  pret: { W0: 21.6, SP: 0.8, D: 0.6 }, barda: { W0: 6.8, SP: 2.6, D: 1.2 },
+  pret: { W0: 21.6, SP: 0.8, D: 0.6 }, azot: { W0: 24.6, SP: 0.6, D: 0.5 }, barda: { W0: 6.8, SP: 2.6, D: 1.2 },
 };
 // semanas de las losas (casetón, varilla, malla, cimbra de trabes). Índice = nivel de la losa (1: 2.80, 2: 5.60, 3: azotea)
 const SLABW = {
@@ -27,12 +32,12 @@ const FACES = [
   { n: [0, 0, -1], c: [[1, 0, 0], [0, 0, 0], [0, 1, 0], [1, 1, 0]] },
 ];
 const val = (f, x, y, z) => (typeof f === 'function' ? f(x, y, z) : f);
-const newAcc = (col) => { const a = { pos: [], nor: [], uv: [], wk: [], out: [] }; if (col) a.col = []; return a; };
+const newAcc = (col) => { const a = { pos: [], nor: [], uv: [], wk: [], out: [], fall: [] }; if (col) a.col = []; return a; };
 const defUV = (n, x, y, z) => (n[0] ? [z, y] : n[1] ? [x, z] : [x, y]);
 
 function vtx(A, p, n, uv, wk, out, col) {
   A.pos.push(p[0], p[1], p[2]); A.nor.push(n[0], n[1], n[2]); A.uv.push(uv[0], uv[1]);
-  A.wk.push(val(wk, p[0], p[1], p[2])); A.out.push(val(out, p[0], p[1], p[2]));
+  A.wk.push(val(wk, p[0], p[1], p[2])); A.out.push(val(out, p[0], p[1], p[2])); A.fall.push(FH, FS);
   if (A.col) A.col.push(col[0], col[1], col[2]);
 }
 // cuadrilátero: el orden se corrige solo para que la normal quede hacia n (los materiales son de una cara)
@@ -66,7 +71,7 @@ export function pbox(A, x0, y0, z0, x1, y1, z1, wk, span, out = 0, o) {
   const v = (p, n) => {
     const uv = defUV(n, p[0], p[1], p[2]);
     A.pos.push(p[0], p[1], p[2]); A.nor.push(n[0], n[1], n[2]); A.uv.push(uv[0], uv[1]);
-    A.wk.push(val(wk, p[0], base, p[2])); A.out.push(val(out, p[0], p[1], p[2])); A.pour.push(p[1] - base); A.span.push(span);
+    A.wk.push(val(wk, p[0], base, p[2])); A.out.push(val(out, p[0], p[1], p[2])); A.pour.push(p[1] - base); A.span.push(span); A.fall.push(0, 0);
   };
   const q4 = (a, b, c, d, n) => { for (const p of [a, b, c, a, c, d]) v(p, n); };
   for (let i = 0; i < xs.length - 1; i++) {
@@ -180,8 +185,8 @@ export function planObra(o) {
   const slabOf = (lvl) => slabs.find((s) => s.lvl === lvl);   // lvl de la losa: 1 (2.80), 2 (5.60), 3 (azotea)
   const pour = (lvl) => { const s = slabOf(lvl); return s ? s.weeks : () => 99; };
   const rebW = (lvl, z) => { const w = SLABW[lvl]; return w.var[0] + w.var[1] * sOf(z); };
-  const sorted = [[], [], []], castWk = [];
-  const counts = [0, 0, 0];
+  const sorted = [[], [], [], []], castWk = [];
+  const counts = [0, 0, 0, 0];
 
   // ------------------------------------------------------------ bandas
   const bands = [];
@@ -192,7 +197,7 @@ export function planObra(o) {
     const cuts = [y0, ...LV.filter((y) => y > y0 + 0.3 && y < y1 - 0.3), y1];
     for (let i = 0; i + 1 < cuts.length; i++) {
       const b = { wid: w.wid, ax: w.ax, c: w.c, lo: w.lo, hi: w.hi, yb0: cuts[i], yb: cuts[i], yt: cuts[i + 1], t: w.t, m: w.m, barda: w.barda };
-      b.lvl = lvlOfY(b.yb0);
+      b.lvl = b.yb0 > 8 ? 3 : lvlOfY(b.yb0);   // 3: pretil de azotea (sus castillos no se mezclan con los muros de la terraza)
       b.holes = w.holes.filter((h) => h[3] > b.yb + 0.01 && h[2] < b.yt - 0.01).map((h) => ({ u0: h[0], u1: h[1], y0: h[2], y1: h[3] }));
       for (const tr of T_PER) {   // una trabe del mismo eje que cubre la banda sube su arranque
         if (tr.ax !== b.ax || Math.abs(tr.c - b.c) > 0.05) continue;
@@ -200,8 +205,8 @@ export function planObra(o) {
         if (cov >= 0.9 * (b.hi - b.lo) && tr.y0 <= b.yb + 0.01 && tr.y1 > b.yb) b.yb = tr.y1;
       }
       b.bw = w.t >= 0.195 ? 0.15 : 0.12;
-      b.dalaH = b.lvl === 2 && b.yt - b.yb0 <= 1.3 ? DALA_P : DALA;
-      b.grp = b.m === 'block' || b.barda ? 'barda' : b.lvl === 2 && b.yt - b.yb0 <= 1.3 ? 'pret' : b.lvl;
+      b.dalaH = b.lvl >= 2 && b.yt - b.yb0 <= 1.3 ? DALA_P : DALA;
+      b.grp = b.m === 'block' || b.barda ? 'barda' : b.lvl === 3 ? 'azot' : b.lvl === 2 && b.yt - b.yb0 <= 1.3 ? 'pret' : b.lvl;
       const P = LVP[b.grp];
       const mid = (b.lo + b.hi) / 2, cx = b.ax === 0 ? mid : b.c, cz = b.ax === 0 ? b.c : mid;
       b.Ws = P.W0 + P.SP * Fhat(cx, cz); b.D = P.D; b.We = b.Ws + b.D;
@@ -246,7 +251,7 @@ export function planObra(o) {
     }
     return out;
   };
-  const outFn = (b) => (b.out === 'aparente' ? () => 0 : b.out === 'nogal' ? (x, y, z) => 32.02 + 0.6 * sOf(z) : (x, y, z) => finPl(b.lvl)(x, y, z) + 0.02);
+  const outFn = (b) => (b.out === 'aparente' ? () => 0 : b.out === 'nogal' ? (x, y, z) => 32.02 + 0.6 * sOf(z) : (x, y, z) => finPl(b.lvl)(x, y, z) + APL);
   const XZ = (b, u, q) => (b.ax === 0 ? [u, q] : [q, u]);   // (a lo largo, transversal) -> (x, z)
   const through = (b, x, z, tol = 0.06) => {
     const u = b.ax === 0 ? x : z, q = b.ax === 0 ? z : x;
@@ -268,7 +273,7 @@ export function planObra(o) {
 
   // ------------------------------------------------------------ nodos y castillos
   const castles = [];
-  for (let lvl = 0; lvl < 3; lvl++) {
+  for (let lvl = 0; lvl < 4; lvl++) {
     const bs = bands.filter((b) => b.lvl === lvl);
     const nodes = [];
     const add = (x, z, pri) => {
@@ -341,7 +346,7 @@ export function planObra(o) {
         c.Wr = Ws - 0.35; c.Wc = We + 0.10; c.Wk = c.Wc + 0.12; c.Wd = c.Wk + 0.45;
       }
       c.aparente = wb.length > 0 && wb.every((b) => b.out === 'aparente');
-      c.out = c.aparente ? () => 0 : (x, y, z) => finPl(lvl)(x, y, z) + 0.02;
+      c.out = c.aparente ? () => 0 : (x, y, z) => finPl(lvl)(x, y, z) + APL;
       castles.push(c);
       for (const b of new Set([...thr, ...reg])) b.castles.push(c);
       castWk.push(c.Wk);
@@ -398,12 +403,14 @@ export function planObra(o) {
     for (const f of faces) {
       if (!f.ok) continue;
       any = true;
-      if (f.n[0]) { const xa = f.n[0] > 0 ? c.x1 + 0.001 : c.x0 - 0.001 - tb; box(T, xa, c.yb, c.z0 - tb, xa + tb, topB, c.z1 + tb, c.Wc, c.Wd); }
-      else { const za = f.n[1] > 0 ? c.z1 + 0.001 : c.z0 - 0.001 - tb; box(T, c.x0, c.yb, za, c.x1, topB, za + tb, c.Wc, c.Wd); }
+      drop(0.25, () => {
+        if (f.n[0]) { const xa = f.n[0] > 0 ? c.x1 + 0.001 : c.x0 - 0.001 - tb; box(T, xa, c.yb, c.z0 - tb, xa + tb, topB, c.z1 + tb, c.Wc, c.Wd); }
+        else { const za = f.n[1] > 0 ? c.z1 + 0.001 : c.z0 - 0.001 - tb; box(T, c.x0, c.yb, za, c.x1, topB, za + tb, c.Wc, c.Wd); }
+      });
     }
     if (any) for (const k of [1 / 3, 2 / 3]) {
       const y = c.yb + (topB - c.yb) * k;
-      ring(T, cx, cz, hx + tb + 0.05, hz + tb + 0.05, y - 0.025, y + 0.025, 0.05, c.Wc, c.Wd);
+      drop(0.25, () => ring(T, cx, cz, hx + tb + 0.05, hz + tb + 0.05, y - 0.025, y + 0.025, 0.05, c.Wc, c.Wd));
     }
   }
 
@@ -519,7 +526,7 @@ export function planObra(o) {
             const qa = sg < 0 ? b.c - b.bw / 2 - 0.001 - 0.019 : b.c + b.bw / 2 + 0.001, qb = qa + 0.019;
             const cm = b.ax === 0 ? [um, b.c + sg * (b.bw / 2 + 0.1)] : [b.c + sg * (b.bw / 2 + 0.1), um];
             if (solidAt(b.lvl, cm[0], cm[1], b.yt - b.dalaH / 2)) continue;
-            bxu(acc.timber, a0, a1, yd0 - 0.05, b.yt, qa, qb, Wcd, Wkd + 0.4);
+            drop(0.25, () => bxu(acc.timber, a0, a1, yd0 - 0.05, b.yt, qa, qb, Wcd, Wkd + 0.4), 0.1);
           }
         }
         // armado: 4 varillas #3 y estribos a 0.25
@@ -640,7 +647,7 @@ export function planObra(o) {
         const n = Math.max(1, Math.round((s1 - s0) / 1.22));
         for (let k = 0; k < n; k++) {
           const a0 = s0 + ((s1 - s0) * k) / n + 0.002, a1 = s0 + ((s1 - s0) * (k + 1)) / n - 0.002, um = (a0 + a1) / 2;
-          bxu(P, a0, a1, ya, yb2, qa, qa + pt, Wf + stag(um), Wd + stag(um));
+          drop(0.3, () => bxu(P, a0, a1, ya, yb2, qa, qa + pt, Wf + stag(um), Wd + stag(um)));
         }
       }
       const qb = sg < 0 ? q0 - 0.020 - 0.10 : q1 + 0.020, qpb = b.c + sg * (b.bw / 2 + 0.06);
@@ -688,18 +695,20 @@ export function planObra(o) {
     const band = tr.id === 'T1';
     const lvl0 = tr.y0 < 2.5 ? 0 : 1;
     if (band) {
-      const oT = (x, y, z) => finPl(lvl0 === 0 ? 0 : 1)(x, y, z) + 0.02, wT = (x, y, z) => pw(x, y, z);
+      const oT = (x, y, z) => finPl(lvl0 === 0 ? 0 : 1)(x, y, z) + APL, wT = (x, y, z) => pw(x, y, z);
       if (ax === 0) pbox(acc.concPour, tr.u0, tr.y0, tr.c - hw + 0.002, tr.u1, tr.y1, tr.c + hw - 0.002, wT, 0.1, oT); else pbox(acc.concPour, tr.c - hw + 0.002, tr.y0, tr.u0, tr.c + hw - 0.002, tr.y1, tr.u1, wT, 0.1, oT);
     }
     const wc = (u) => wv.cim[0] + 0.5 * clamp((u - tr.u0) / (tr.u1 - tr.u0), 0, 1), wo = wv.cimOut;
     const ply = 0.016;
     for (let k = 0; k < nSeg; k++) {
       const a0 = tr.u0 + ((tr.u1 - tr.u0) * k) / nSeg, a1 = tr.u0 + ((tr.u1 - tr.u0) * (k + 1)) / nSeg, w = wc((a0 + a1) / 2) + 0.2;
-      bxu(acc.ply, a0, a1, tr.y0 - ply - 0.001, tr.y0 - 0.001, tr.c - hw - ply - 0.002, tr.c + hw + ply + 0.002, w, wo);
-      for (const sg of [-1, 1]) {
-        const qa = sg < 0 ? tr.c - hw - ply - 0.002 : tr.c + hw + 0.002;
-        bxu(acc.ply, a0, a1, tr.y0 - ply - 0.001, tr.y1, qa, qa + ply, w, wo);
-      }
+      drop(0.35, () => {
+        bxu(acc.ply, a0, a1, tr.y0 - ply - 0.001, tr.y0 - 0.001, tr.c - hw - ply - 0.002, tr.c + hw + ply + 0.002, w, wo);
+        for (const sg of [-1, 1]) {
+          const qa = sg < 0 ? tr.c - hw - ply - 0.002 : tr.c + hw + 0.002;
+          bxu(acc.ply, a0, a1, tr.y0 - ply - 0.001, tr.y1, qa, qa + ply, w, wo);
+        }
+      });
     }
     const np = Math.max(2, Math.round((tr.u1 - tr.u0) / 1.0) + 1);
     for (let i = 0; i < np; i++) {
@@ -739,7 +748,7 @@ export function planObra(o) {
     const OB = [];
     for (const b of bands) if (b.lvl === L - 1 && Math.abs(b.yt - y) < 0.12) OB.push(b.ax === 0 ? [b.lo, b.c - b.bw / 2, b.hi, b.c + b.bw / 2] : [b.c - b.bw / 2, b.lo, b.c + b.bw / 2, b.hi]);
     for (const t of trabes) if (t.lvl === L || (t.kind === 'T' && L === 1)) OB.push(t.ax === 0 ? [t.u0, t.c - t.w / 2, t.u1, t.c + t.w / 2] : [t.c - t.w / 2, t.u0, t.c + t.w / 2, t.u1]);
-    const wCas = (x, z) => W.cas[0] + W.cas[1] * (S(z) + 0.036 * (x - xmin) / (xmax - xmin));   // fila por fila hacia la calle, y dentro de la fila de poniente a oriente
+    const wCas = (x, z) => W.cas[0] + W.cas[1] * (0.62 * S(z) + 0.4 * (x - xmin) / (xmax - xmin));   // oleada en diagonal, de poniente-jardín a oriente-calle
 
     // ---- pasos sanitarios de los baños de arriba: ramal de 4" a media losa, WC y regadera que asoman con tapón, y bajada junto al muro oriente
     const pvc = acc.pvc || (acc.pvc = newAcc());
@@ -749,7 +758,7 @@ export function planObra(o) {
       const wk = wCas(x0, zr) - 0.04, oS = 24.6;
       rod(pvc, 0, x0, x1, yp, zr, 0.044, wk, outP(x1, y, zr), 8);
       if (Math.abs(zj - zr) > 0.02) rod(pvc, 2, Math.min(zr, zj), Math.max(zr, zj), x1, yp, 0.044, wk, outP(x1, y, zj), 8);
-      rod(pvc, 1, 0.30, yp + 0.04, x1, zj, 0.044, wk, oS, 8);                                     // bajada hasta el tubo de la cimentación
+      rod(pvc, 1, 0.30, yp + 0.04, x1, zj, 0.044, wk, 0, 8);                                      // bajada hasta el tubo de la cimentación (se queda)
       for (const [x, r] of [[xw - PLX, 0.044], [x0, 0.024]]) {
         rod(pvc, 1, yp, y + 0.50, x, zr, r, wk, oS, 8);
         box(pvc, x - r - 0.006, y + 0.47, zr - r - 0.006, x + r + 0.006, y + 0.505, zr + r + 0.006, wk, oS);   // tapón
@@ -764,7 +773,7 @@ export function planObra(o) {
     };
     const cas = (x0, z0, x1, z1) => {
       const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
-      box(CA, x0, y + 0.005, z0, x1, y + 0.20, z1, wCas(cx, cz), outP(cx, y, cz), { skip: 8 });
+      drop(0.5, () => box(CA, x0, y + 0.005, z0, x1, y + 0.20, z1, wCas(cx, cz), outP(cx, y, cz)), 0.15);   // con cara de abajo: se le ve al caer
     };
     for (let x = gx0; x < xmax; x += mod) for (let z = gz0; z < zmax; z += mod) {
       const f = [[libre(x - q, z - q, x, z), libre(x, z - q, x + q, z)], [libre(x - q, z, x, z + q), libre(x, z, x + q, z + q)]];   // f[fila en z][columna en x]

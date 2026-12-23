@@ -23,7 +23,7 @@
   // el bloque del programa: filas, la línea de hoy y un pie para el cargador
   const prog = document.getElementById('prog');
   prog.innerHTML = '<div class="rows"><div class="rowsbg"></div>' + PROG.map(([n, a, b], i) =>
-    `<div class="row"><span>${pad(i + 1)} ${n}</span><div class="trk"><i class="plan" style="left:${a / WEEKS * 100}%;width:${(b - a) / WEEKS * 100}%"><i class="done"></i></i></div></div>`).join('') +
+    `<button type="button" class="row" aria-label="Ir a la etapa ${i + 1}: ${n}"><span>${pad(i + 1)} ${n}</span><span class="trk"><i class="plan" style="left:${a / WEEKS * 100}%;width:${(b - a) / WEEKS * 100}%"><i class="done"></i></i></span></button>`).join('') +
     '<div class="now"><b>Sem 00</b></div></div><div class="foot"><span>OB-01 &nbsp;//&nbsp; Programa &nbsp;//&nbsp; 40 semanas</span><span class="pct">000</span></div>';
   // los seis dibujos de la hoja
   document.getElementById('grid').innerHTML = TILES.map((t) =>

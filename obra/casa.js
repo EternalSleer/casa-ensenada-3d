@@ -1,7 +1,11 @@
 // Basado en flat-to-3d/04-build-time-lapse de Sam Aing (MIT), ver LICENSE-flat-to-3d.txt (el motor de partes).
-// Copiado de index.html el 2026-11-04 (bloque declarativo de arquitectura, líneas 605–802: de floor([[0, 0] hasta antes de "puerta del acceso"; incluye losas al paño y la sección fachada), SIN editar coordenadas.
+// Copiado de index.html el 2026-11-04 (bloque declarativo de arquitectura, líneas 605–802: de floor([[0, 0] hasta antes de "puerta del acceso"; incluye losas al paño y la sección fachada)
+// y corregido aquí contra las láminas ARQ-01..04 (fase 0, 2026-12-22). index.html NO se tocó, así que el bloque YA NO es copia textual; difiere en:
+// ducto x 11.97–12.39 (huecos en losas 2.80 / 5.60 / azotea y muro en terraza), nicho del baño completo abierto, puerta de recámara 2 en el muro D,
+// puerta cocina–jardín en el muro E (muro y 3.65 ciego), ventila del baño de recámara 3 en x 7.56 (sin ventana al lindero), escalera de rampas 1.13 y huella .28,
+// barandal poniente del balcón, volumen de terraza a ejes, ventilas de baños, muro archivo/baño en x 3.11, pretil de azotea y pérgola de 6 paneles.
 // Motor: los grupos fachPB/fachPA/fachT dan partes k 'fachada' (world.js las reparte por material); la hoja de la puerta pivotante va en extras().
-// Si cambia el plano, recopiar el bloque (entre las marcas "inicio del bloque copiado" y "fin del bloque copiado").
+// Si cambia el plano, NO recopiar encima: portar las diferencias a mano.
 //
 // Aquí el bloque corre contra OTRA implementación de wall(), slab(), floor(), box() y rect(): no crean mallas de three.js
 // sino "partes" ({ b:[x0,y0,z0,x1,y1,z1] en mundo, m, k, lvl }) que world.js reparte en semanas, como houseParts() de la referencia.
@@ -27,7 +31,8 @@ const M = () => 'stairSteel';                                 // el acero de los
 
 const parts = [];
 export const WALLS = [];                                      // registro de muros para block.js (obra gruesa): ver wall()
-export const footWalls = [];                                  // muros de planta baja con cimiento: { a:[x,z], b:[x,z], t }
+export const footWalls = [];
+export const DOORS = [];                                      // vanos con hoja (detalles.js las cuelga): { a, b (plano), base, o0, o1, type, hd, ang }                                  // muros de planta baja con cimiento: { a:[x,z], b:[x,z], t }
 export const LV = [2.55, 5.35];                                    // alturas absolutas donde se corta cada caja (ninguna cruza niveles)
 const lvlOfY = (y) => (y < LV[0] ? 0 : y < LV[1] ? 1 : 2);
 
@@ -105,10 +110,11 @@ function wall(a, b, o = {}) {
   const abs = (o_) => A[ax] + sg * o_;
   const barda = m === 'block' || (base === 0 && a[1] === 19.93 && b[1] === 19.93);
   const holes = [], ops = [];
-  for (const [o0, o1, type, sill = 0, head] of open) {
+  for (const [o0, o1, type, sill = 0, head, , ang = 0] of open) {
     const hd = head ?? (type === 'glass' ? h : type === 'window' ? 2.3 : 2.2);
     const u0 = Math.min(abs(o0), abs(o1)), u1 = Math.max(abs(o0), abs(o1));
     holes.push([u0, u1, base + sill, base + hd]); ops.push({ u0, u1, type, sill, hd });
+    if (type === 'door' || type === 'doorR' || type === 'main' || type === 'ext') DOORS.push({ a, b, base, o0, o1, type, hd, ang });
   }
   // registro para block.js: los muros con block (t >= 0.115) se parten en bandas y se levantan hilada por hilada.
   // nob: el faldón de la cochera (y = 19.93, base > 1.5) es la trabe T2, no lleva block.
@@ -145,13 +151,13 @@ wall([1.43, 8.26], [1.43, 18.21], { h: H1, t: EXT, open: [[1.14, 2.04, 'window',
 // fachada de la sala al jardín: el ventanal llega solo hasta la altura libre de planta baja (H1) y arriba, en la doble altura, es muro con cuatro ventanas chicas de .90 × .90 (de 3.60 a 4.50 m) centradas en los cuatro claros de la carpintería de abajo
 wall([1.43, 3.65], [7.56, 3.65], { h: H1, t: EXT, cap: false, open: [[0.07, 6.06, 'glass', 0]] });                              // ventanal de planta baja
 wall([1.43, 3.65], [7.56, 3.65], { h: F2 - LOSA - H1, base: H1, t: EXT, open: [.82, 2.31, 3.81, 5.31].map(c => [c - .45, c + .45, 'window', 1.05, 1.95]) });   // muro con ventanas chicas
-wall([7.56, 3.65], [9.03, 3.65], { h: H1, t: EXT, open: [[0.47, 1.42, 'ext', 0, 2.2, -1, 1.45]] });                              // puerta cocina-jardín
+wall([7.56, 3.65], [9.03, 3.65], { h: H1, t: EXT });                              // ciego (ARQ-01)
 wall([9.03, 0], [9.03, 2.63], { h: H1, t: EXT, open: [[0.15, 1.0, 'ext', 0, 2.2, -1, 1.45]] });                                  // puerta jardín-lavado
-wall([9.03, 2.63], [9.03, 3.65], { h: H1, t: EXT, open: [[0.05, 0.97, 'glass', 0, 2.3]] });
+wall([9.03, 3.65], [9.03, 2.63], { h: H1, t: EXT, open: [[0.07, 0.99, 'ext', 0, 2.2, 1, 1.5]] });                              // puerta cocina-jardín (abre al jardín, bisagra en y 3.58)
 wall([9.03, 0], [12.49, 0], { h: H1, t: EXT });
 wall([12.49, 0], [12.49, 13.86], { h: H1, t: EXT });
 wall([12.49, 13.86], [12.49, 19.93], { h: H1, t: EXT, m: mat.fence });
-wall([6.97, 13.86], [12.49, 13.86], { h: H1, t: EXT, open: [[0.54, 1.48, 'door', 0, 2.2, -1, -1.45], [4.63, 5.28, 'doorR', 0, 2.2, -1, -1.45]] });  // cochera → vestíbulo, herramientas
+wall([6.97, 13.86], [12.49, 13.86], { h: H1, t: EXT, open: [[0.54, 1.48, 'door', 0, 2.2, -1, -1.45], [2.54, 2.85, 'window', 1.6, 2.2], [4.63, 5.28, 'doorR', 0, 2.2, -1, -1.45]] });  // cochera → vestíbulo, ventila del medio baño, herramientas
 wall([6.97, 13.86], [6.97, 19.93], { h: H1, t: .15 });
 wall([1.43, 18.21], [5.79, 18.21], { h: H1, t: EXT, open: [[2.3, 3.3, 'window', 1.7, 2.2]] });
 wall([5.79, 11.82], [5.79, 13.86], { h: H1, t: EXT, open: [[0.03, 1.04, 'door', 0, 2.2, 1, -1.45]] });                            // oficina desde vestíbulo
@@ -161,10 +167,10 @@ wall([5.79, 13.86], [6.97, 13.86], { h: H1, t: EXT, open: [[0.06, 1.12, 'main', 
 wall([1.43, 11.82], [5.79, 11.82], PB);
 wall([4.42, 11.82], [4.42, 12.49], PB);
 wall([1.43, 16.61], [5.79, 16.61], { ...PB, open: [[0.05, 0.8, 'door', 0, 2.2, 1, -1.45], [3.45, 4.28, 'doorR', 0, 2.2, 1, 1.45]] });
-wall([2.97, 16.61], [2.97, 18.21], PB);
+wall([3.11, 16.61], [3.11, 18.21], PB);
 wall([9.03, 2.55], [12.49, 2.55], { ...PB, open: [[0.1, 1.04, 'door', 0, 2.2, -1, 1.45]] });
 wall([9.03, 7.08], [9.03, 8.26], PB);
-wall([9.03, 7.08], [12.49, 7.08], { ...PB, open: [[0.74, 1.37, 'open']] });
+wall([9.03, 7.08], [12.49, 7.08], { ...PB, open: [[0.74, 1.37, 'door', 0, 2.2]] });
 wall([9.03, 8.26], [12.49, 8.26], PB);
 wall([9.03, 11.82], [12.49, 11.82], PB);
 wall([9.03, 11.82], [9.03, 13.86], { ...PB, open: [[0.03, 0.86, 'door', 0, 2.2, -1, 1.45]] });
@@ -177,23 +183,24 @@ wall([0, 19.93], [4.78, 19.93], { h: 2.1, t: .2, m: mat.plasterW });
 wall([6.88, 19.93], [7.02, 19.93], { h: 2.1, t: .2, m: mat.plasterW });
 wall([6.88, 19.93], [12.49, 19.93], { base: 2.1, h: H1 - 2.1, t: .2, m: mat.plasterW });
 
-/* escalera en U: 17 peraltes de 0.165 hasta N.P.T. 2.80 */
-{
-  const rh = F1 / 17, t1 = (11.44 - 9.2) / 8, t2 = (11.44 - 9.2) / 9, st = M({ color: 0x3a3b3e, roughness: .4, metalness: .55 });   // acero sin poché: en planta se lee como escalera, no como muro
-  for (let i = 0; i < 8; i++) box(t1 + .02, .06, 1.7, 9.2 + t1 * (i + .5), 10.97, (i + 1) * rh - .06, st, scene);
-  box(1.0, .16, 3.56, 11.94, 10.04, 8 * rh - .16, st, scene);
-  for (let j = 0; j < 9; j++) box(t2 + .02, .06, 1.7, 11.44 - t2 * (j + .5), 9.11, (9 + j) * rh - .06, st, scene);
-  box(.02, .9, 3.56, 9.2, 10.04, 0, st, scene).visible = false;
-}
+/* escalera en U (ARQ-01/02): rampas de 1.13 con ojo de 1.08, huella .28, descanso desde x 11.23; 17 peraltes (8 + 9). Sube por el sur y regresa por el norte */
+const escalera = (y0, alto, parent) => {
+  const rh = alto / 17, hu = .28, XD = 11.23, st = M({ color: 0x3a3b3e, roughness: .4, metalness: .55 });   // acero sin poché: en planta se lee como escalera, no como muro
+  for (let i = 0; i < 7; i++) box(hu + .02, .06, 1.13, XD - hu * (6.5 - i), 11.145, y0 + (i + 1) * rh - .06, st, parent);
+  box(1.16, .16, 3.36, 11.81, 10.04, y0 + 8 * rh - .16, st, parent);
+  for (let j = 0; j < 8; j++) box(hu + .02, .06, 1.13, XD - hu * (j + .5), 8.925, y0 + (9 + j) * rh - .06, st, parent);
+};
+escalera(0, F1, scene);
 
 /* ---------- losa N.P.T. 2.80 y planta alta (envolvente) ---------- */
+const DUCTO = rect(11.97, 11.9, 12.39, 13.8);   // ducto de instalaciones junto al eje G (ARQ-03/04)
 // el canto de la losa llega al paño exterior del muro (10 cm afuera del eje)
 slab([[1.43, 8.26], [7.56, 8.26], [7.56, 3.65], [7.485, 3.65], [7.485, -0.10], [12.59, -0.10], [12.59, 20.03], [5.69, 20.03], [5.69, 18.31], [1.33, 18.31], [1.33, 8.26]],
-  [rect(9.1, 8.36, 12.39, 11.72)], H1, LOSA, mat.wall, up1);
+  [rect(9.1, 8.36, 12.39, 11.72), DUCTO], H1, LOSA, mat.wall, up1);
 // envolvente de planta alta según ARQ-02: el bloque de la recámara 3 arranca en el eje D" (7.56)
 const UP = { base: F1, h: H2, t: EXT, parent: up1, cap: false };
-wall([7.56, 0], [7.56, 8.26], { ...UP, t: .15, open: [[2.0, 3.45, 'window', .9, 2.2]] });        // ventana de la salita al jardín
-wall([7.56, 0], [12.49, 0], { ...UP, open: [[1.0, 3.5, 'window', 1.6, 2.2]] });
+wall([7.56, 0], [7.56, 8.26], { ...UP, t: .15, open: [[0.18, 0.51, 'window', 1.6, 2.2], [2.0, 3.45, 'window', .9, 2.2]] });        // ventila del baño (0.33 × 0.60) y ventana de la salita al jardín
+wall([7.56, 0], [12.49, 0], UP);                                                              // MC2: ciego, da al lindero
 wall([12.49, 0], [12.49, 19.93], UP);
 wall([12.49, 19.93], [9.86, 19.93], { ...UP, m: mat.plasterW, open: [[0.6, 2.0, 'window', 1.4, 2.2]] });
 wall([9.86, 19.93], [9.86, 18.69], UP);
@@ -203,6 +210,7 @@ wall([5.79, 18.21], [1.43, 18.21], { ...UP, open: [[1.4, 4.14, 'window', 1.0, 2.
 wall([1.43, 18.21], [1.43, 8.26], { ...UP, open: [[4.2, 6.2, 'window', .9, 2.2]] });               // ventana de la recámara 2
 wall([1.43, 8.26], [7.56, 8.26], { ...UP, h: 1.0, t: .04, open: [[0, 6.13, 'glass', 0, 1.0]] });   // barandal al vacío
 wall([5.79, 19.93], [9.86, 19.93], { ...UP, h: 1.0, t: .04, open: [[0, 4.07, 'glass', 0, 1.0]] }); // balcón
+wall([5.79, 18.75], [5.79, 19.87], { ...UP, h: 1.0, t: .04, open: [[0, 1.12, 'glass', 0, 1.0]] }); // balcón, costado poniente (barandal en L)
 
 /* ---------- planta alta: muros interiores, puertas, pisos y escalera a la terraza (ARQ-02) ---------- */
 const paIn = new THREE.Group(); up1.add(paIn);          // interiores de planta alta: solo se dibujan cuando hacen falta
@@ -212,33 +220,30 @@ wall([10.25, 1.80], [10.25, 3.63], PAI);                                        
 wall([10.25, 3.63], [12.49, 3.63], { ...PAI, open: [[0.08, 0.8, 'door', 0, 2.2, 1, 1.45]] });
 wall([7.56, 8.23], [12.49, 8.23], { ...PAI, open: [[0.08, 0.98, 'doorR', 0, 2.2, 1, 1.45]] });                    // recámara 3, desde el pasillo
 wall([8.71, 7.56], [8.71, 8.23], PAI);                                                       // remate del clóset
-wall([1.43, 11.80], [5.79, 11.80], { ...PAI, open: [[3.52, 4.28, 'doorR', 0, 2.2, 1, 1.45]] });                   // recámara 2
-wall([5.79, 11.80], [5.79, 18.21], PAI);
+wall([1.43, 11.80], [5.79, 11.80], PAI);                                                     // eje 5 ciego
+wall([5.79, 11.80], [5.79, 18.21], { ...PAI, open: [[0.21, 1.07, 'door', 0, 2.2, 1, -1.45]] });   // recámara 2, desde el pasillo (muro D, y 12.01–12.87)
 wall([1.43, 16.14], [3.91, 16.14], PAI);                                                     // vestidor R2
 wall([3.91, 16.14], [3.91, 18.21], { ...PAI, open: [[1.1, 1.9, 'door', 0, 2.2, 1, -1.45]] });
 wall([5.79, 13.84], [12.49, 13.84], { ...PAI, open: [[0.07, 1.01, 'door', 0, 2.2, 1, -1.45]] });                   // recámara principal
 wall([9.83, 13.84], [9.83, 18.69], { ...PAI, open: [[0.08, 0.81, 'door', 0, 2.2, 1, 1.45]] });                    // vestidor principal
 wall([9.83, 16.14], [12.49, 16.14], { ...PAI, open: [[0.07, 0.82, 'door', 0, 2.2, 1, -1.45]] });                   // baño principal, desde el vestidor
-wall([9.21, 11.80], [9.21, 13.84], { ...PAI, open: [[0.14, 0.95, 'door', 0, 2.2, 1, 1.45]] });                    // baño completo
+wall([9.21, 11.80], [9.21, 13.84], { ...PAI, open: [[0.14, 0.95, 'door', 0, 2.2, 1, 1.45], [1.08, 1.98, 'open', 0, 2.2]] });   // baño completo y su nicho
 wall([9.21, 11.80], [12.49, 11.80], PAI);
-wall([8.71, 12.80], [9.21, 12.80], PAI); wall([8.71, 12.80], [8.71, 13.84], PAI);              // ducto
+wall([8.71, 12.80], [9.21, 12.80], PAI); wall([8.71, 12.80], [8.71, 13.84], PAI);              // nicho abierto al baño
 {
   const pf = (pts, m) => floor(pts, m, F1 + .006, paIn);
   pf([[1.43, 8.26], [9.1, 8.26], [9.1, 11.8], [9.21, 11.8], [9.21, 13.84], [5.79, 13.84], [5.79, 11.8], [1.43, 11.8]], mat.tile);   // sala TV y pasillo
   pf(rect(7.56, 1.8, 12.49, 8.23), mat.tile); pf(rect(1.43, 11.8, 5.79, 18.21), mat.tile); pf(rect(5.79, 13.84, 9.83, 18.69), mat.tile); pf(rect(9.83, 13.84, 12.49, 16.14), mat.tile);
   pf(rect(5.79, 18.69, 9.86, 19.93), mat.paver);                                                      // balcón
   // escalera a la terraza: mismo trazo en U, una planta más arriba
-  const rh = (F2 - F1) / 17, t1 = (11.44 - 9.2) / 8, t2 = (11.44 - 9.2) / 9, st = M({ color: 0x3a3b3e, roughness: .4, metalness: .55 });
-  for (let i = 0; i < 8; i++) box(t1 + .02, .06, 1.7, 9.2 + t1 * (i + .5), 10.97, F1 + (i + 1) * rh - .06, st, paIn);
-  box(1.0, .16, 3.56, 11.94, 10.04, F1 + 8 * rh - .16, st, paIn);
-  for (let j = 0; j < 9; j++) box(t2 + .02, .06, 1.7, 11.44 - t2 * (j + .5), 9.11, F1 + (9 + j) * rh - .06, st, paIn);
+  escalera(F1, F2 - F1, paIn);
 }
 
 /* ---------- losa N.P.T. 5.60: terraza (ARQ-03) y azotea N.P.T. 8.20 ---------- */
 // huecos: escalera y vaso del jacuzzi (la losa peraltada lo recibe sin bajar el plafón de la recámara 3)
 const JAC = rect(8.12, 4.34, 9.62, 5.81);
 slab([[1.33, 3.55], [7.485, 3.55], [7.485, -0.10], [12.59, -0.10], [12.59, 20.69], [4.79, 20.69], [4.79, 18.31], [1.33, 18.31]],
-  [rect(9.1, 8.36, 12.39, 11.72), JAC], F2 - LOSA, LOSA, mat.wall, up2);
+  [rect(9.1, 8.36, 12.39, 11.72), JAC, DUCTO], F2 - LOSA, LOSA, mat.wall, up2);
 const up3 = new THREE.Group(); up2.add(up3);   // losa de azotea: se oculta cuando la cámara pasa por encima
 const perg = new THREE.Group(); up2.add(perg);  // vigas y listones de la pérgola: fuera de la lámina 03 (su sombra pintaría el piso)
 const HT = F3 - LOSA - F2;                     // 2.35 m libres bajo la azotea
@@ -246,40 +251,61 @@ const HT = F3 - LOSA - F2;                     // 2.35 m libres bajo la azotea
 const PAR = { base: F2, h: 1.0, t: .15, parent: up2, cap: false }, RAIL = { ...PAR, t: .04 };
 wall([1.43, 3.65], [8.68, 3.65], { ...RAIL, open: [[0, 7.25, 'glass', 0, 1.0]] });
 wall([8.68, 3.65], [12.49, 3.65], { ...PAR, h: 1.2 });
-wall([12.49, 3.65], [12.49, 8.14], { ...PAR, h: 1.2 });
+wall([12.49, 3.65], [12.49, 8.26], { ...PAR, h: 1.2 });
 wall([1.43, 3.65], [1.43, 14.6], { ...RAIL, open: [[0, 10.95, 'glass', 0, 1.0]] });
 wall([1.43, 14.6], [1.43, 18.21], PAR);
 wall([1.43, 18.21], [4.79, 18.21], PAR);
 wall([4.79, 18.21], [4.79, 20.69], { ...RAIL, open: [[0, 2.48, 'glass', 0, 1.0]] });
 wall([4.79, 20.69], [12.49, 20.69], { ...RAIL, open: [[0, 7.7, 'glass', 0, 1.0]] });
-wall([12.49, 16.47], [12.49, 20.69], PAR);
+wall([12.49, 16.62], [12.49, 20.69], PAR);
 wall([7.56, 0], [12.49, 0], { ...PAR, h: .45 });
 wall([7.56, 0], [7.56, 3.65], { ...PAR, h: .45 });
 wall([12.49, 0], [12.49, 3.65], { ...PAR, h: .45 });
 // volumen bajo la azotea: vestíbulo, lavandería, baño, oficina y archivo
 const VOL = { base: F2, h: HT, t: EXT, parent: up2, cap: false };
-wall([5.67, 8.14], [12.49, 8.14], VOL);
-wall([12.49, 8.14], [12.49, 16.47], VOL);
-wall([12.49, 16.47], [7.45, 16.47], { ...VOL, open: [[0.16, 2.29, 'glass', 0, 2.1]] });   // cancel corredizo de la oficina a la terraza del frente
-wall([7.45, 16.47], [7.45, 14.93], VOL);
-wall([7.45, 14.93], [5.67, 14.93], VOL);
-wall([5.67, 14.93], [5.67, 8.14], { ...VOL, open: [[3.98, 5.3, 'open', 0, 2.1], [5.3, 6.71, 'glass', 0, 2.1]] });     // cancel corredizo del vestíbulo a la terraza poniente
+wall([5.79, 8.26], [12.49, 8.26], VOL);
+wall([12.49, 8.26], [12.49, 16.62], VOL);
+wall([12.49, 16.62], [7.56, 16.62], { ...VOL, open: [[0.16, 2.29, 'glass', 0, 2.1]] });   // cancel corredizo de la oficina a la terraza del frente
+wall([7.56, 16.62], [7.56, 15.06], VOL);
+wall([7.56, 15.06], [5.79, 15.06], { ...VOL, open: [[1.37, 1.68, 'window', 1.6, 2.2]] });   // ventila del baño
+wall([5.79, 15.06], [5.79, 8.26], { ...VOL, open: [[3.98, 5.3, 'open', 0, 2.1], [5.3, 6.71, 'glass', 0, 2.1]] });     // cancel corredizo del vestíbulo a la terraza poniente
 const TI = { base: F2, h: HT, t: .12, parent: up2, cap: false };
-wall([8.9, 9.39], [8.9, 13.7], { ...TI, open: [[3.28, 4.16, 'doorR', 0, 2.1, 1, -1.45]] });   // cubo de la escalera; lavandería
-wall([8.9, 11.75], [12.49, 11.75], TI);
-wall([7.5, 13.7], [12.49, 13.7], { ...TI, open: [[0.13, 0.99, 'door', 0, 2.1, 1, -1.45]] });   // oficina, desde el vestíbulo
-wall([5.67, 13.32], [7.5, 13.32], { ...TI, open: [[0.08, 0.85, 'door', 0, 2.1, 1, -1.45]] });  // baño
-wall([7.5, 13.32], [7.5, 14.93], TI);
-wall([7.45, 14.93], [8.96, 14.93], TI);                                                       // archivo
-wall([8.96, 14.93], [8.96, 16.47], { ...TI, open: [[0.58, 1.22, 'doorR', 0, 2.1, 1, 1.45]] });
-slab([[5.57, 8.04], [12.59, 8.04], [12.59, 16.57], [7.35, 16.57], [7.35, 15.03], [5.57, 15.03]], [], F3 - LOSA, LOSA, mat.wall, up3);
-// pérgola sobre asador y bar; celosía de madera hacia el jacuzzi
+wall([9.03, 9.39], [9.03, 13.86], { ...TI, open: [[3.28, 4.16, 'doorR', 0, 2.1, 1, -1.45]] });   // cubo de la escalera; lavandería
+wall([9.03, 11.75], [12.49, 11.75], TI);
+wall([11.91, 11.81], [11.91, 13.80], TI);                                                       // muro del ducto (eje F')
+wall([7.56, 13.86], [12.49, 13.86], { ...TI, open: [[0.13, 0.99, 'door', 0, 2.1, 1, -1.45]] });   // oficina, desde el vestíbulo
+wall([5.79, 13.46], [7.56, 13.46], { ...TI, open: [[0.08, 0.85, 'door', 0, 2.1, 1, -1.45]] });  // baño
+wall([7.56, 13.46], [7.56, 15.06], TI);
+wall([7.56, 15.06], [9.07, 15.06], TI);                                                       // archivo
+wall([9.07, 15.06], [9.07, 16.62], { ...TI, open: [[0.58, 1.22, 'doorR', 0, 2.1, 1, 1.45]] });
+slab([[5.69, 8.16], [12.59, 8.16], [12.59, 16.72], [7.46, 16.72], [7.46, 15.16], [5.69, 15.16]], [DUCTO], F3 - LOSA, LOSA, mat.wall, up3);
+// azotea (ARQ-04): pretil de block de 15 y 50 cm con su dala en todo el contorno, y murete del ducto (la tapa la pone detalles.js)
+const PRE = { base: F3, h: .5, t: .15, parent: up3, cap: false };
+wall([5.79, 8.26], [12.49, 8.26], PRE);
+wall([12.49, 8.26], [12.49, 16.62], PRE);
+wall([12.49, 16.62], [7.56, 16.62], PRE);
+wall([7.56, 16.62], [7.56, 15.06], PRE);
+wall([7.56, 15.06], [5.79, 15.06], PRE);
+wall([5.79, 15.06], [5.79, 8.26], PRE);
 {
-  const top = F2 + 2.55;
-  [[1.55, 3.77], [7.19, 3.77], [1.55, 7.52], [7.19, 7.52]].forEach(([x, y]) => box(.12, 2.55, .12, x, y, F2, mat.frame, up2));
-  box(5.76, .14, .1, 4.37, 3.77, top - .14, mat.frame, perg); box(5.76, .14, .1, 4.37, 7.52, top - .14, mat.frame, perg);
-  for (let x = 1.6; x < 7.2; x += .24) box(.05, .12, 3.98, x, 5.64, top, mat.wood, perg);
-  for (let y = 3.88; y < 5.4; y += .1) box(.06, 2.41, .04, 7.19, y, F2, mat.wood, up2);
+  const MU = { base: F3, h: .5, t: .08, parent: up3, cap: false };
+  wall([11.89, 11.86], [12.41, 11.86], MU); wall([11.89, 13.84], [12.41, 13.84], MU); wall([11.93, 11.90], [11.93, 13.80], MU);
+}
+// pérgola sobre asador y bar (ARQ-04): marco de 6.00 × 3.95, travesaño y dos divisiones, seis paneles de listones alternados (arriba V-H-V, abajo H-V-H); celosía hacia el jacuzzi
+{
+  const top = F2 + 2.55, X = [1.51, 3.6, 5.5, 7.51], Y = [3.79, 5.8, 7.73];
+  [[1.57, 3.85], [7.45, 3.85], [1.57, 7.67], [7.45, 7.67]].forEach(([x, y]) => box(.12, 2.414, .12, x, y, F2, mat.frame, up2));
+  // marco: .14 de peralte; travesaño y divisiones 6 mm más bajos para que ninguna cara comparta plano
+  for (const y of [Y[0] + .05, Y[2] - .05]) box(6.0, .14, .1, 4.51, y, top - .14, mat.frame, perg);
+  for (const x of [X[0] + .05, X[3] - .05]) box(.1, .134, 3.74, x, 5.76, top - .137, mat.frame, perg);
+  box(5.8, .128, .08, 4.51, Y[1], top - .134, mat.frame, perg);
+  for (const x of [X[1], X[2]]) box(.08, .122, 3.74, x, 5.76, top - .131, mat.frame, perg);
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
+    const x0 = X[c] + (c ? .06 : .12), x1 = X[c + 1] - (c < 2 ? .06 : .12), y0 = Y[r] + (r ? .06 : .12), y1 = Y[r + 1] - (r ? .12 : .06);
+    if ((r + c) % 2 === 0) { const n = 9, p = (x1 - x0) / n; for (let i = 0; i < n; i++) box(.05, .09, y1 - y0, x0 + p * (i + .5), (y0 + y1) / 2, top - .11, mat.wood, perg); }
+    else { const n = 9, p = (y1 - y0) / n; for (let i = 0; i < n; i++) box(x1 - x0, .09, .05, (x0 + x1) / 2, y0 + p * (i + .5), top - .11, mat.wood, perg); }
+  }
+  for (let y = 3.98; y < 5.4; y += .1) box(.06, 2.41, .04, 7.34, y, F2, mat.wood, up2);
 }
 
 /* ---------- fachada ---------- */
@@ -306,7 +332,10 @@ const fachT = new THREE.Group(); up2.add(fachT);
   box(.03, .03, 5.80, 6.83, 16.90, .005, mat.led, fachPB);          // LED rasante del andador
   // fondo de la cochera: travertino entre las puertas (vestíbulo x 7.51–8.45, herramientas 11.60–12.25)
   box(.46, 2.55, .03, 7.275, 13.975, 0, mat.stoneLight, fachPB);
-  box(3.15, 2.55, .03, 10.025, 13.975, 0, mat.stoneLight, fachPB);
+  box(1.06, 2.55, .03, 8.98, 13.975, 0, mat.stoneLight, fachPB);    // hueco de la ventila del medio baño en x 9.51–9.82
+  box(1.78, 2.55, .03, 10.71, 13.975, 0, mat.stoneLight, fachPB);
+  box(.31, 1.60, .03, 9.665, 13.975, 0, mat.stoneLight, fachPB);
+  box(.31, .35, .03, 9.665, 13.975, 2.20, mat.stoneLight, fachPB);
   box(.14, 2.55, .03, 12.32, 13.975, 0, mat.stoneLight, fachPB);
   box(.94, .33, .03, 7.98, 13.975, 2.22, mat.stoneLight, fachPB);
   box(.65, .33, .03, 11.925, 13.975, 2.22, mat.stoneLight, fachPB);
@@ -338,16 +367,19 @@ const fachT = new THREE.Group(); up2.add(fachT);
   box(.07, 1.55, .004, 1.49, 18.352, 5.35, mat.frame, fachT); box(.035, 1.55, .01, 1.49, 18.355, 5.35, mat.led, fachT);
   box(7.82, .32, .22, 8.69, 20.60, 5.28, mat.plasterW, fachT);      // faldón del volado (x 4.78–12.60), delgado para que se vea el plafón de madera
   box(7.70, .04, .06, 8.64, 20.69, 6.60, mat.frame, fachT);         // tapa del barandal de vidrio
-  box(2.85, 2.60, D, 8.775, 16.59, 5.60, mat.grayPanel, fachT);     // volumen gris: x 7.35–10.20
-  box(.26, 2.60, D, 12.46, 16.59, 5.60, mat.grayPanel, fachT);      //   x 12.33–12.59
-  box(2.13, .50, D, 11.265, 16.59, 7.70, mat.grayPanel, fachT);     //   sobre el cancel
-  box(1.78, 2.60, D, 6.46, 15.05, 5.60, mat.grayPanel, fachT);      //   frente remetido x 5.57–7.35
-  box(D, 2.60, 1.54, 7.33, 15.80, 5.60, mat.grayPanel, fachT);      //   costado x 7.35
+  box(2.74, 2.60, D, 8.83, 16.74, 5.60, mat.grayPanel, fachT);      // volumen gris: x 7.46–10.20
+  box(.26, 2.60, D, 12.46, 16.74, 5.60, mat.grayPanel, fachT);      //   x 12.33–12.59
+  box(2.13, .50, D, 11.265, 16.74, 7.70, mat.grayPanel, fachT);     //   sobre el cancel
+  box(.19, 2.60, D, 5.785, 15.18, 5.60, mat.grayPanel, fachT);      //   frente remetido x 5.69–7.46, alrededor de la ventila
+  box(1.27, 2.60, D, 6.825, 15.18, 5.60, mat.grayPanel, fachT);
+  box(.31, 1.60, D, 6.035, 15.18, 5.60, mat.grayPanel, fachT);
+  box(.31, .40, D, 6.035, 15.18, 7.80, mat.grayPanel, fachT);
+  box(D, 2.60, 1.50, 7.44, 15.95, 5.60, mat.grayPanel, fachT);      //   costado x 7.46
 }
 
 // ================================================================ fin del bloque copiado
 
-export { H1, F1, F2, F3, LOSA, JAC };
+export { H1, F1, F2, F3, LOSA, JAC, DUCTO };
 export const toW = W2;
 export const ESC = rect(9.1, 8.36, 12.39, 11.72);        // hueco de la escalera en las losas 2.80 y 5.60 (igual que en el bloque, líneas 667 y 717)
 
@@ -647,11 +679,11 @@ function extras() {
     out.push({ t: 'box', b: [qx0, 0.01, pz - 0.025, qx1, 2.44, pz + 0.025], m: 'walnut', k: 'gate', lvl: 0, g: 'peatonal' });
     out.push({ t: 'box', b: [jx, 0.30, pz + 0.025, jx + 0.025, 1.90, pz + 0.055], m: 'steel', k: 'gate', lvl: 0, g: 'peatonal' });
   }
-  // acabado de la terraza: el contorno de la losa 5.60 menos el vaso del jacuzzi y la escalera, a F2 + 6 mm
+  // acabado de la terraza: el contorno de la losa 5.60 menos el vaso, la escalera y el ducto, a F2 + 4 cm (encima del entortado y la membrana)
   out.push({
-    t: 'floor', m: 'travertine', y: F2 + 0.006, lvl: 2,
+    t: 'floor', m: 'travertine', y: F2 + 0.04, lvl: 2,
     pts: [[1.43, 3.65], [7.56, 3.65], [7.56, 0], [12.49, 0], [12.49, 20.69], [4.79, 20.69], [4.79, 18.21], [1.43, 18.21]].map((q) => W2(...q)),
-    holes: [ESC, JAC].map((h) => h.map((q) => W2(...q))),
+    holes: [ESC, JAC, DUCTO].map((h) => h.map((q) => W2(...q))),
   });
   // agua del jacuzzi, 9 cm bajo el deck
   out.push({ t: 'floor', m: 'water', y: F2 - 0.09, lvl: 2, pts: JAC.map((q) => W2(...q)), holes: [] });
