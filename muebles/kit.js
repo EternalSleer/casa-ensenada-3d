@@ -49,11 +49,13 @@ export function crearKit(C) {
   K.tono = tono;
   const PALETA = {
     roble: () => kTono('cabinet', [1.62, 1.92, 2.2], .82), robleV: () => kTono('cabinet', [1.62, 1.92, 2.2], .82),
-    travertino: () => tono('travBlock', [2.2, 2.16, 2.14], .85, [.62, .56, .48], .42),
+    travertino: () => { const m = tono('travBlock', [2.2, 2.16, 2.14], .85, [.62, .56, .48], .42), b = m.onBeforeCompile, k = m.customProgramCacheKey(); m.customProgramCacheKey = () => k + '_veta';
+      m.onBeforeCompile = (sh, q) => { b(sh, q); sh.fragmentShader = sh.fragmentShader.replace(/vec3 p = lkP;(\s*float wv)/, 'vec3 p = abs(lkWN.y) > 0.6 ? lkP.xzy : lkP;$1'); }; return m; },   // cortado a la veta también en las cubiertas: acostado, los poros salían como manchas de leopardo
     caliza: () => tono('quartz', [.98, .95, .9], .6, [.68, .64, .58], .4),
     laca: () => M({ color: 0xece7dd, roughness: .62 }),
     crudo: () => kTono('boucle', [1.06, 1.06, 1.08], .85), lino: () => kTono('linenW', [.94, .93, .92], .8), arena: () => kTono('oat', [.95, .95, .95], .85), gris: () => kTono('oat', [.62, .615, .60], .45),
     negro: () => M({ color: 0x191816, roughness: .58, metalness: .15 }), bronce: () => M({ color: 0x4a4037, roughness: .42, metalness: .75 }),
+    relleno: () => { const m = M({ color: 0xcfc8bb }); m.visible = false; return m; },
     sombra: () => M({ color: 0x0d0c0b, roughness: 1, envMapIntensity: .1 }),
     ceramica: () => M({ color: 0xf3f1ec, roughness: .16 }), pantalla: () => M({ color: 0x08090a, roughness: .13, metalness: .1, envMapIntensity: 1.1 }),
     olivo: () => kTono('oat', [.235, .235, .15], .55), terracota: () => kTono('oat', [.40, .235, .165], .6), tinta: () => kTono('oat', [.085, .105, .135], .5),
@@ -244,7 +246,7 @@ export function crearKit(C) {
   K.volado = (x, y, giro, { w = 1.8, d = .4, z0 = .3, z1 = .68, n = 4, m = 'robleV', cubierta = null, luz = true, ranura = true } = {}) => K.en(x, y, giro, () => { const zt = z1 - (cubierta ? .022 : 0), g = ranura ? .018 : 0;
     caja(m, -w / 2, .003, w / 2, d - .021, z0, zt, .002); plana('sombra', -w / 2 + .012, d - .0215, w / 2 - .012, d - .0195, z0 + .004, zt - .004); frentes(-w / 2, w / 2, d, z0, zt - g, n, m);
     if (cubierta) caja(cubierta, -w / 2 - .004, .003, w / 2 + .004, d + .006, zt + .001, z1, .003); if (luz) K.tira(-w / 2 + .08, .06, w / 2 - .08, .07, z0 - .006, z0 - .001); });
-  const macizo = (x0, y0, x1, y1) => plana('sombra', x0, y0, x1, y1, .9, .903); K.macizo = macizo;   // relleno invisible: un mueble hueco no cuenta como piso libre en el mapa de paso
+  const macizo = (x0, y0, x1, y1) => plana('relleno', x0, y0, x1, y1, .9, .903); K.macizo = macizo;   // relleno invisible: un mueble hueco no cuenta como piso libre en el mapa de paso
   // clóset liso de piso a techo. Origen: centro del paño del muro; hojas lisas con uñero corrido; abierto: índice del módulo sin puerta, con luz y pocas prendas
   K.closet = (x, y, giro, { w, h = C.H1 - .004, d = .6, n = Math.max(2, Math.round(w / .5)), m = 'laca', abierto = -1, interior = 'roble', prendas = ['lino', 'gris', 'arena', 'tinta'] } = {}) => K.en(x, y, giro, () => { const x0 = -w / 2, u = w / n;
     plana('sombra', x0 + .01, .02, w / 2 - .01, d - .05, 0, .06);
@@ -259,7 +261,7 @@ export function crearKit(C) {
   // repisa única volada con luz abajo
   K.repisa = (x, y, giro, { w = 2, d = .24, z = 1.4, m = 'roble', luz = true } = {}) => K.en(x, y, giro, () => { caja(m, -w / 2, .002, w / 2, d, z, z + .032, .003); if (luz) K.tira(-w / 2 + .05, .02, w / 2 - .05, .028, z - .006, z - .001); });
   // panel de muro en placas con junta fina (travertino, roble). Origen: paño del muro; nx × nz placas
-  K.revestir = (x, y, giro, x0, x1, z0, z1, { m = 'travertino', g = .014, nx = 1, nz = 1, junta = .003 } = {}) => K.en(x, y, giro, () => { const w = (x1 - x0) / nx, h = (z1 - z0) / nz, l = []; for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) l.push(kitUv(new THREE.BoxGeometry(w - (nx > 1 ? junta : 0), h - (nz > 1 ? junta : 0), g).translate(x0 + (i + .5) * w, z0 + (k + .5) * h, g / 2)));
+  K.revestir = (x, y, giro, x0, x1, z0, z1, { m = 'travertino', g = .014, nx = 1, nz = 1, junta = .003 } = {}) => K.en(x, y, giro, () => { const w = (x1 - x0) / nx, h = (z1 - z0) / nz, l = []; for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) l.push(kitUv(new THREE.BoxGeometry(w - (nx > 1 ? junta : 0), h - (nz > 1 ? junta : 0), g - .001).translate(x0 + (i + .5) * w, z0 + (k + .5) * h, g / 2 + .0005)));
     pon(m, l.length > 1 ? mergeGeometries(l) : l[0], 0, 0, 0, 0, 0, 0, new THREE.BoxGeometry(x1 - x0, z1 - z0, g).translate((x0 + x1) / 2, (z0 + z1) / 2, g / 2)); if (l.length > 1) plana('sombra', x0 + .004, .001, x1 - .004, g - .004, z0 + .004, z1 - .004); });
 
   /* ---------- luz ---------- */

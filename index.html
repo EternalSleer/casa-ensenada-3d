@@ -68,13 +68,24 @@ html.desk #tblock{background:transparent;color:#efebe2;border-color:rgba(239,235
 .card p{margin:8px 0 0 12px;font:500 10px/1.6 "Geist Mono",monospace;letter-spacing:.06em;color:#56534e}
 .card em{display:block;margin:7px 0 0 12px;font:italic 400 18px/1.25 "Instrument Serif",Georgia,serif;color:var(--ink)}
 .card button{font:inherit;color:#f0500f;background:none;border:0;padding:0;cursor:pointer;letter-spacing:.08em;text-decoration:underline;text-underline-offset:3px}
-#mk{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;z-index:3;border:0;padding:0;background:none;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;-webkit-tap-highlight-color:transparent}
-#mk.on{opacity:1;visibility:visible}
-#mk::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #f0500f,0 1px 7px rgba(0,0,0,.45);transition:transform .25s}
-#mk::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-16px;border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 1px rgba(240,80,15,.9),inset 0 0 0 1px rgba(240,80,15,.35);transform:scale(.35);opacity:0;transition:transform .3s,opacity .3s}
-#mk:hover::after,#mk:focus-visible::after{transform:none;opacity:1}#mk:hover::before,#mk:focus-visible::before{transform:scale(.8)}#mk:focus{outline:none}
+#rotulos{position:fixed;inset:0;z-index:2;pointer-events:none;visibility:hidden}#rotulos.on{visibility:visible}
+#rotulos svg{position:absolute;inset:0;width:100%;height:100%}#rotulos path{fill:none;stroke:var(--ink);stroke-width:.8;stroke-opacity:.7}#rotulos circle{fill:#f0500f;stroke:#fff;stroke-width:.8}
+#rotulos button{position:absolute;left:0;top:0;height:22px;box-sizing:border-box;white-space:nowrap;border:0;border-radius:2px;padding:0 8px;background:var(--glass);color:#56534e;font:500 9.5px/22px "Geist Mono",monospace;letter-spacing:.06em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#rotulos button.e{color:var(--ink);font-weight:600}#rotulos button:hover,#rotulos button:focus-visible{background:var(--ink);color:var(--paper);outline:none}
+#rotulos button.punto{width:26px;height:26px;padding:0;background:none;color:transparent;overflow:hidden}#rotulos button.punto::before{content:"";position:absolute;left:9px;top:9px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #f0500f,0 1px 6px rgba(0,0,0,.4)}
+#indice{position:fixed;left:50%;bottom:calc(58px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);z-index:7;box-sizing:border-box;width:min(880px,calc(100vw - 32px));max-height:calc(100vh - 140px);overflow:auto;overscroll-behavior:contain;background:#f6f3ec;border:1px solid var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.18);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility .3s}
+#indice.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#indice header{position:sticky;top:0;z-index:1;background:#f6f3ec;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);padding:9px 12px;font:600 9.5px/1 "Geist Mono",monospace;letter-spacing:.2em}
+#indice header button{border:0;background:none;font:400 20px/1 "Geist Mono",monospace;cursor:pointer;color:var(--ink);padding:0 2px}
+#indiceL{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px;padding:12px 14px 14px}
+#indice h4{margin:0 0 6px;font:400 17px/1 "Saira Stencil One",sans-serif}
+#indice section button{display:flex;justify-content:space-between;gap:10px;align-items:baseline;width:100%;text-align:left;border:0;border-top:1px solid rgba(28,28,26,.16);background:none;padding:6px 2px;font:500 10.5px/1.25 "Geist Mono",monospace;color:#56534e;cursor:pointer}
+#indice section button.e{color:var(--ink);font-weight:600}#indice section button.e span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#f0500f;margin:0 6px 1px 0}
+#indice section i{font-style:normal;font-weight:400;font-size:9.5px;color:var(--mut);white-space:nowrap}
+#indice section button:hover,#indice section button:focus-visible{background:var(--ink);color:var(--paper);outline:none}#indice section button:hover i{color:var(--paper)}
 #dock{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:4;display:flex;gap:8px;transition:opacity .4s,visibility .4s}
 #dock.off{opacity:0;visibility:hidden}
+@media (max-width:1180px){#dock .lar{display:none}}
 #dock button{font:500 10px/1 "Geist Mono",monospace;letter-spacing:.14em;white-space:nowrap;border:1px solid var(--ink);border-radius:999px;padding:0 14px;height:32px;background:var(--glass);color:var(--ink);cursor:pointer}
 #dock button:hover{background:var(--ink);color:var(--paper)}
 #dock button[aria-pressed=true]{background:#f0500f;border-color:#f0500f;color:#fff}
@@ -88,7 +99,6 @@ html.libre #mini{opacity:1;visibility:visible}
 #miniP{position:absolute;width:0;height:0}
 #miniP::before{content:"";position:absolute;left:-13px;top:-22px;width:26px;height:22px;background:linear-gradient(0deg,rgba(240,80,15,.55),rgba(240,80,15,0));clip-path:polygon(50% 100%,0 0,100% 0)}
 #miniP::after{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#f0500f;box-shadow:0 0 0 1.5px #fff}
-#velo{position:fixed;inset:0;z-index:2;background:var(--paper);opacity:0;pointer-events:none;transition:opacity .32s}#velo.on{opacity:1}
 #hero{position:fixed;left:max(28px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-55%);z-index:3;max-width:min(420px,29vw);transition:opacity .5s;pointer-events:none}
 #hero .k{font:500 10px/1 "Geist Mono",monospace;letter-spacing:.2em;color:var(--mut);margin-bottom:18px}
 #hero h1{margin:0;font:400 clamp(38px,4.3vw,70px)/.92 "Saira Stencil One",sans-serif;letter-spacing:.005em;text-transform:uppercase}
@@ -99,7 +109,7 @@ html.libre #mini{opacity:1;visibility:visible}
 #tblock div:nth-child(2n){border-right:0}#tblock div:nth-last-child(-n+2){border-bottom:0}
 #tblock span{display:block;color:var(--mut);font-size:7.5px;margin-bottom:4px}
 @media (max-width:860px){#tblock{display:none}}
-@media (max-width:760px){html.libre #cardL{display:none}#hero{top:calc(100px + env(safe-area-inset-top,0px));transform:none;max-width:calc(100vw - 40px);left:20px;background:var(--glass);padding:12px;border-radius:3px}#hero h1{font-size:36px}#hero p{font-size:11px;margin-top:10px}#tblock{display:none}.ruler{display:none}}
+@media (max-width:760px){#cardL{display:none}.card{padding:10px 13px 10px 11px;max-width:calc(100vw - 32px)}.card h2{font-size:20px}.card small{margin-bottom:5px}.card p{margin-top:6px;font-size:9.5px}#hero{top:calc(100px + env(safe-area-inset-top,0px));transform:none;max-width:calc(100vw - 40px);left:20px;background:var(--glass);padding:12px;border-radius:3px}#hero h1{font-size:36px}#hero p{font-size:11px;margin-top:10px}#tblock{display:none}.ruler{display:none}}
 #ficha{position:fixed;right:calc(52px + env(safe-area-inset-right,0px));top:50%;transform:translate(16px,-50%);width:min(370px,calc(100vw - 32px));z-index:7;background:#f6f3ec;border:1px solid var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
 #ficha.on{opacity:1;pointer-events:auto;transform:translate(0,-50%)}
 #ficha header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);padding:9px 12px;font:600 9.5px/1 "Geist Mono",monospace;letter-spacing:.2em}
@@ -143,7 +153,8 @@ html.desk #endpage h2{color:#efebe2}html.desk #endpage p,html.desk #endpage .et 
 .navb button:hover,.count button:hover{color:var(--ink)}
 .count button{font-size:14px;line-height:1;padding:0 6px;color:var(--ink)}
 @media (max-width:980px){#dock{bottom:calc(48px + env(safe-area-inset-bottom,0px))}.card,.cap{bottom:calc(92px + env(safe-area-inset-bottom,0px))}.hint:not(.alto){bottom:calc(92px + env(safe-area-inset-bottom,0px))}#mini{bottom:calc(92px + env(safe-area-inset-bottom,0px))}}
-@media (max-width:760px){.navb{font-size:8.5px;letter-spacing:.04em;padding:7px 8px}.count{padding:6px 4px}#dock button{letter-spacing:.08em;padding:0 13px}.hint.alto{top:calc(110px + env(safe-area-inset-top,0px));letter-spacing:.08em;font-size:9px}.card h2{font-size:23px}.card p{font-size:9px;letter-spacing:.03em}.card em{font-size:16px}#mini{bottom:auto;top:calc(142px + env(safe-area-inset-top,0px));width:88px}}
+@media (max-width:760px){#indice{bottom:calc(92px + env(safe-area-inset-bottom,0px));max-height:min(62vh,460px)}#indiceL{grid-template-columns:1fr}#indice section+section{margin-top:14px}#indice section button{padding:9px 2px;font-size:11.5px}#rotulos button{font-size:9px;letter-spacing:.02em;padding:0 6px}#dock{gap:5px}
+.navb{font-size:8.5px;letter-spacing:.04em;padding:7px 8px}.count{padding:6px 4px}#dock button{letter-spacing:.03em;font-size:9.5px;padding:0 10px}.hint.alto{top:calc(110px + env(safe-area-inset-top,0px));letter-spacing:.08em;font-size:9px}.card h2{font-size:23px}.card p{font-size:9px;letter-spacing:.03em}.card em{font-size:16px}#mini{bottom:auto;top:calc(142px + env(safe-area-inset-top,0px));width:88px}}
 @media (max-width:980px){#tblock{bottom:calc(100px + env(safe-area-inset-bottom,0px))}}
 #err{position:fixed;inset:auto 16px 16px 16px;color:#a00;font-size:12px;z-index:9}
 </style>
@@ -171,10 +182,10 @@ html.desk #endpage h2{color:#efebe2}html.desk #endpage p,html.desk #endpage .et 
 <div class="prog"><i id="bar"></i></div>
 <div class="hint" id="hint">DESLIZA PARA ENTRAR ↓</div>
 <div id="top"><a id="obraTop" href="obra.html">VER LA OBRA →</a><div id="tod" role="group" aria-label="Hora del día"><button type="button" data-tod="manana">MAÑANA</button><button type="button" data-tod="mediodia">MEDIODÍA</button><button type="button" data-tod="dorada">DORADA</button><button type="button" data-tod="noche">NOCHE</button></div><button class="pill" id="restart" type="button" aria-label="Reiniciar el recorrido">↺<span> REINICIAR</span></button></div>
-<div id="dock"><button type="button" id="bSolo" aria-pressed="false">▶ <span>RECORRIDO SOLO</span></button><button type="button" id="bLibre" aria-pressed="false"><span>CAMINAR LIBRE</span></button></div>
-<button type="button" id="mk" aria-label="Abrir la ficha del espacio"></button>
+<div id="dock"><button type="button" id="bSolo" aria-pressed="false">▶ <span>RECORRIDO SOLO</span></button><button type="button" id="bLibre" aria-pressed="false"><span>CAMINAR LIBRE</span></button><button type="button" id="bIndice" aria-expanded="false" aria-controls="indice">ESPACIOS</button></div>
+<div id="rotulos"><svg aria-hidden="true"><g id="rotulosL"></g></svg></div>
+<aside id="indice" aria-label="Espacios de la casa"><header><span>ESPACIOS</span><button type="button" id="indiceX" aria-label="Cerrar">×</button></header><div id="indiceL"></div></aside>
 <div id="mini" aria-hidden="true"><span id="miniT"></span><div><canvas id="miniC"></canvas><i id="miniP"></i></div></div>
-<div id="velo"></div>
 <div class="ruler" id="ruler"><b id="rmark"></b></div>
 <nav class="navb" id="navb" aria-label="Plantas"><button type="button" data-l="0"><b>PLANTA BAJA</b></button> · <button type="button" data-l="1">PLANTA ALTA</button> · <button type="button" data-l="2">TERRAZA</button></nav>
 <div class="count" id="count"><button type="button" id="zPrev" aria-label="Espacio anterior">‹</button><span id="countT"></span><button type="button" id="zNext" aria-label="Espacio siguiente">›</button></div>
@@ -205,6 +216,7 @@ import { crearKit } from './muebles/kit.js';
 import { amueblarPB } from './muebles/pb.js';
 import { amueblarPA } from './muebles/pa.js';
 import { amueblarTerraza } from './muebles/terraza.js';
+import { crearGuion, MAQUETAS } from './recorrido/guion.js';
 
 window.addEventListener('error', e => { document.getElementById('err').textContent = 'Error: ' + e.message; });
 // cargador honesto: el porcentaje pondera construcción (55), descargas (15), compilación (15) y ensayo de cuadros (15)
@@ -345,14 +357,17 @@ const U = { uSinTecho: { value: 0 },   // 1 mientras el techo de la planta está
   uYmax: { value: new Array(NZ).fill(2.6) },
   uOutR: { value: new THREE.Vector3(0, 0, -50) },
   uOla: { value: new THREE.Vector4(0, 0, 0, 0) }, uOlaY: { value: new THREE.Vector2(0, 0) },   // la ola que corre ahora (x, z, radio, encendida) y las alturas de su planta
-  uPoche: { value: 1 },
+  uPoche: { value: 1 }, uPocheC: { value: new THREE.Color() },   // 1: tinta, en las láminas · 2: aplanado liso, cuando la vista completa recorta un muro
   uPaperLift: { value: .45 }
 };
 // corte horizontal: el modelo completo se corta a 1.20 m y el corte sube con el scroll
 const CUT0 = 1.2, cutPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), CUT0);
-renderer.clippingPlanes = [cutPlane];
+// corte del muro que queda entre la cámara y el cuarto (vista completa, como en las fotos de arquitectura): solo lo que ve la cámara; la sombra, la
+// luz calculada y los espejos siguen viendo el muro. Son siempre dos planos: cambiar cuántos hay obliga a recompilar los sombreadores
+const muroPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 1e5);
+renderer.clippingPlanes = [cutPlane, muroPlane];
 const ZONE_GLSL = `
-uniform vec4 uRect[${NZ}]; uniform vec4 uRad[${NZ}]; uniform float uYmax[${NZ}]; uniform vec3 uOutR; uniform vec3 uPaper; uniform sampler2D uPaperTex; uniform float uPoche; uniform float uPaperLift; uniform float uSinTecho;
+uniform vec4 uRect[${NZ}]; uniform vec4 uRad[${NZ}]; uniform float uYmax[${NZ}]; uniform vec3 uOutR; uniform vec3 uPaper; uniform sampler2D uPaperTex; uniform float uPoche; uniform vec3 uPocheC; uniform float uPaperLift; uniform float uSinTecho;
 #define SIN_TECHO if (uSinTecho > 0.5 && vSwP.y > 2.6 && vSwP.y < 5.6 && distance(vSwP.xz, vec2(${(5.345 - CX).toFixed(3)}, ${(5.9 - CZ).toFixed(3)})) < 1.9) discard; if (uSinTecho > 1.5 && vSwP.y > 7.9 && vSwP.x > ${(5.6 - CX).toFixed(3)} && vSwP.z > ${(8.1 - CZ).toFixed(3)} && vSwP.z < ${(16.75 - CZ).toFixed(3)}) discard;
 varying vec3 vSwP; varying vec4 vCtr;
 float zh(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
@@ -421,7 +436,7 @@ float hatchOf() {
   return 0.0;
 }`;
 function hookZones(sh) {
-  Object.assign(sh.uniforms, { uPaperTex: U.uPaperTex, uPaper: U.uPaper, uRect: U.uRect, uRad: U.uRad, uYmax: U.uYmax, uOutR: U.uOutR, uPoche: U.uPoche, uPaperLift: U.uPaperLift, uSinTecho: U.uSinTecho, uOla: U.uOla, uOlaY: U.uOlaY });
+  Object.assign(sh.uniforms, { uPaperTex: U.uPaperTex, uPaper: U.uPaper, uRect: U.uRect, uRad: U.uRad, uYmax: U.uYmax, uOutR: U.uOutR, uPoche: U.uPoche, uPocheC: U.uPocheC, uPaperLift: U.uPaperLift, uSinTecho: U.uSinTecho, uOla: U.uOla, uOlaY: U.uOlaY });
   sh.vertexShader = 'varying vec3 vSwP; attribute vec4 aCtr; varying vec4 vCtr; uniform vec4 uOla; uniform vec2 uOlaY;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\n vSwP = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz; vCtr = vec4((modelMatrix * instanceMatrix)[3].xyz, 3.0);\n#else\n vSwP = (modelMatrix * vec4(transformed, 1.0)).xyz; vCtr = aCtr;\n // al llegar la ola, cada mueble cae unos centímetros y se asienta (la decoración, desde más arriba)\n if (uOla.w > 0.5 && aCtr.w > 1.5 && vSwP.y > uOlaY.x && vSwP.y < uOlaY.y) { float oq = clamp((uOla.z - distance(aCtr.xz, uOla.xy)) / 2.2, 0.0, 1.0); if (oq > 0.0) transformed.y += (aCtr.w > 2.5 ? 0.42 : 0.2) * (1.0 - oq) * (1.0 - oq) * abs(cos(oq * 5.5)); }\n#endif');
   sh.fragmentShader = ZONE_GLSL + '\n' + sh.fragmentShader;
 }
@@ -430,7 +445,7 @@ function sw(mat) {
     hookZones(sh);
     sh.fragmentShader = sh.fragmentShader
       // poché: la cara interior que deja ver el corte se pinta como relleno de muro en sección
-      .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n#ifdef POCHE\n if (!gl_FrontFacing && uPoche > 0.5) { gl_FragColor = vec4(0.014, 0.014, 0.013, 1.0); return; }\n#endif')
+      .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n#ifdef POCHE\n if (!gl_FrontFacing && uPoche > 0.5) { gl_FragColor = vec4(uPoche > 1.5 ? uPocheC : vec3(0.014, 0.014, 0.013), 1.0); return; }\n#endif')
       .replace('#include <map_fragment>', '#include <map_fragment>\n SIN_TECHO\n vec2 zb = zoneSB(); float swS = zb.x;\n if (vCtr.w > 2.5 && swS < 0.5) discard;')
       .replace('#include <normal_fragment_begin>', 'diffuseColor.rgb = mix(paperCol() * (1.0 - hatchOf()), diffuseColor.rgb, swS);\n diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0, 0.36, 0.07), clamp(zb.y, 0.0, 1.0) * 0.8);\n roughnessFactor = mix(1.0, roughnessFactor, swS); metalnessFactor = mix(0.0, metalnessFactor, swS);\n#include <normal_fragment_begin>')
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\n material.clearcoat *= swS;\n#endif')
@@ -633,7 +648,7 @@ function wall(a, b, o = {}) {
   const piece = (x0, x1, y0, y1, mm = m) => {
     if (x1 - x0 < .005 || y1 - y0 < .005) return;
     const root = parent === scene ? scene : (parent === up1 || parent.parent === up1) ? up1 : parent === up2 ? up2 : null;
-    if (root) { if (!LIDS.has(root)) LIDS.set(root, []); LIDS.get(root).push({ q: [W(x0, -t / 2), W(x1, -t / 2), W(x1, t / 2), W(x0, t / 2)], y0: base + y0, y1: base + y1 }); }
+    if (root) { if (!LIDS.has(root)) LIDS.set(root, []); LIDS.get(root).push({ q: [W(x0, -t / 2 - .021), W(x1, -t / 2 - .021), W(x1, t / 2 + .021), W(x0, t / 2 + .021)], y0: base + y0, y1: base + y1 }); }
     const g = new THREE.BoxGeometry(x1 - x0, y1 - y0, t); g.translate((x0 + x1) / 2, (y0 + y1) / 2, 0); uvM(g);
     const me = new THREE.Mesh(g, mm); me.castShadow = me.receiveShadow = true; grp.add(me);
   };
@@ -1252,11 +1267,14 @@ function lkDrawable(m, hatch, opts = {}) {
   m.onBeforeCompile = (sh, r) => { b(sh, r); sh.uniforms.uTimeW = TW; sh.fragmentShader = '#define vDrawW vSwP\n' + sh.fragmentShader; };
   return m;
 }
+const TOPE_AGUA = { value: 1 };   // lo más que brilla el agua, según la exposición
 const MIRRORS = [];   // espejos redondos {g, r, x, y, z} o rectangulares {g, w, h, x, y, z}
 const CM = (b => ({ ...b, has: k => b.has(k), build: (k, o) => { const m = b.build(k, o);
   if (k === 'water') {   // el vaso que se ve bajo el agua es el del jacuzzi (o el de la tina): medidas en mundo + (30, 24), mosaico de 5 cm y cáusticas
     const f = m.onBeforeCompile, key = m.customProgramCacheKey ? m.customProgramCacheKey() : k; m.customProgramCacheKey = () => key + '-jac';
-    m.onBeforeCompile = (s, r) => { f(s, r); s.fragmentShader = s.fragmentShader.replace('vec2 bMin = mix(vec2(24.20, 25.60), vec2(50.42, 47.22), isGarden);', 'float tina = step(22.0, pl0.y); vec2 bMin = mix(vec2(31.89, 18.39), pl0 - 0.35, tina);').replace('vec2 bMax = mix(vec2(37.80, 30.40), vec2(61.55, 49.55), isGarden);', 'vec2 bMax = mix(vec2(33.36, 19.83), pl0 + 0.35, tina);').replace('float fullDepth = mix(1.36, 0.92, isGarden);', 'float fullDepth = mix(0.90, 0.35, tina);').replace('float tileSize = mix(0.20, 0.14, isGarden);', 'float tileSize = 0.05;'); }; return m; }
+    m.onBeforeCompile = (s, r) => { f(s, r); s.fragmentShader = s.fragmentShader.replace('vec2 bMin = mix(vec2(24.20, 25.60), vec2(50.42, 47.22), isGarden);', 'float tina = step(22.0, pl0.y); vec2 bMin = mix(vec2(31.89, 18.39), pl0 - 0.35, tina);').replace('vec2 bMax = mix(vec2(37.80, 30.40), vec2(61.55, 49.55), isGarden);', 'vec2 bMax = mix(vec2(33.36, 19.83), pl0 + 0.35, tina);').replace('float fullDepth = mix(1.36, 0.92, isGarden);', 'float fullDepth = mix(0.90, 0.35, tina);').replace('float tileSize = mix(0.20, 0.14, isGarden);', 'float tileSize = 0.05;')
+        .replace('roughnessFactor = 0.022;', '{ float lA = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)); diffuseColor.rgb = mix(vec3(lA), diffuseColor.rgb, 0.38) * vec3(0.80, 0.90, 0.87); } roughnessFactor = 0.05;')   // agua clara sobre piedra, no alberca turquesa
+        .replace('void main() {', 'uniform float uTopeAgua;\nvoid main() {').replace('#include <opaque_fragment>', '{ float mx = max(outgoingLight.r, max(outgoingLight.g, outgoingLight.b)); outgoingLight *= min(1.0, uTopeAgua * (1.0 + 0.25 * log(max(mx / uTopeAgua, 1.0))) / max(mx, 1e-4)); }\n#include <opaque_fragment>'); s.uniforms.uTopeAgua = TOPE_AGUA; }; return m; }   // el sol en el agua brilla, pero no quema la foto
   if (!/^rug/.test(k)) return m;   // tapetes: las cuerdas finas se funden a distancia con el eje más comprimido; si no, hacían moiré al caminar
   const f = m.onBeforeCompile, key = m.customProgramCacheKey ? m.customProgramCacheKey() : k; m.onBeforeCompile = (s, r) => { f(s, r); s.fragmentShader = s.fragmentShader.replace(/mix\(lkPxM, lkPx, 0\.2\d\)/g, 'lkPx * 2.2').replace(/min\(rPx, max\(fwidth\((p[xy]Plan)\) \* 0\.52, 1e-4\)\)/g, 'max(fwidth($1) * 2.0, 1e-4)'); }; m.customProgramCacheKey = () => key + '-sm'; return m; } }))(window.LINTEL_CODEMAT);
 CM.init({ THREE, drawable: lkDrawable, rgb: (r, g, b) => new THREE.Color().setRGB(r, g, b) });
@@ -2696,14 +2714,14 @@ function palmMats() {
     const pal = dry ? [[150, 120, 70], [128, 100, 58], [170, 140, 84]] : [[66, 86, 48], [54, 74, 40], [82, 98, 58], [92, 104, 66], [60, 82, 52]];
     g.lineCap = 'round';
     g.strokeStyle = dry ? 'rgb(110,84,50)' : 'rgb(96,88,56)'; g.lineWidth = 4; g.beginPath(); g.moveTo(w / 2, h); g.lineTo(w / 2, 0); g.stroke();
-    for (let i = 0; i < 64; i++) {
-      const t = i / 64, y = h * (1 - t) - 4, len = w / 2 * (0.35 + 0.65 * Math.sin(Math.PI * Math.min(1, t * 1.05 + .05))) * (0.92 + r() * .08);
+    for (let i = 0; i < 88; i++) {
+      const t = i / 88, y = h * (1 - t) - 4, len = w / 2 * (0.35 + 0.65 * Math.sin(Math.PI * Math.min(1, t * 1.05 + .05))) * (0.92 + r() * .08);
       [-1, 1].forEach(sd => { const c = pal[Math.floor(r() * pal.length)], v = Math.floor(r() * 16 - 8);
-        g.strokeStyle = `rgb(${c[0] + v},${c[1] + v},${c[2] + v})`; g.lineWidth = 2.6 - t * .8;
+        g.strokeStyle = `rgb(${c[0] + v},${c[1] + v},${c[2] + v})`; g.lineWidth = 3.5 - t * .9;
         g.beginPath(); g.moveTo(w / 2, y); g.quadraticCurveTo(w / 2 + sd * len * .55, y - 7 - r() * 3, w / 2 + sd * len, y - 20 - t * 8); g.stroke(); });
     }
   });
-  const mk = (tx, col) => M({ map: tx, color: col, alphaTest: .45, side: DS, roughness: .7 });
+  const mk = (tx, col) => M({ map: tx, color: col, alphaTest: .3, alphaToCoverage: !MOBILE, side: DS, roughness: .7 });
   const gt = frond(false);
   return (_palmM = { a: mk(gt, 0xffffff), b: mk(gt, 0xc9d3a8), dry: mk(frond(true), 0xffffff), trunk: M({ color: 0x7b6c5a, roughness: .95 }) });
 }
@@ -2711,8 +2729,8 @@ function palm(x, y, s = 1) {
   const g = G(x, y), pm = palmMats(), lean = rr(-.25, .25), H = 2.7 * s, ph = rr(0, 7);
   const trunkAt = t => [lean * t * t * s * 1.2, H * t, lean * .4 * t * s];
   const top = trunkAt(1);
-  tb(g, [0, .35, .7, 1].map(trunkAt), .06 * s, pm.trunk, 16, 8);
-  for (let k = 1; k < 22; k++) { const t = k / 22, p = trunkAt(t); tr(g, .066 * s * (1 - t * .1), .006 * s, p[0], p[1], p[2], pm.trunk, PI / 2, 12); }
+  tb(g, [0, .35, .7, 1].map(trunkAt), .088 * s, pm.trunk, 16, 14);
+  for (let k = 1; k < 22; k++) { const t = k / 22, p = trunkAt(t); tr(g, .092 * s * (1 - t * .06), .007 * s, p[0], p[1], p[2], pm.trunk, PI / 2, 14); }
   const build = (n, Lr, upR, wMax, rise) => {
     const out = [];
     for (let f = 0; f < n; f++) {
@@ -2725,16 +2743,16 @@ function palm(x, y, s = 1) {
       for (let k = 0; k <= N; k++) {
         const t = k / N, p = P(t), q = P(Math.min(1, t + .04)), p0 = P(Math.max(0, t - .04)), tan = q.sub(p0).normalize();
         const side = new THREE.Vector3().crossVectors(tan, new THREE.Vector3(0, 1, 0)).normalize(), w = wMax * s * (.3 + .7 * Math.sin(Math.PI * Math.min(1, t * 1.05 + .05)));
-        [-1, 1].forEach(sd => { pos.push(p.x + side.x * w * sd * .86, p.y + side.y * w * sd * .86 - w * .42, p.z + side.z * w * sd * .86); uv.push(sd < 0 ? 0 : 1, t); });
-        if (k < N) { const i = k * 2; idx.push(i, i + 1, i + 2, i + 1, i + 3, i + 2); }
+        [-1, 0, 1].forEach(sd => { pos.push(p.x + side.x * w * sd * .86, p.y + side.y * w * sd * .86 - w * .42 * Math.abs(sd), p.z + side.z * w * sd * .86); uv.push(sd * .5 + .5, t); });   // la fronda dobla en su nervio, como una quilla
+        if (k < N) { const i = k * 3; idx.push(i, i + 1, i + 3, i + 1, i + 4, i + 3, i + 1, i + 2, i + 4, i + 2, i + 5, i + 4); }
       }
       const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); ge.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); ge.setIndex(idx); ge.computeVertexNormals(); out.push(ge);
     }
     return out;
   };
-  const green = build(18, [1.5, 1.95], [.15, .6], .34, .05);
+  const green = build(26, [1.45, 1.95], [.05, .85], .4, .05);
   const m1 = _m(g, mergeGeometries(green.filter((_, i) => i % 2 === 0)), pm.a, 0, 0, 0), m2 = _m(g, mergeGeometries(green.filter((_, i) => i % 2)), pm.b, 0, 0, 0);
-  const dry = _m(g, mergeGeometries(build(6, [.9, 1.3], [-.55, -.25], .26, -.05)), pm.dry, 0, 0, 0);
+  const dry = _m(g, mergeGeometries(build(9, [.9, 1.3], [-.55, -.25], .26, -.05)), pm.dry, 0, 0, 0);
   [m1, m2, dry].forEach(m => { m.userData.noEdge = true; });
   return g;
 }
@@ -2769,7 +2787,8 @@ function prepGeo(o, rel, line = false, ctr = null) {
   if (!line && geo.attributes.normal) { const n = geo.attributes.normal; for (let i = 0; i < n.count; i++) if (!(Math.abs(n.getX(i)) + Math.abs(n.getY(i)) + Math.abs(n.getZ(i)) > .01)) n.setXYZ(i, 0, 1, 0); }   // los vértices de triángulos colapsados quedan sin normal y pintarían manchas negras
   return geo;
 }
-function bake(grp) {
+const CORTADAS = new Map();   // por grupo: las piezas de mueble que atraviesa el corte de su maqueta (ver TAPA)
+function bake(grp, corte) {
   grp.updateMatrixWorld(true);
   const byMat = new Map(), edges = [], kill = [], ctrs = new Map(), bb = new THREE.Box3(), cv = new THREE.Vector3();
   // el centro de cada mueble (el grupo que armó G()); lo muy grande, como un piso, sigue llegando por piezas
@@ -2781,6 +2800,7 @@ function bake(grp) {
     const c = ctrOf(o), ctr = o.userData.decor ? [...(c || [0, 0, 0]), 3] : c ? [...c, 2] : [0, 0, 0, 1];
     if (o.userData.decor && !c) { o.getWorldPosition(cv); ctr[0] = cv.x; ctr[1] = cv.y; ctr[2] = cv.z; }
     const geo = prepGeo(o, grp, false, ctr);
+    if (corte && !o.material.transparent && !o.material.alphaTest && !(_palmM && o.material === _palmM.trunk) && o.material.side === THREE.FrontSide) { geo.computeBoundingBox(); const b = geo.boundingBox; if (b.min.y < corte - .02 && b.max.y > corte && b.max.x - b.min.x > .015 && b.max.z - b.min.z > .015) { if (!CORTADAS.has(grp)) CORTADAS.set(grp, []); CORTADAS.get(grp).push(geo); } }
     if (!byMat.has(o.material)) byMat.set(o.material, []);
     byMat.get(o.material).push(geo);
     if (!o.userData.noEdge && !o.userData.decor && o.material.transparent !== true) {   // la decoración nunca sale en el dibujo: sin contorno
@@ -2801,7 +2821,7 @@ function bake(grp) {
   });
   if (edges.length) { const l = new THREE.LineSegments(mergeGeometries(edges), edgeMat); l.raycast = () => {}; grp.add(l); }
 }
-bake(furn);
+bake(furn, MAQUETAS[0].techo);
 
 /* ================== PLANTA ALTA: MOBILIARIO (ARQ-02) ================== */
 /* piezas de recámara y baño: frente local +z */
@@ -2843,7 +2863,7 @@ GY = F1; GP = paFurn;
 K.nivel(F1, paFurn); amueblarPA(K, paFurn);
 GY = 0; GP = null;
 await LDstep('build', .52, 'AMUEBLANDO');
-bake(paFurn);
+bake(paFurn, F1 + MAQUETAS[1].techo);
 // La semilla de rnd() queda donde la dejaba la planta alta anterior (closetRun consumía llamadas): así plantas, pastos, botellas, cajas y lienzos
 // de la planta baja restante y la terraza salen igual que antes. Los cuartos nuevos de planta alta usan kRng propio y no dependen de este valor.
 _sd = -2098222884;
@@ -2863,7 +2883,7 @@ GY = F2; GP = tFurn;
 K.nivel(F2, tFurn); amueblarTerraza(K);
 GY = 0; GP = null;
 await LDstep('build', .57, 'AMUEBLANDO');
-bake(tFurn);
+bake(tFurn, F2 + MAQUETAS[2].techo);
 
 texStoneWall.repeat.set(1.5, 2.1);
 // pantalla domótica, videoportero, arbotantes y luces lineales de cochera
@@ -2902,9 +2922,9 @@ function scan(m, diff, nor, rep, o = {}) {
 // terreno: el mismo de la obra (obra/world.js): ladera costera seca. El color sale de ruido en metros de mundo a ~9, ~45 y ~220 m, así que no se repite ni hace cuadros
 /* aire: lo lejano se va hacia el azul del horizonte (y hacia el color del sol cuando se mira a él), con la misma mezcla que el cielo: el suelo, los cerros y el cielo se encuentran sin línea.
    uAf: lo de afuera se expone para verse también desde adentro (la foto de interiores compensa la ventana) */
-const AIRE = { uAirL: { value: new THREE.Color() }, uAirS: { value: new THREE.Color() }, uAirD: { value: new THREE.Vector2(1, 0) }, uAirK: { value: 0 }, uAf: { value: 1 }, uSolV: { value: new THREE.Vector3(0, 1, 0) } };
+const AIRE = { uAirL: { value: new THREE.Color() }, uAirS: { value: new THREE.Color() }, uAirD: { value: new THREE.Vector2(1, 0) }, uAirK: { value: 0 }, uAf: { value: 1 }, uMq: { value: 0 }, uSolV: { value: new THREE.Vector3(0, 1, 0) } };
 const AIRE_GLSL = `
-uniform vec3 uAirL, uAirS, uSolV; uniform vec2 uAirD; uniform float uAirK, uAf;
+uniform vec3 uAirL, uAirS, uSolV; uniform vec2 uAirD; uniform float uAirK, uAf, uMq;
 vec3 aireEn(vec3 d) { float s = max(dot(normalize(d.xz + 1e-5), uAirD), 0.0); return mix(uAirL, uAirS, 0.18 * s + 0.62 * s * s * s * s); }
 `;
 const RUIDO_SUELO = `
@@ -2925,8 +2945,8 @@ function suelo(m, tono) {   // tono 'seco' = ladera; 'jardin' = césped regado
       vec4 g1 = texture2D(map, vMapUv), g2 = texture2D(map, mat2(.799, .602, -.602, .799) * vMapUv * .37 + vec2(.31, .77)), ga = texture2D(map, vMapUv, 15.5);
       vec4 gt = mix(g1, g2, smoothstep(.36, .64, gN(gp / 6.3 + 5.1) * .7 + gN(gp / 2.3) * .3)); gt = mix(gt, ga, smoothstep(60., 250., lejos));
       ${tono === 'seco' ? `// granito descompuesto claro, con manchones de tierra y de zacate seco; encima, el chaparral lejano pintado mata por mata (cerca del ojo hay matas de verdad)
-      vec3 gc = vec3(.335, .285, .215); gc = mix(gc, vec3(.445, .395, .315), smoothstep(.44, .74, n45 * .6 + n9 * .4)); gc = mix(gc, vec3(.245, .198, .142), smoothstep(.55, .78, n220 * .5 + (1. - n9) * .5) * .8);
-      gc = mix(gc, vec3(.300, .272, .165), smoothstep(.48, .70, n45 * .35 + n9 * .35 + (1. - n220) * .3) * .7); gc *= .90 + .2 * n9;
+      vec3 gc = vec3(.312, .284, .240); gc = mix(gc, vec3(.418, .390, .340), smoothstep(.44, .74, n45 * .6 + n9 * .4)); gc = mix(gc, vec3(.222, .196, .160), smoothstep(.55, .78, n220 * .5 + (1. - n9) * .5) * .8);
+      gc = mix(gc, vec3(.268, .256, .178), smoothstep(.48, .70, n45 * .35 + n9 * .35 + (1. - n220) * .3) * .7); gc *= .90 + .2 * n9;
       gc *= clamp(mix(vec3(1.), gt.rgb / ga.rgb, .8), .5, 1.5);
       float casaD = max(abs(gp.x) - 6.2, abs(gp.y) - 10.), cub = smoothstep(6., 60., casaD) * clamp(.30 + .75 * n45 + .35 * (n220 - .5) + .3 * (n9 - .5), 0., .9);
       vec3 vm = vec3(.105, .112, .068) * (.8 + .5 * n9), vs = vec3(0.); float cu = 0.;
@@ -2936,7 +2956,8 @@ function suelo(m, tono) {   // tono 'seco' = ladera; 'jardin' = césped regado
           if (m > best) { best = m; cb = mix(vec3(.150, .158, .090), vec3(.120, .135, .092), h2) * (1.05 - .55 * smoothstep(-.6, .9, sb) * d) * (.75 + .5 * gN(e * 22. + c)); } }
         float w = 1. - smoothstep(.18, .55, gx / T); vs += mix(vm * cub * .62, cb * best, w) * (1. - cu); cu += mix(cub * .62, best, w) * (1. - cu); }
       float cerca = max(smoothstep(26., 75., gd), smoothstep(12., 22., cameraPosition.y) * smoothstep(11., 20., casaD)); gc = mix(gc, gc * (1. - cu) + vs, cerca);
-      { vec3 nT = zN(); float pend = 1. - abs(nT.y); gc = mix(gc, vec3(.33, .29, .235) * (.7 + .5 * n9), smoothstep(.16, .42, pend) * .55); }` : `vec3 gc = mix(vec3(.105, .135, .045), vec3(.165, .185, .07), smoothstep(.3, .7, gN(gp / 1.7 + 9.) * .6 + gN(gp / .45) * .4)); gc *= clamp(mix(vec3(1.), gt.rgb / ga.rgb, 1.3), .35, 1.8);`}
+      { vec3 nT = zN(); float pend = 1. - abs(nT.y); gc = mix(gc, vec3(.315, .29, .25) * (.7 + .5 * n9), smoothstep(.16, .42, pend) * .55); }` : `vec3 gc = mix(vec3(.105, .135, .045), vec3(.165, .185, .07), smoothstep(.3, .7, gN(gp / 1.7 + 9.) * .6 + gN(gp / .45) * .4)); gc *= clamp(mix(vec3(1.), gt.rgb / ga.rgb, 1.3), .35, 1.8);`}
+      ${tono === 'seco' ? 'gc = mix(gc, vec3(.50, .475, .43) * (.975 + .05 * n9), uMq);   // la base de la maqueta: lisa y clara, para que mande la casa' : ''}
       diffuseColor.rgb = gc; }`).replace('#include <fog_fragment>', '').replace('#include <tonemapping_fragment>', `{ vec3 vA = vSwP - cameraPosition; gl_FragColor.rgb = mix(gl_FragColor.rgb, aireEn(vA) * uAf, (1. - exp(-pow(length(vA) / 1250., 1.15))) * uAirK); }
 #include <tonemapping_fragment>`); };
   m.customProgramCacheKey = () => 'suelo-' + tono; m.needsUpdate = true;
@@ -3001,7 +3022,7 @@ const deCampo = (m, clave) => { const antes = m.onBeforeCompile; m.onBeforeCompi
   const libre = (x, z) => !(Math.abs(x) < 9.5 && z > -13 && z < 14.5) && !(Math.abs(x + 1) < 9.5 && z > 8 && z < 34) && !(x > -2 && x < 15 && z > 8 && z < 34);
   const puesta = (geo, m, n, d0, d1, pw, s0, s1, cols, ralo = .3, par) => { const im = new THREE.InstancedMesh(geo, m, n), i2 = par && new THREE.InstancedMesh(par[0], par[1], n); let k = 0;
     for (let t = 0; k < n && t < n * 30; t++) { const a = r() * 6.283, d = d0 + Math.pow(r(), pw) * (d1 - d0), x = Math.cos(a) * d, z = Math.sin(a) * d; if (ruido2(x * .07 + 31, z * .07 + 7) < ralo + r() * .3 || !libre(x, z)) continue;
-      const s = s0 + r() * r() * (s1 - s0); ob.position.set(x, Math.max(-.03, d > 60 ? cerro(x, z) - .1 * s : -.03), z); ob.rotation.set(0, r() * 6.283, 0); ob.scale.set(s, s * (.75 + r() * .5), s); ob.updateMatrix(); im.setMatrixAt(k, ob.matrix); im.setColorAt(k, c.set(cols[Math.floor(r() * cols.length)]).multiplyScalar(.85 + r() * .3)); if (i2) { i2.setMatrixAt(k, ob.matrix); i2.setColorAt(k, c.multiplyScalar(.52)); } k++; }
+      const s = s0 + r() * r() * (s1 - s0); ob.position.set(x, Math.max(-.03, d > 60 ? cerro(x, z) - .1 * s : -.03), z); ob.rotation.set(0, r() * 6.283, 0); ob.scale.set(s * (.78 + r() * .5), s * (.65 + r() * .6), s * (.78 + r() * .5)); ob.updateMatrix(); im.setMatrixAt(k, ob.matrix); im.setColorAt(k, c.set(cols[Math.floor(r() * cols.length)]).multiplyScalar(.85 + r() * .3)); if (i2) { i2.setMatrixAt(k, ob.matrix); i2.setColorAt(k, c.multiplyScalar(.52)); } k++; }
     for (const q of i2 ? [im, i2] : [im]) { q.count = k; gajos(q); } };
   // en ocho gajos alrededor de la casa: solo se dibujan los que caen en cuadro, y después de la casa (lo que tapa un muro no se pinta)
   const gajos = q => { const L = Array.from({ length: 8 }, () => []), M4 = new THREE.Matrix4(), C3 = new THREE.Color(); for (let i = 0; i < q.count; i++) { q.getMatrixAt(i, M4); L[Math.floor((Math.atan2(M4.elements[14], M4.elements[12]) / PI + 1) * 4) % 8].push(i); }
@@ -3012,20 +3033,22 @@ const deCampo = (m, clave) => { const antes = m.onBeforeCompile; m.onBeforeCompi
   // mata de chaparral: ramitas de hoja menuda sobre un corazón oscuro
   const s0 = _sd; _sd = 2207; const tmp = new THREE.Group();
   const mata = mergeGeometries([[0, .26, 0, .44, 20], [.38, .2, .14, .3, 10], [-.3, .22, -.2, .33, 11], [.02, .18, -.4, .28, 8]].map(([x, y, z, R, n]) => crown(tmp, x, y, z, R, MOBILE ? n >> 1 : n, mat.oliveLeaf, .15, .72).geometry)); { const p = mata.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, Math.max(-.04, p.getY(i))); }
-  puesta(mata, hojaDe(mat.oliveLeaf.map, 0xffffff, 'mata'), Math.round(720 * half), 13, 95, 1.35, .7, 1.9, [0x8d9270, 0x7d8562, 0x9b9a74, 0x6f7a5c, 0xa39c78], .2, [bulto([[0, .2, 0, .34], [.32, .14, .12, .22], [-.26, .15, -.18, .25]], 1), liso]);
+  const mata2 = mergeGeometries([[0, .16, 0, .3, 13], [.44, .13, .1, .27, 9], [-.4, .14, .2, .25, 8], [.1, .12, -.46, .24, 7], [-.3, .1, -.4, .2, 5]].map(([x, y, z, R, n]) => crown(tmp, x, y, z, R, MOBILE ? n >> 1 : n, mat.oliveLeaf, .13, .5).geometry)); { const p = mata2.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, Math.max(-.04, p.getY(i))); }
+  const hojaMata = hojaDe(mat.oliveLeaf.map, 0xffffff, 'mata');
+  puesta(mata, hojaMata, Math.round(400 * half), 13, 95, 1.35, .45, 2.0, [0x8a8d72, 0x7a7f64, 0x96937a, 0x6d755e, 0x9c9680], .2, [bulto([[0, .2, 0, .34], [.32, .14, .12, .22], [-.26, .15, -.18, .25]], 1), liso]);
+  puesta(mata2, hojaMata, Math.round(420 * half), 12.5, 90, 1.3, .5, 1.9, [0xa09c88, 0x8f8c78, 0xaaa189, 0x84866f, 0xb0a890], .16, [bulto([[0, .12, 0, .24], [.42, .1, .1, .2], [-.38, .1, .18, .19], [.1, .09, -.44, .18]], 1, .6), liso]);
   puesta(arriba(bulto([[0, .22, 0, .46], [.42, .16, .15, .3], [-.32, .18, -.28, .34]], 1), .45), liso, Math.round(3400 * half), 88, 420, 1.15, .9, 2.4, [0x5f6748, 0x6d7152, 0x545f44, 0x77754f, 0x666a4c], .24);
   puesta(arriba(blades(26, .24, .14, .42, .012)), liso, Math.round(1700 * half), 12.5, 62, 1.2, .6, 1.5, [0xa89c74, 0x97906a, 0xb3a682, 0x858260], .22);
   puesta(bulto([[0, .1, 0, .34], [.3, .05, .1, .18]], 2, .62, .5), liso, Math.round(150 * half), 14, 130, 1.1, .4, 2.0, [0xb3a894, 0xa89c88, 0xc0b6a4, 0x9a9082], .2);
-  // árboles: cipreses italianos (columna angosta, apretada, verde grisáceo) en grupo al poniente y olivos de copa abierta
+  // árboles: encinos de la zona (copa ancha y baja, varios troncos) y olivos de copa abierta; cada uno girado y estirado distinto para que no se repitan
   const cz = deCampo(new THREE.MeshStandardMaterial({ color: 0x6b5a48, roughness: 1 }), 'liso2');
-  const perfil = t => .5 * Math.pow(Math.sin(PI * Math.min(1, .10 + .90 * Math.pow(t, .82))), .62) * (1 - .25 * t), CH = 7.2, alma = (() => { const g = new THREE.CylinderGeometry(1, 1, 1, MOBILE ? 14 : 22, MOBILE ? 18 : 34, true), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const t = p.getY(i) + .5, a = Math.atan2(p.getZ(i), p.getX(i)), R = perfil(t) * (.74 + .34 * ruido2(Math.cos(a) * 2.2 + t * 6 + 7, Math.sin(a) * 2.2 + t * 15)); p.setXYZ(i, Math.cos(a) * R, .35 + t * CH, Math.sin(a) * R); } g.deleteAttribute('uv'); g.computeVertexNormals(); return g; })();
-  const ramas = (() => { const l = [], n = MOBILE ? 300 : 620; for (let i = 0; i < n; i++) { const t = Math.pow((i + rnd()) / n, .92), a = i * 2.39996 + rr(-.3, .3), R = perfil(t) * rr(.72, .98), s = rr(.34, .52) * (1 - .35 * t), g = new THREE.PlaneGeometry(s * .62, s, 1, 1).translate(0, s * .42, 0);
-      g.rotateX(rr(.12, .34)); g.rotateY(PI / 2 - a + rr(-.7, .7)); g.translate(Math.cos(a) * R, .3 + t * CH * .97, Math.sin(a) * R); const nn = g.attributes.normal; for (let k = 0; k < 4; k++) { const x = Math.cos(a), z = Math.sin(a), q = Math.hypot(1, .35); nn.setXYZ(k, x / q, .35 / q, z / q); } l.push(g); } return mergeGeometries(l); })();
+  const enc = mergeGeometries([[-1.15, 1.75, .1, 1.05, 48], [.1, 2.35, -.25, 1.25, 64], [1.3, 1.85, .35, 1.05, 46], [.3, 1.7, 1.05, .85, 30], [-.35, 1.75, -1.1, .85, 30], [.95, 2.4, -.75, .8, 26]].map(([x, y, z, R, n]) => crown(tmp, x, y, z, R, MOBILE ? n >> 1 : n, mat.oliveLeaf, .24, .62).geometry));
+  const tE = mergeGeometries([vRama([[0, 0, 0], [-.18, .5, .04], [-.55, 1.05, .08], [-1.05, 1.7, .1]], .15, .05, 9, 7), vRama([[.04, 0, 0], [.12, .7, -.08], [.08, 1.4, -.2], [.15, 2.2, -.25]], .17, .05, 9, 7), vRama([[.06, .1, .02], [.45, .75, .15], [.9, 1.3, .3], [1.3, 1.8, .35]], .12, .04, 8, 6), vRama([[.1, .9, 0], [.2, 1.3, .5], [.3, 1.6, 1.0]], .07, .03, 6, 6), vRama([[.1, 1.0, -.1], [-.1, 1.4, -.6], [-.35, 1.7, -1.05]], .07, .03, 6, 6)]);
   const oli = mergeGeometries([[-.5, 2.75, 0, 1.25, 70], [.95, 3.0, .3, 1.0, 46], [-.2, 3.45, -.4, 1.0, 44], [.2, 2.7, .9, .8, 30]].map(([x, y, z, R, n]) => crown(tmp, x, y, z, R, MOBILE ? n >> 1 : n, mat.oliveLeaf, .27, .68).geometry));
-  const tO = mergeGeometries([vRama([[0, 0, 0], [.1, .7, .05], [-.1, 1.4, 0], [-.35, 2.5, .1]], .2, .08, 10, 7), vRama([[0, 1.05, 0], [.45, 1.8, .15], [.9, 2.8, .3]], .1, .04, 7, 6), vRama([[-.05, 1.3, 0], [-.1, 2.3, -.3], [-.2, 3.2, -.4]], .08, .03, 7, 6)]), tC = new THREE.CylinderGeometry(.07, .1, 1.0, 7).translate(0, .45, 0);
-  const A = [[-13.4, -16.5, 1.02], [-14.6, -14.2, .86], [-12.9, -12.6, 1.12], [-14.9, 1.2, .9], [-13.6, 3.0, 1.06], [21.5, -21, 1.1], [23.2, -19.4, .92], [27, 17.5, 1.0], [-27, 12, 1.05], [-28.6, 13.6, .88]];
+  const tO = mergeGeometries([vRama([[0, 0, 0], [.1, .7, .05], [-.1, 1.4, 0], [-.35, 2.5, .1]], .2, .08, 10, 7), vRama([[0, 1.05, 0], [.45, 1.8, .15], [.9, 2.8, .3]], .1, .04, 7, 6), vRama([[-.05, 1.3, 0], [-.1, 2.3, -.3], [-.2, 3.2, -.4]], .08, .03, 7, 6)]);
+  const A = [[-15.5, -17.5, 1.05], [-17.5, 2.5, .95], [23, -20, 1.1], [29, 19, 1.0], [-29, 13, 1.1], [5, -29, .9], [-33, -17, 1.05], [40, -9, 1.05], [-13, 33, .9], [48, 27, 1.1]];
   const B = [[-6, -24, .95], [-20, -4, 1.0], [2.5, -21, .8], [30, -13, 1.05], [19, 3.5, .92], [34, 13, 1.1], [-15.5, 17, .95], [-19, 25, .85], [42, 2, 1.1], [-24, -24, 1.05], [46, -26, 1.1], [54, 10, 1.05], [-38, -6, 1.1], [-44, 18, 1.0], [12, -34, 1.05], [-10, -40, 1.1], [25, 34, .9], [38, 40, 1.05], [-34, 40, 1.05]];
-  [[alma, deCampo(new THREE.MeshStandardMaterial({ color: 0x4a5540, roughness: 1, envMapIntensity: .15 }), 'alma'), A], [ramas, hojaDe(mat.oliveLeaf.map, 0x98a584, 'cipres'), A], [tC, cz, A], [oli, hojaDe(mat.oliveLeaf.map, 0xc9cfb4, 'olivo'), B], [tO, cz, B]].forEach(([g, m, L]) => { const im = new THREE.InstancedMesh(g, m, L.length); L.forEach(([x, z, s], i) => { ob.position.set(x, -.05, z); ob.rotation.set(0, x * 3.7 + z, 0); ob.scale.set(s, s, s); ob.updateMatrix(); im.setMatrixAt(i, ob.matrix); }); im.frustumCulled = false; im.renderOrder = 6; im.userData.noEdge = true; bushRing.add(im); });
+  [[enc, hojaDe(mat.oliveLeaf.map, 0x8f9877, 'encino'), A], [tE, cz, A], [oli, hojaDe(mat.oliveLeaf.map, 0xb9bfa4, 'olivo'), B], [tO, cz, B]].forEach(([g, m, L]) => { const im = new THREE.InstancedMesh(g, m, L.length); L.forEach(([x, z, s], i) => { const h = ruido2(x * 1.3 + 5, z * 1.7), h2 = ruido2(z * 1.9 + 2, x * .8); ob.position.set(x, -.05, z); ob.rotation.set((h - .5) * .12, x * 3.7 + z, (h2 - .5) * .12); ob.scale.set(s * (.8 + .5 * h), s * (.78 + .45 * h2), s * (.85 + .4 * h * h2 + .1)); ob.updateMatrix(); im.setMatrixAt(i, ob.matrix); }); im.frustumCulled = false; im.renderOrder = 6; im.userData.noEdge = true; bushRing.add(im); });
   _sd = s0; }
 // césped con volumen: matitas instanciadas en cuadros de 1.6 m; cada cuadro se apaga a más de 12 m y pierde densidad con la distancia (ver apply)
 const cesped = new THREE.Group(); backdrop.add(cesped);
@@ -3195,7 +3218,7 @@ const SILUETAS = [], silM = [new THREE.MeshBasicMaterial({ shadowSide: THREE.Dou
    new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })];
 function silueta(root) {
   const sets = [[], []];
-  root.children.forEach(o => { const m = o.material; if (!o.isMesh || o.isInstancedMesh || !o.visible || !o.castShadow || Array.isArray(m) || m.transparent || m.alphaTest || !m.isMeshStandardMaterial) return; sets[m.side === THREE.DoubleSide && m.shadowSide !== THREE.BackSide ? 1 : 0].push(o); });
+  root.children.forEach(o => { const m = o.material; if (!o.isMesh || o.isInstancedMesh || !o.visible || !o.castShadow || Array.isArray(m) || m.transparent || m.alphaTest || !m.isMeshStandardMaterial || (_palmM && m === _palmM.trunk)) return; sets[m.side === THREE.DoubleSide && m.shadowSide !== THREE.BackSide ? 1 : 0].push(o); });
   sets.forEach((l, k) => { if (l.length < 2) return;
     let nv = 0, ni = 0; l.forEach(o => { nv += o.geometry.attributes.position.count; ni += o.geometry.index.count; });
     const P_ = new Float32Array(nv * 3), N_ = new Int8Array(nv * 4), I_ = new Uint32Array(ni), v = new THREE.Vector3(), nm = new THREE.Matrix3(); let a = 0, b = 0;
@@ -3250,23 +3273,25 @@ const mirrors = MIRRORS.map(({ g, r, w, h, x, y, z }) => {
   const rf = new Reflector(r ? new THREE.CircleGeometry(r * .96, 48) : new THREE.PlaneGeometry(w, h), { clipBias: .003, textureWidth: 512, textureHeight: 512, color: 0xc4ccd0 });
   new THREE.Matrix4().copy(g.matrixWorld).multiply(new THREE.Matrix4().makeTranslation(x, y + .01, z + .013)).decompose(rf.position, rf.quaternion, rf.scale);
   rf.userData.n = new THREE.Vector3(0, 0, 1).applyQuaternion(rf.quaternion); rf.visible = false; rf.raycast = () => {}; scene.add(rf);
-  const dib = rf.onBeforeRender; rf.onBeforeRender = (...a) => { const v = mirrors.map(m => m.visible); mirrors.forEach(m => { if (m !== rf) m.visible = false; }); const otra = rf.position.y > F1 ? furn : paIn, vo = otra.visible; otra.visible = false; dib.apply(rf, a); otra.visible = vo; mirrors.forEach((m, i) => { m.visible = v[i]; }); };   // un espejo no dibuja a los demás dentro del suyo
+  const dib = rf.onBeforeRender; rf.onBeforeRender = (...a) => { const v = mirrors.map(m => m.visible); mirrors.forEach(m => { if (m !== rf) m.visible = false; }); const otra = rf.position.y > F1 ? furn : paIn, vo = otra.visible; otra.visible = false; muroEspera = muroPlane.constant; muroPlane.constant = 1e5; dib.apply(rf, a); otra.visible = vo; mirrors.forEach((m, i) => { m.visible = v[i]; }); };   // un espejo no dibuja a los demás dentro del suyo
   return rf;
 });
+// en el reflejo el muro recortado sí existe. El recorte se repone antes de que three retome el cuadro principal (al cerrar el del espejo vuelve a leer los planos)
+let muroEspera = null; scene.onAfterRender = () => { if (muroEspera !== null) { muroPlane.constant = muroEspera; muroEspera = null; } };
 // el espejo solo trabaja con la cámara en su mismo cuarto: así los de los baños vecinos no se dibujan detrás del muro
 const mismoCuarto = m => { if (!m.userData.cuarto) { const x = m.position.x + CX + m.userData.n.x * .35, y = m.position.z + CZ + m.userData.n.z * .35, lv = m.position.y; m.userData.cuarto = ZONES.filter(z => { const b = z.y0 || 0; return lv > b && lv < b + 2.8; }).flatMap(z => z.rects.filter(r => x >= r[0] - .1 && x <= r[2] + .1 && y >= r[1] - .1 && y <= r[3] + .1)); }
-  const x = camera.position.x + CX, y = camera.position.z + CZ, h = camera.position.y - m.position.y; return Math.abs(h) < 1.5 && m.userData.cuarto.some(r => x >= r[0] - .05 && x <= r[2] + .05 && y >= r[1] - .05 && y <= r[3] + .05); };
+  const x = DENTRO.x + CX, y = DENTRO.z + CZ, h = DENTRO.y - m.position.y; return Math.abs(h) < 1.5 && m.userData.cuarto.some(r => x >= r[0] - .05 && x <= r[2] + .05 && y >= r[1] - .05 && y <= r[3] + .05); };
 
 /* ---------- tapas del corte: tinta sólida justo bajo el plano de corte ----------
    Un muro cortado es una caja hueca: vista desde arriba, su cara interior cambiaba de grueso con la inclinación y
    parpadeaba. Cada tramo lleva una tapa del tamaño de su huella que viaja 4 mm bajo el corte y solo existe
    mientras el corte pasa por las alturas de ese tramo (un antepecho o un dintel no se tapan fuera de su rango). */
 const uCut = { value: 1e5 };
-const lidMat = new THREE.MeshBasicMaterial({ color: 0x1d1d1f, toneMapped: false, side: THREE.DoubleSide });
+const lidMat = new THREE.MeshBasicMaterial({ color: 0x1d1d1f, toneMapped: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -8 });   // casi al ras del corte: con más hueco asomaba el filo del muro en puntitos
 lidMat.onBeforeCompile = sh => {
   sh.uniforms.uCut = uCut;
   sh.vertexShader = 'uniform float uCut; attribute vec2 aY; varying float vOn;\n' + sh.vertexShader.replace('#include <begin_vertex>',
-    '#include <begin_vertex>\n float cy = uCut - 0.004 - modelMatrix[3].y;\n vOn = step(aY.x, cy) * step(cy, aY.y);\n transformed.y = cy;');
+    '#include <begin_vertex>\n float cy = uCut - 0.0008 - modelMatrix[3].y;\n vOn = step(aY.x, cy) * step(cy, aY.y);\n transformed.y = cy;');
   sh.fragmentShader = 'varying float vOn;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n if (vOn < 0.5) discard;');
 };
 LIDS.forEach((list, root) => {
@@ -3275,6 +3300,15 @@ LIDS.forEach((list, root) => {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aY', new THREE.Float32BufferAttribute(ay, 2));
   const me = new THREE.Mesh(g, lidMat); me.frustumCulled = false; me.raycast = () => {}; me.userData.noEdge = true; root.add(me);
 });
+
+/* En la maqueta el corte también atraviesa clósets, torres y canceles: son cajas huecas y se les veía el fondo negro. TAPA dibuja su cara
+   interior de un solo tono, así el mueble cortado se lee macizo, igual que el muro. Una malla por planta, solo mientras hay maqueta. */
+const MAQ_LUZ = { manana: [.8, .42], mediodia: [.8, .36], dorada: [.82, .3], noche: [.45, 1] };   // por hora: exposición de la maqueta y cuánto sol le toca
+const tapaMat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.BackSide, fog: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -6 });
+if (CORTADAS.has(paFurn)) CORTADAS.get(paFurn).push(new THREE.BoxGeometry(.52, 2.4, 1.9).translate(12.2 - CX, F1 + 1.25, 12.82 - CZ));   // el ducto de instalaciones: hueco de verdad, macizo en la maqueta
+const TAPA = [furn, paFurn, tFurn].map(grp => { const l = CORTADAS.get(grp); if (!l) return null; const g = mergeGeometries(l.map(q => { const o = new THREE.BufferGeometry(); o.setAttribute('position', q.attributes.position); o.setIndex(q.index); return o; }));
+  const me = new THREE.Mesh(g, tapaMat); me.visible = false; me.raycast = () => {}; me.userData.noEdge = me.userData.tapa = true; grp.add(me); return me; });
+CORTADAS.clear();
 
 [scene, riseGrp, furn, up1, paIn, paFurn, up2, tFurn, up3, perg].forEach(silueta);
 
@@ -3376,205 +3410,37 @@ ZONES.forEach(z => { z.y0 = z.y0 ?? 0; });
 
 await LDstep('build', 0.94, 'MATERIALES');
 const D0 = 650, D1 = 46, TH1 = 0.88;   // la mesa de dibujo: de qué tan lejos se ve la lámina y a dónde baja la cámara al arrancar
-/* ---------- guion de cámara ----------
-   TOMAS: una composición principal por espacio (algunos llevan dos). Alturas sobre el piso de su planta.
-     e → e2  ojo al llegar y al salir de la parada: la cámara siempre se desliza un poco, nunca se congela
-     t → t2  mira (t2 solo donde la toma se revela, como la doble altura)
-     f       campo horizontal pensado para 4:3 (ver lenteV) · h: cuánto dura (en unidades de scroll) · via: puntos de paso [x, y, alto?]
-     m       encuadre propio para celular de pie {e, e2, t, t2, f}
-   La ruta es una sola curva continua: esquinas redondeadas, velocidad pareja y mirada resuelta para girar lo menos posible. */
-const TOMAS = [
-  /* 00 patio frontal   */ [{ via: [[6.42, 19.75]], e: [5.7, 1.45, 19.32], e2: [5.15, 1.42, 19.28], t: [1.3, 1.2, 18.72], f: 76, h: 1.6 }],
-  /* 01 pasillo lateral */ [{ via: [[3.2, 19.15], [1.5, 18.95]], e: [.92, 1.42, 18.65], e2: [.9, 1.4, 18.1], t: [.8, 1.12, 9], f: 66, h: 1.6 }],
-  /* 02 andador         */ [{ via: [[1.25, 18.95], [3.2, 19.15], [5.6, 19.25]], e: [6.36, 1.42, 18.6], e2: [6.38, 1.42, 17.3], t: [6.4, 1.35, 9], f: 70, h: 1.76, ver: 0.5 }],
-  /* 03 vestíbulo: aquí corre la ola de planta baja */ [{ via: [[6.4, 15]], e: [6.45, 1.42, 13.5], e2: [6.52, 1.4, 12.35], t: [6.85, 1.35, 5], f: 76, h: 4.5 }],
-  /* 04 estudio         */ [{ via: [[6.1, 12.28], [5.25, 12.3], [4.62, 13.3], [4.6, 14.8]], e: [5.2, 1.36, 15.7], e2: [5.42, 1.35, 16.12], t: [2.0, 1.15, 12.4], f: 76, h: 1.76, ver: .03 }],
-  /* 05 baño estudio    */ [{ e: [5.34, 1.42, 16.5], e2: [5.35, 1.42, 16.86], t: [3.1, 1.2, 17.42], f: 78, h: 1.04 }],
-  /* 06 servidores      */ [{ via: [[5.2, 16.3], [2.6, 16.2]], e: [1.92, 1.45, 16.12], e2: [1.86, 1.45, 16.36], t: [2.35, 1.2, 18.1], f: 72, h: 0.96, ver: 0.4 }],
-  /* 07 cochera         */ [{ via: [[2.3, 15.7], [2.6, 14.0], [4.5, 13.2], [5.25, 12.3], [6.3, 12.28], [7.5, 12.6]], e: [7.72, 1.46, 13.5], e2: [7.66, 1.5, 14.24], t: [10.0, 1.0, 17.6], f: 78, h: 1.52 }],
-  /* 08 herramientas    */ [{ via: [[8.15, 14.36], [10.9, 14.36, , , [12.45, 1.3, 14.8]], [11.5, 14.36]], e: [11.92, 1.42, 14.1], e2: [11.92, 1.4, 13.72], t: [11.35, 1.15, 11.9], f: 76, h: 0.96, ver: 0.6 }],
-  /* 09 medio baño      */ [{ via: [[11.85, 14.36], [8.2, 14.45], [8.0, 13.9], [8.0, 13.0], [8.3, 12.32]], e: [9.3, 1.42, 12.32], e2: [9.62, 1.4, 12.72], t: [10.4, 1.2, 12.0], f: 78, h: 1.2, ver: 0.35 }],
-  /* 10 escalera        */ [{ via: [[9.2, 12.32], [8.2, 12.4]], e: [7.4, 1.38, 12.3], e2: [7.18, 1.35, 11.72], t: [11.5, 1.7, 9.0], f: 76, h: 1.6 }],
-  /* 11 comedor         */ [{ e: [6.0, 1.32, 11.3], e2: [5.66, 1.3, 11.28], t: [2.0, 1.1, 8.8], f: 74, h: 1.6 }],
-  /* 12 sala: la doble altura se descubre de abajo hacia arriba */ [
-    { via: [[6.3, 10.9]], e: [6.75, 1.3, 9.9], e2: [7.08, 1.32, 8.35], t: [3.3, 1.05, 3.8], t2: [2.5, 2.75, 4.3], f: 76, h: 3.6, m: { t: [3.0, 1.2, 4.0], t2: [2.0, 2.7, 5.0] } },
-    { via: [[7.2, 6.9], [7.25, 5.2]], e: [7.22, 1.42, 4.55], e2: [7.2, 1.4, 4.12], t: [2.0, 2.35, 7.6], f: 76, h: 1.76 }],
-  /* 13 cocina          */ [{ e: [7.62, 1.36, 4.1], e2: [7.95, 1.35, 4.25], t: [12.0, 1.15, 6.4], f: 74, h: 1.76 }],
-  /* 14 alacena         */ [{ via: [[8.0, 5.4], [8.4, 6.6]], e: [9.95, 1.42, 6.5], e2: [10.2, 1.42, 6.92], t: [10.42, 1.12, 8.3], f: 76, h: 1.12 }],
-  /* 15 lavado          */ [{ via: [[10.8, 6.7], [11.1, 6.1], [11.1, 4.2], [10.1, 3.3]], e: [9.75, 1.42, 2.3], e2: [9.66, 1.4, 1.86], t: [11.7, 1.08, .55], f: 78, h: 1.2 }],
-  /* 16 jardín          */ [{ via: [[9.6, 1.2], [9.4, .58], [8.95, .56]], e: [8.45, 1.42, .62], e2: [7.95, 1.38, .8], t: [1.6, 1.25, 2.4], f: 74, h: 1.6 },
-    { via: [[6.3, .95]], e: [4.95, 1.36, .85], e2: [4.4, 1.35, .82], t: [4.4, 2.25, 6], f: 78, h: 1.6 }],
-  /* 17 llegada: ola de planta alta */ [{ e: [8.75, 1.5, 12.2], e2: [8.72, 1.42, 11.5], t: [3.0, 1.25, 9.3], f: 76, h: 4.14 }],
-  /* 18 sala TV         */ [{ via: [[7.4, 11.2]], e: [6.65, 1.42, 11.2], e2: [6.28, 1.4, 11.34], t: [1.8, 1.05, 9.0], f: 74, h: 1.6 },
-    { e: [6.2, 1.42, 10.7], e2: [6.3, 1.42, 9.9], t: [4.5, 1.85, 4], f: 76, h: 1.6 }],
-  /* 19 recámara 2      */ [{ via: [[6.4, 11.4], [6.3, 12.3], [5.5, 12.45], [4.6, 13.0], [4.4, 14.4]], e: [4.85, 1.42, 15.35], e2: [5.18, 1.4, 15.7], t: [1.9, 1.1, 12.6], f: 76, h: 1.68, ver: .03 }],
-  /* 20 vestidor        */ [{ via: [[5.0, 16.6], [4.75, 17.5]], e: [3.5, 1.42, 17.76], e2: [3.12, 1.42, 17.75], t: [1.0, 1.12, 17.0], f: 76, h: 1.04 }],
-  /* 21 baño completo   */ [{ via: [[4.75, 17.5], [4.6, 15.6], [4.45, 13.6], [5.2, 12.5], [6.3, 12.42], [8.3, 12.4]], e: [9.2, 1.42, 12.38], e2: [9.62, 1.42, 12.3], t: [11.9, 1.15, 12.98], f: 78, h: 1.28 }],
-  /* 22 recámara ppal   */ [{ via: [[8.4, 12.45], [7.1, 12.9], [6.32, 13.2]], e: [6.52, 1.42, 14.34], e2: [6.68, 1.4, 14.72], t: [8.2, 1.2, 19.5], f: 76, h: 1.6 },
-    { via: [[7.0, 15.0]], e: [6.4, 1.4, 16.62], e2: [6.72, 1.4, 16.64], t: [9.7, 1.2, 16.64], f: 76, h: 1.6 }],
-  /* 23 vestidor ppal   */ [{ via: [[6.85, 15.4], [7.9, 14.5], [9.3, 14.22]], e: [10.32, 1.42, 14.42], e2: [10.45, 1.42, 14.8], t: [12.4, 1.15, 15.0], f: 78, h: 1.44 }],
-  /* 24 baño ppal       */ [{ via: [[10.45, 15.4]], e: [10.32, 1.42, 16.0], e2: [10.24, 1.42, 16.48], t: [11.6, 1.2, 18.6], f: 78, h: 1.76, m: { t: [12.0, 1.1, 18.7] } }],
-  /* 25 balcón          */ [{ via: [[10.45, 15.4], [10.3, 14.4], [9.3, 14.22], [7.7, 14.6], [6.85, 15.6], [6.8, 17.5], [8.1, 18.15], [8.7, 18.75]], e: [9.12, 1.44, 19.12], e2: [9.44, 1.42, 19.14], t: [6.0, 1.2, 19.7], f: 76, h: 1.76 }],
-  /* 26 recámara 3      */ [{ via: [[8.7, 18.75], [8.1, 18.15], [6.8, 17.5], [6.95, 15.4], [6.9, 14.7], [6.36, 14.2], [6.33, 13.2], [7.3, 11.2], [8.1, 8.9]], e: [8.18, 1.42, 7.5], e2: [8.64, 1.4, 7.08], t: [11.7, 1.1, 4.1], f: 77, h: 1.6 }],
-  /* 27 vestidor        */ [{ via: [[9.6, 4.15]], e: [10.66, 1.42, 3.9], e2: [10.72, 1.42, 3.36], t: [11.6, 1.15, 2.1], f: 78, h: 1.04 }],
-  /* 28 salita          */ [{ via: [[10.68, 4.0], [9.9, 4.2]], e: [8.2, 1.42, 4.2], e2: [8.02, 1.4, 3.86], t: [9.35, .98, 2.2], f: 78, h: 1.44, m: { t: [9.5, 1.0, 1.9] } }],
-  /* 29 baño            */ [{ via: [[8.45, 3.0], [8.12, 2.2]], e: [8.04, 1.42, 1.5], e2: [8.12, 1.42, 1.18], t: [12.0, 1.15, .98], f: 78, h: 1.28 }],
-  /* 30 vestíbulo: ola de terraza */ [{ e: [8.62, 1.5, 9.0], e2: [8.2, 1.42, 9.75], t: [3.0, 1.2, 10.6], f: 76, h: 3.96 }],
-  /* 31 lavandería      */ [{ via: [[7.35, 11.3], [7.35, 12.7], [7.9, 13.1]], e: [8.5, 1.42, 13.16], e2: [8.86, 1.42, 13.12], t: [11.8, 1.1, 12.45], f: 76, h: 1.04 }],
-  /* 32 baño            */ [{ via: [[7.9, 13.0], [6.5, 12.82]], e: [6.27, 1.42, 13.35], e2: [6.24, 1.42, 13.8], t: [7.42, 1.1, 14.1], f: 78, h: 1.04 }],
-  /* 33 oficina         */ [{ via: [[6.4, 12.85], [7.8, 12.95], [8.12, 13.6], [8.3, 14.45], [9.35, 14.5]], e: [9.6, 1.42, 15.4], e2: [9.66, 1.42, 16.0], t: [12.0, 1.2, 14.0], f: 76, h: 1.6 }],
-  /* 34 archivo         */ [{ e: [9.5, 1.42, 15.9], e2: [9.2, 1.42, 15.9], t: [7.7, 1.08, 15.86], f: 78, h: 0.96 }],
-  /* 35 comedor exterior*/ [{ via: [[9.62, 15.2], [9.4, 14.5], [8.3, 14.45], [8.12, 13.5], [7.45, 12.7], [7.3, 11.6], [6.5, 10.65], [5.6, 10.42], [4.9, 11.2]], e: [4.1, 1.44, 12.0], e2: [3.62, 1.42, 11.95], t: [3.4, 1.25, 5], f: 76, h: 2.4 }],
-  /* 36 asador          */ [{ via: [[4.9, 11.3], [4.9, 9.2]], e: [3.95, 1.42, 7.95], e2: [3.65, 1.42, 7.55], t: [1.7, 1.05, 4.2], f: 76, h: 1.76 }],
-  /* 37 bar             */ [{ e: [3.3, 1.42, 6.95], e2: [3.1, 1.42, 6.58], t: [7.2, 1.15, 4.4], f: 76, h: 1.6 }],
-  /* 38 jacuzzi         */ [{ via: [[4.6, 7.1], [6.4, 7.3], [7.6, 7.3], [8.4, 7.6]], e: [8.95, 1.44, 7.9], e2: [9.12, 1.42, 7.62], t: [9.25, .85, 3.8], f: 76, h: 1.6, m: { t: [9.8, .85, 3.9] } }],
-  /* 39 sala exterior   */ [{ via: [[8.4, 7.6], [7.6, 7.3], [6.2, 7.2], [5.2, 7.5], [5.0, 8.6], [5.2, 12.4]], e: [5.32, 1.42, 13.5], e2: [5.26, 1.42, 13.95], t: [2.0, .95, 17.3], f: 76, h: 1.76 },
-    { via: [[5.5, 15.4]], e: [5.35, 1.42, 17.25], e2: [5.05, 1.42, 17.6], t: [2.0, 1.15, 13.8], f: 76, h: 1.6 }]
-];
-const KEYS = []; let UU = 0;
+/* ---------- línea de tiempo ----------
+   El guion de cámara (estaciones, maquetas y vistas sueltas) vive en recorrido/guion.js. GUION.T son los tramos en orden, medidos en
+   pantallas de scroll: portada → vuelo a la calle → estaciones de dos tomas, con la maqueta de cada planta antes de su primera estación →
+   noche → regreso a la lámina → rollo → mesa. KEYS es la misma línea en puntos con nombre, para las olas y las pruebas. */
+const GUION = crearGuion([0, F1, F2]), UU = GUION.UU, KEYS = [];
 const W3 = a => new THREE.Vector3(a[0] - CX, a[1], a[2] - CZ);
-const NODOS = [], EV = [];   // nodos de la ruta (alturas absolutas) y sucesos que nombran un punto de ella
-const ALTO = 1.52;           // el ojo al caminar
-const nodo = o => { NODOS.push(o); return NODOS.length - 1; };
-const suceso = (n, type, info = {}) => { EV.push({ n, type, ...info }); };
-const paso = (pts, y0) => pts.forEach(([x, y, h, k, t]) => nodo({ p: [x, y0 + (h ?? ALTO), y], k, ...(t ? { t: [t[0], y0 + t[1], t[2]], f: 74 } : {}) }));   // t: hacia dónde se mira al pasar por ahí
-// un vuelo: la mira viaja de un punto a otro (no hay marcha) y dura lo que se le pide
-const vuelo = (p, t, f, largo, o = {}) => nodo({ p, t, f, largo, vuelo: true, ...o });
-let N_PA = -1, N_T = -1;
-// la escalera en U: primer tramo por el sur (y 11.145), vuelta en el descanso y segundo tramo por el norte (y 8.925)
-function subir(y0, alto) {
-  const d = alto * 8 / 17 + 1.56, f = alto + 1.56;
-  paso([[9.2, 11.12, 1.62, .16], [11.25, 11.1, d, , [11.35, d + .2, 8.9]], [11.82, 10.5, d], [11.75, 9.3, d, , [8.6, alto + 1.4, 8.75]], [11.2, 8.96, d + .1], [9.2, 8.94, f - .02, -.04]], y0);
-}
-nodo({ p: [CX, D1 * Math.cos(TH1), CZ + D1 * Math.sin(TH1)], t: [CX, 0, CZ], f: 45, w: 1 });
-suceso(vuelo([13.2, 11.2, 37.5], [6.2, 3.2, 15.5], 54, 2.8, { fm: 58 }), 'aerial');
-suceso(vuelo([3.3, 1.7, 31.2], [6.7, 3.2, 19.4], 62, 2.8), 'street');
-suceso(vuelo([4.2, 1.55, 29.2], [6.5, 3.3, 19.3], 62, 3), 'streetHold');
-suceso(vuelo([6.25, 1.5, 24.6], [6.4, 1.75, 17], 64, 2), 'approach');
-suceso(vuelo([6.4, 1.5, 21.4], [6.4, 1.5, 15], 68, 1.2), 'move', { z: 0 });
-ZONES.forEach((z, i) => {
-  const y0 = z.y0;
-  if (i === PA0) {
-    // a la planta alta: entrar por la puerta cocina–jardín, subir la escalera en U y ver la planta como lámina cortada a 1.20 m
-    paso([[6.3, .95], [7.55, 1.7], [7.85, 2.75], [8.6, 3.08], [9.55, 3.12], [9.55, 4.0], [8.35, 4.7], [8.0, 7.4], [7.72, 8.8], [7.8, 10.2]], 0); N_PA = NODOS.length - 1; subir(0, F1);
-    suceso(nodo({ p: [8.6, F1 + 1.54, 9.45], t: [4.4, F1 + 1.45, 10.3], f: 74 }), 'arrive');
-    suceso(vuelo([6.245, 32.8, 20.4], [6.245, F1, 9.965], 46.8, 2.4, { fm: 59 }), 'sheet');
-    suceso(vuelo([6.245, 32.2, 20.2], [6.245, F1, 9.965], 46.8, 1.8, { fm: 59 }), 'sheetHold');
-    vuelo([8.2, F1 + 7.2, 15.6], [5.2, F1 + .6, 10.0], 66, 1.6);
-  }
-  if (i === T0) {
-    paso([[8.1, 1.7], [8.12, 2.3], [8.45, 3.1], [8.6, 4.4], [8.6, 6.4], [8.1, 7.5], [8.08, 8.8], [7.85, 10.2]], F1); N_T = NODOS.length - 1; subir(F1, F2 - F1);
-    suceso(nodo({ p: [8.7, F2 + 1.54, 9.0], t: [4.6, F2 + 1.4, 10.0], f: 74 }), 'arrive', { lv: 2 });
-    suceso(vuelo([6.245, F2 + 29.6, 20.6], [6.245, F2, 10.3], 46.8, 2.4, { fm: 59 }), 'sheet', { lv: 2 });
-    suceso(vuelo([6.245, F2 + 29, 20.4], [6.245, F2, 10.3], 46.8, 1.8, { fm: 59 }), 'sheetHold', { lv: 2 });
-    vuelo([9.6, F2 + 6.6, 13.6], [5.0, F2 + .8, 10.3], 66, 1.6);
-  }
-  TOMAS[i].forEach((s, j) => {
-    const abs = q => [q[0], y0 + q[1], q[2]], m = s.m || {}, M_ = (a, b) => (a ? abs(a) : b ? abs(b) : undefined), cae = i === PA0 || i === T0;
-    if (s.via) { if (i) suceso(NODOS.length, 'move', { z: i, medio: true }); paso(s.via, y0); } else if (i && !cae) suceso(NODOS.length, 'move', { z: i, medio: true });
-    const t2 = s.t2 || s.t, a = nodo({ p: abs(s.e), t: abs(s.t), f: s.f, ver: s.ver, pm: M_(m.e), tm: M_(m.t), fm: m.f, ...(cae ? { vuelo: true, largo: 1.7 } : {}) });
-    const b = nodo({ p: abs(s.e2), t: abs(t2), f: s.f, largo: s.h, vuelo: true, para: true, pm: M_(m.e2, m.e), tm: M_(m.t2, m.t), fm: m.f });
-    suceso(a, 'eye', { z: i, j }); suceso(b, 'hold', { z: i, j });
-  });
-});
-// el final: la cámara sale de la terraza hacia la calle, sin dejar de ver la casa, mientras anochece
-suceso(vuelo([6.6, F2 + 3.4, 23.2], [5.6, F2 - .4, 14.5], 72, 2.6), 'final');
-vuelo([9.4, 6.0, 30.6], [6.3, 3.6, 17.5], 62, 2.4);
-suceso(vuelo([10.6, 2.2, 32.6], [6.5, 3.55, 18.6], 58, 2.2), 'final');
-suceso(vuelo([9.7, 1.75, 31.0], [6.5, 3.5, 18.6], 58, 5), 'final');
-suceso(nodo({ p: [CX, D1 * Math.cos(TH1), CZ + D1 * Math.sin(TH1)], t: [CX, 0, CZ], f: 45, w: 1, largo: 2.6, vuelo: true }), 'back', { s: 1 });
+const TRAMO = Object.fromEntries(['portada', 'vuelo', 'regreso', 'lamina', 'rollo', 'mesa'].map(k => [k, GUION.T.find(t => t.tipo === k)])), MAQ = [0, 1, 2].map(GUION.maq), ESTS = GUION.ESTACIONES;
+const FACH = GUION.primera(0), NOCHE = GUION.primera(ESTS.length - 1), enP = u => u / UU;
+const P0 = TRAMO.portada.p1, P_AER = enP(TRAMO.vuelo.u0 + .75), P_ST = FACH.p0, P_STH = enP(FACH.u0 + .95), P_IN = MAQ[0].p0, P_PUERTA = enP(GUION.T[FACH.i + 1].u0 + GUION.T[FACH.i + 1].fund);   // la lámina, el dron, la calle (ahí corre la ola de afuera), el fin de la fachada y cuándo se abre la puerta
+const P_PA = MAQ[1].p0, P_T = MAQ[2].p0, P_FIN = enP(NOCHE.u0 + NOCHE.fund), P_NOCHE = enP(NOCHE.u0 + NOCHE.fund + .9);   // desde dónde manda cada planta; anochece entre P_FIN y P_NOCHE
+const P_BACK = TRAMO.regreso.p1, P_ROLL0 = TRAMO.rollo.p0, P_ROLL1 = TRAMO.rollo.p1;
+const P_NIVEL = ['llegada', 'salatv', 'asador'].map(id => GUION.pEst(ESTS.findIndex(E => E.id === id)));   // el momento del recorrido que presta su visibilidad y su luz a «Caminar libre» y a las vistas sueltas de cada planta
+{ const mete = (u, type, o = {}) => KEYS.push({ u, p: enP(u), type, ...o });
+  GUION.T.forEach(t => {
+    if (t.tipo === 'toma') { const o = { z: t.z ?? (t.est ? 39 : 0), lv: t.lv, est: t.est, j: t.j }; mete(t.u0, 'eye', o); if (t === FACH) mete(P_STH * UU, 'calle'); mete(t.j ? t.u1 - .05 : t.u0 + t.fund + .35, 'hold', o); }
+    else if (t.tipo === 'maqueta') { mete(t.u0, 'maqueta', { lv: t.lv }); mete(t.u0 + t.fund + .15, 'ola', { lv: t.lv }); mete(t.u0 + t.fund + 1.2, 'real', { lv: t.lv }); }
+    else mete(t.u0, t.tipo);
+  }); mete(UU, 'fin'); }
+const kIdx = (t, lv) => KEYS.findIndex(k => k.type === t && (lv === undefined || k.lv === lv));
 
-/* De nodos a riel. Se muestrea cada tramo, se redondea cada esquina con una curva (el camino nunca se sale de la línea quebrada),
-   se resuelve hacia dónde mira y al final se reparte el tiempo: la velocidad es pareja, frena y arranca con aceleración limitada
-   y ningún giro pasa de GIRO por unidad de scroll. */
-const VER = .12, GIRO = 17.3 * Math.PI / 180, MARCHA = 2.3, ACEL = 3.2;
-function riel(vert) {
-  const Q = NODOS.map(n => ({ ...n, p: (vert && n.pm) || n.p, t: (vert && n.tm) || n.t, f: vert ? (n.fm || 70) : n.f }));
-  const X = [], Y = [], Z = [], AN = [], KF = [], FV = [], DF = [], WW = [], ini = [];   // muestras
-  const mete = (a) => { X.push(a[0] - CX); Y.push(a[1]); Z.push(a[2] - CZ); };
-  const mid = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)], dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-  mete(Q[0].p); ini.push(0); let desde = Q[0].p;
-  for (let i = 1; i < Q.length; i++) {   // recta hasta donde empieza la curva de la esquina y luego la curva; ini[i]: la muestra más cercana al nodo
-    const a = Q[i - 1].p, b = Q[i].p, c = Q[i + 1] && Q[i + 1].p, L1 = dist(a, b), L2 = c ? dist(b, c) : 0, r = c ? Math.min(L1 * .48, L2 * .48, L1 > 4 && L2 > 4 ? 5 : .6) : 0;
-    const b0 = L1 > 1e-6 ? mid(b, a, r / L1) : b, d = dist(desde, b0), n = Math.max(12, Math.ceil(d / clamp(d / 50, .03, .25)));
-    for (let k = 1; k <= n; k++) mete(mid(desde, b0, k / n));
-    if (r > 1e-4) { const b1 = mid(b, c, r / L2), m = Math.max(12, Math.ceil(2 * r / clamp(r / 12, .03, .25))); for (let k = 1; k <= m; k++) { const t = k / m; mete(mid(mid(b0, b, t), mid(b, b1, t), t)); if (k === Math.ceil(m / 2)) ini[i] = X.length - 1; } desde = b1; }
-    else { ini[i] = X.length - 1; desde = b; }
-  }
-  const N = X.length, S = new Float32Array(N); for (let i = 1; i < N; i++) S[i] = S[i - 1] + Math.hypot(X[i] - X[i - 1], Y[i] - Y[i - 1], Z[i] - Z[i - 1]);
-  const wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), hacia = (i, t) => { const dx = t[0] - CX - X[i], dy = t[1] - Y[i], dz = t[2] - CZ - Z[i], h = Math.hypot(dx, dz); return [Math.atan2(dz, dx), dy / h, h]; };
-  // paradas y vuelos: la mira manda
-  const G = Q.map((q, i) => i).filter(i => Q[i].t);
-  const pone = (i, t, f, w) => { const [a, k, d] = hacia(i, t); AN[i] = AN[i - 1] === undefined ? a : AN[i - 1] + wrap(a - AN[i - 1]); KF[i] = k; FV[i] = f; DF[i] = d; WW[i] = w; };
-  pone(0, Q[0].t, Q[0].f, Q[0].w || 0);
-  for (let g = 1; g < G.length; g++) {
-    const A = G[g - 1], B = G[g], i0 = ini[A], i1 = ini[B], qa = Q[A], qb = Q[B], len = S[i1] - S[i0] || 1;
-    if (qb.vuelo && B === A + 1) { for (let i = i0 + 1; i <= i1; i++) { const u = (S[i] - S[i0]) / len, e = qb.para && !(qb.t[1] !== qa.t[1]) ? u : ease(u); pone(i, mid(qa.t, qb.t, e), lerp(qa.f, qb.f, e), lerp(qa.w || 0, qb.w || 0, e)); } continue; }
-    // caminata: se reparte el giro entre las dos miras; solo se corrige cuando la mirada se aparta mucho de la marcha
-    const M = 56, th0 = AN[i0], [aB, kB, dB] = hacia(i1, qb.t), id = new Int32Array(M + 1), g_ = new Float64Array(M + 1); let q = i0;
-    for (let j = 0; j <= M; j++) { const s = S[i0] + len * j / M; while (q < i1 && S[q] < s) q++; id[j] = q; }
-    for (let j = 0; j <= M; j++) { let a = id[j]; while (a < i1 && S[a] - S[id[j]] < 1.5) a++; const b = a === id[j] ? id[Math.max(0, j - 3)] : id[j]; g_[j] = Math.atan2(Z[a] - Z[b], X[a] - X[b]); }
-    const lam = (qb.ver ?? VER) * Math.min(1, len / 4), ds = len / M; let mejor = null;
-    for (const v of [0, -1, 1]) {
-      const d = wrap(aB - th0), D = v === 0 ? d : d + v * 2 * Math.PI; if (v !== 0 && Math.abs(D) > 1.45 * Math.PI) continue;
-      const T = new Float64Array(M + 1); for (let j = 0; j <= M; j++) T[j] = th0 + D * ease(j / M);
-      const ex = j => { const e = wrap(T[j] - g_[j]), m = Math.abs(e) - 1.15; return m > 0 ? Math.sign(e) * m : 0; };
-      for (let it = 0; it < 700; it++) for (let j = 1; j < M; j++) { const nv = (T[j - 1] + T[j + 1]) / 2 - lam * ds * ds * 4 * ex(j) / (1 + lam * ds * ds * 4); T[j] += 1.5 * (nv - T[j]); }
-      let E = 0; for (let j = 1; j <= M; j++) E += (T[j] - T[j - 1]) ** 2 / ds + lam * 4 * ds * ex(j) ** 2 + Math.abs(T[j] - T[j - 1]) * .35; if (!mejor || E < mejor.E) mejor = { E, T };
-    }
-    const T = mejor.T, ks = [[0, KF[i0]]]; for (let n = A + 1; n < B; n++) if (Q[n].k !== undefined) ks.push([(S[ini[n]] - S[i0]) / len, Q[n].k]); ks.push([1, kB]);
-    for (let i = i0 + 1; i <= i1; i++) {
-      const u = (S[i] - S[i0]) / len, x = u * M, j = Math.min(M - 1, Math.floor(x)); AN[i] = lerp(T[j], T[j + 1], x - j);
-      let c = 0; while (c < ks.length - 2 && u > ks[c + 1][0]) c++; KF[i] = lerp(ks[c][1], ks[c + 1][1], ease(clamp((u - ks[c][0]) / (ks[c + 1][0] - ks[c][0]))));
-      const e = ease(u); FV[i] = lerp(qa.f, qb.f, e); DF[i] = lerp(DF[i0], dB, e); WW[i] = 0;
-    }
-  }
-  // el giro se suaviza un poco para que tampoco cambie de golpe entre tramos
-  for (let r = 0; r < 14; r++) for (let i = 1; i < N - 1; i++) { AN[i] = (AN[i - 1] + 2 * AN[i] + AN[i + 1]) / 4; KF[i] = (KF[i - 1] + 2 * KF[i] + KF[i + 1]) / 4; }
-  // tiempo
-  const C = new Float64Array(N), V = new Float64Array(N).fill(1), Un = new Float64Array(N);
-  for (let i = 1; i < N; i++) C[i] = Math.max(1e-6, (((S[i] - S[i - 1]) / MARCHA) ** 4 + ((AN[i] - AN[i - 1]) / GIRO) ** 4 + ((Math.atan(KF[i]) - Math.atan(KF[i - 1])) / GIRO) ** 4) ** .25);
-  for (let i = 1; i < Q.length; i++) if (Q[i].largo) { let c = 0; for (let k = ini[i - 1] + 1; k <= ini[i]; k++) c += C[k]; const v = c / Q[i].largo; for (let k = ini[i - 1] + (Q[i].para ? 0 : 1); k <= ini[i]; k++) V[k] = Q[i].para ? Math.min(V[k], v) : v; }
-  for (let i = 1; i < N; i++) V[i] = Math.min(V[i], C[i] / Math.max(1e-6, Math.abs(AN[i] - AN[i - 1]) / GIRO));   // tampoco un vuelo gira más rápido
-  V[0] = V[N - 1] = .06;
-  for (let i = 1; i < N; i++) V[i] = Math.min(V[i], Math.sqrt(V[i - 1] ** 2 + 2 * ACEL * C[i])); for (let i = N - 2; i >= 0; i--) V[i] = Math.min(V[i], Math.sqrt(V[i + 1] ** 2 + 2 * ACEL * C[i + 1]));
-  for (let i = 1; i < N; i++) Un[i] = Un[i - 1] + Math.max(2 * C[i] / (V[i] + V[i - 1]), Math.abs(AN[i] - AN[i - 1]) / GIRO);
-  const f32 = a => Float32Array.from(a); return { N, U: Un, X: f32(X), Y: f32(Y), Z: f32(Z), AN: f32(AN), KF: f32(KF), FV: f32(FV), DF: f32(DF), WW: f32(WW), nu: ini.map(i => Un[i]) };
-}
-const RIEL = riel(false), RIELV = riel(true), U0 = 8;
-{ // el riel de pie pasa por los mismos nodos a la misma hora que el acostado
-  let k = 0; const a = RIELV.nu, b = RIEL.nu; RIELV.U = RIELV.U.map(u => { while (k < a.length - 2 && u > a[k + 1]) k++; return b[k] + (b[k + 1] - b[k]) * clamp((u - a[k]) / Math.max(1e-6, a[k + 1] - a[k])); });
-}
-KEYS.push({ u: U0, type: 'auto' });
-{ const evs = EV.map(({ n, medio, ...e }) => ({ u: U0 + (medio ? (RIEL.nu[n - 1] + RIEL.nu[NODOS.findIndex((q, j) => j >= n && q.t)]) / 2 : RIEL.nu[n]), ...e }));
-  [N_PA, N_T].forEach((n, l) => { for (const d of [0, 3]) evs.push({ u: U0 + RIEL.nu[n + d], type: 'climb', ...(l ? { lv: 2 } : {}), pie: d === 0 ? l + 1 : 0 }); });
-  evs.sort((a, b) => a.u - b.u).forEach(e => KEYS.push(e)); UU = KEYS[KEYS.length - 1].u; }
-// de vuelta a la lámina: las llaves con s siguen a dolly(s), igual que la apertura
-[[.65, .9], [.32, .9], [0, 1]].forEach(([s, d]) => { UU += d; KEYS.push({ u: UU, s, type: 'back' }); });
-UU += 3.4; KEYS.push({ u: UU, s: 0, type: 'roll' });     // el rollo de papel cruza la casa construida
-UU += 2.4; KEYS.push({ u: UU, s: 0, type: 'curl' });     // la hoja regresa a la mesa
-KEYS.forEach(k => { k.p = k.u / UU; });
-const kIdx = t => KEYS.findIndex(k => k.type === t), kPie = l => KEYS.findIndex(k => k.pie === l);
-const P0 = KEYS[0].p, P_AER = KEYS[kIdx('aerial')].p, P_ST = KEYS[kIdx('street')].p, P_STH = KEYS[kIdx('streetHold')].p, P_IN = KEYS[kIdx('approach') + 1].p, P_CURL0 = KEYS[kIdx('curl') - 1].p, P_ROLL0 = KEYS[kIdx('roll') - 1].p, P_ROLL1 = KEYS[kIdx('roll')].p;
-// planta alta: desde el pie de la escalera; la lámina 02 entre la llegada y el primer espacio
-const P_PA = KEYS[kPie(1)].p, P_SH0 = KEYS[kIdx('arrive')].p, P_SH1 = KEYS[kIdx('sheet')].p, P_SH2 = KEYS[kIdx('sheetHold')].p, P_SH3 = KEYS[kIdx('sheetHold') + 1].p;
-// terraza: desde el pie de la escalera de la planta alta; la lámina 03 entre la llegada y el vestíbulo
-const kIdx2 = t => KEYS.findIndex(k => k.type === t && k.lv === 2);
-const P_T = KEYS[kPie(2)].p, P_TS0 = KEYS[kIdx2('arrive')].p, P_TS1 = KEYS[kIdx2('sheet')].p, P_TS2 = KEYS[kIdx2('sheetHold')].p, P_TS3 = KEYS[kIdx2('sheetHold') + 1].p, P_FIN = KEYS[kIdx('final')].p;
-const P_BACK = KEYS[kIdx('back')].p, P_NOCHE = KEYS[kIdx('final') + 1].p;   // anochece entre P_FIN y P_NOCHE
-
-/* Las olas papel → real: una por planta y otra para todo lo de afuera. Parte de la puerta (o de la llegada de la escalera), recorre
-   la planta entera mientras dura esa parada y desde entonces todo lo que se ve es real. */
+/* Las olas papel → real: una para todo lo de afuera (frente a la fachada) y una por planta, que corre en su maqueta. Parte de la puerta
+   (o de la llegada de la escalera), recorre la planta entera y desde entonces todo lo que se ve es real. a y b: llaves donde empieza y termina. */
 const OLAS = [
-  { org: [4.2, 29.2], y: [-1, 99], zonas: [0, 1, 2, 7, 16], a: kIdx('street'), b: kIdx('streetHold') },
-  { org: [6.38, 13.7], y: [-1, 2.6], zonas: [3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15], z: 3 },
-  { org: [8.95, 9.0], y: [F1 - .1, F1 + 2.6], zonas: ZONES.map((z, i) => i).slice(PA0, T0), z: PA0 },
-  { org: [8.95, 9.0], y: [F2 - .3, F2 + 2.9], zonas: ZONES.map((z, i) => i).slice(T0), z: T0 }];
+  { org: [4.2, 29.2], y: [-1, 99], zonas: [0, 1, 2, 7, 16], a: kIdx('eye'), b: kIdx('calle') },
+  { org: [6.38, 13.7], y: [-1, 2.6], zonas: [3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15], lv: 0 },
+  { org: [8.95, 9.0], y: [F1 - .1, F1 + 2.6], zonas: ZONES.map((z, i) => i).slice(PA0, T0), lv: 1 },
+  { org: [8.95, 9.0], y: [F2 - .3, F2 + 2.9], zonas: ZONES.map((z, i) => i).slice(T0), lv: 2 }];
 const rects = [];
 ZONES.forEach((z, i) => {
-  const kEye = KEYS.findIndex(k => k.z === i && k.type === 'eye'), kHold = KEYS.findIndex(k => k.z === i && k.type === 'hold');
-  const ola = OLAS.find(o => o.zonas.includes(i)), s = TOMAS[i][0]; z.ola = ola; z.kArr = kEye; z.kHold = kHold; z.stops = TOMAS[i].map(t => [[t.e[0], z.y0 + t.e[1], t.e[2]], [t.t[0], z.y0 + t.t[1], t.t[2]], t.f]);
-  z.pSit = lerp(KEYS[kEye].p, KEYS[kHold].p, ola.z === i || s.t2 ? .97 : .5);   // donde se detiene un salto a este espacio: la composición exacta, o la ola ya terminada
+  const ola = OLAS.find(o => o.zonas.includes(i)); z.ola = ola; z.lv = i < PA0 ? 0 : i < T0 ? 1 : 2;
+  z.est = GUION.estDe[i]; z.enScroll = ESTS[z.est].z === i; z.toma = GUION.sueltas[i] || GUION.primera(z.est); z.pSit = GUION.pEst(z.est);   // su estación (o la más cercana), la toma que lo enseña y dónde se detiene un salto
   z.rIdx = [];
   z.rects.forEach(r => {
     const k = rects.length; z.rIdx.push(k); rects.push(r);
@@ -3582,8 +3448,8 @@ ZONES.forEach((z, i) => {
     U.uRad.value[k].set(ola.org[0] - CX, ola.org[1] - CZ, -50, z.yMin ?? (z.y0 ? z.y0 - .05 : -10));
   });
 });
-OLAS.forEach(o => { o.a = o.a ?? ZONES[o.z].kArr; o.b = o.b ?? ZONES[o.z].kHold; o.R = Math.max(...o.zonas.flatMap(i => ZONES[i].rects).flatMap(r => [[r[0], r[1]], [r[2], r[1]], [r[0], r[3]], [r[2], r[3]]]).map(([x, y]) => Math.hypot(x - o.org[0], y - o.org[1]))) + 3; o.zonas.forEach(i => { ZONES[i].revA = o.a; ZONES[i].revB = o.b; }); });
-document.getElementById('scroll').style.height = Math.round(UU * 25 + 100) + 'vh';
+OLAS.forEach(o => { o.a = o.a ?? kIdx('ola', o.lv); o.b = o.b ?? kIdx('real', o.lv); o.R = Math.max(...o.zonas.flatMap(i => ZONES[i].rects).flatMap(r => [[r[0], r[1]], [r[2], r[1]], [r[0], r[3]], [r[2], r[3]]]).map(([x, y]) => Math.hypot(x - o.org[0], y - o.org[1]))) + 3; o.zonas.forEach(i => { ZONES[i].revA = o.a; ZONES[i].revB = o.b; }); });
+document.getElementById('scroll').style.height = Math.round(UU * 100 + 100) + 'vh';
 
 // lámina 02: rótulos de la planta alta vistos desde arriba
 ZONES.slice(PA0, T0).forEach(z => { const [n, a] = z.name.split(' · '); label(n.toUpperCase(), a || null, z.c[0], z.c[1], 2.2, 0, 60, plan2); });
@@ -3658,7 +3524,7 @@ function inkTex(lines, W = 1024, H = 320) {
 }
 const inkGrp = new THREE.Group(); scene.add(inkGrp);
 ZONES.forEach((z, k) => {
-  const r = z.rects[0], p1 = z.stops[0][0], cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2;
+  const r = z.rects[0], p1 = z.toma.A.e, cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2;
   const lx = cx * .85 + p1[0] * .15, ly = cy * .85 + p1[2] * .15, dx = cx - p1[0], dz = cy - p1[2];
   const wv = Math.max(1.15, Math.min(3.4, Math.min(z.w, z.d) * .85));
   const t = inkTex([[z.title.toUpperCase(), 150, 150], [`${z.area} m²   ${z.w.toFixed(2)} × ${z.d.toFixed(2)}`, 64, 250]]);
@@ -3669,9 +3535,9 @@ inkGrp.visible = false;
 
 /* ---------- interfaz: regla, contador, ficha del espacio, retícula ---------- */
 const $ = id => document.getElementById(id);
-{ const R = $('ruler'), n = ZONES.length; for (let i = 0; i <= n * 4; i++) { const e = document.createElement('i'); if (i % 4 === 0) e.className = 'M'; e.style.top = (i / (n * 4) * 100) + '%'; R.appendChild(e); if (i % 8 === 0) { const s = document.createElement('span'); s.textContent = String(i / 4).padStart(2, '0'); s.style.top = e.style.top; R.appendChild(s); } } }
+{ const R = $('ruler'), n = ESTS.length; for (let i = 0; i <= n * 4; i++) { const e = document.createElement('i'); if (i % 4 === 0) e.className = 'M'; e.style.top = (i / (n * 4) * 100) + '%'; R.appendChild(e); if (i % 8 === 0) { const s = document.createElement('span'); s.textContent = String(i / 4).padStart(2, '0'); s.style.top = e.style.top; R.appendChild(s); } } }
 const pad = n => String(n).padStart(2, '0');
-let cardZ = -2, cardX = -1, cardY = -1;
+let cardZ = -1, cardK = null;   // el espacio de la ficha y lo que está escrito en la tarjeta
 function openFicha(k) {
   const z = ZONES[k];
   $('fichaK').textContent = 'ESPACIO ' + pad(k + 1) + ' / ' + pad(ZONES.length);
@@ -3684,17 +3550,58 @@ $('fichaX').addEventListener('click', closeFicha);
 $('cardBtn').addEventListener('click', () => { if (cardZ >= 0) openFicha(cardZ); });
 document.querySelectorAll('#tod button').forEach(b => { b.classList.toggle('on', b.dataset.tod === lookName); b.addEventListener('click', () => { lookUser = b.dataset.tod; duskMio = false; setLook(lookUser); }); });
 const todEl = $('tod');
-// saltos: a un capítulo (planta) de golpe; a un espacio vecino caminando
-const countT = $('countT'); let curZ = -1;
-function goP(p, smooth) { const m = document.documentElement.scrollHeight - innerHeight; closeFicha(); if (window.__lenis) window.__lenis.scrollTo(p * m, smooth ? { duration: 1.6 } : { immediate: true }); else scrollTo(0, p * m); }
-const zoneP = k => ZONES[k].pSit;
-$('navb').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const l = +b.dataset.l; if (LIBRE) { saltoLibre([3, PA0, T0][l]); return; }
-  goP(l === 0 ? KEYS.find(k => k.z === 0).p : l === 1 ? KEYS[kIdx('sheet')].p : KEYS[kIdx2('sheet')].p, false); });
-$('zPrev').addEventListener('click', () => { const k = curZ < 0 ? 0 : Math.max(0, curZ - 1); if (LIBRE) { saltoLibre(k); return; } goP(zoneP(k), Math.abs(k - curZ) <= 1); });
-$('zNext').addEventListener('click', () => { const k = curZ < 0 ? 0 : Math.min(ZONES.length - 1, curZ + 1); if (LIBRE) { saltoLibre(k); return; } goP(zoneP(k), Math.abs(k - curZ) <= 1); });
-$('restart').addEventListener('click', () => { closeFicha(); if (LIBRE) salir(true); if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true }); else scrollTo(0, 0); });
+// saltos: siempre con un fundido corto de la imagen que se deja a la que llega (ver funde)
+const countT = $('countT'); let curE = -1;   // la estación en la que se está
+const salta = p => { closeFicha(); cierraIndice(); funde(() => { sinSuelta(); if (LIBRE) salir(true); irA(p); pS = pT; }); };
+// a un espacio: su estación si está en el scroll; si no, su propia vista
+const vaA = k => { const z = ZONES[k]; if (LIBRE) { saltoLibre(k); cierraIndice(); } else if (z.enScroll) salta(z.pSit); else abreSuelta(k); };
+$('navb').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const l = +b.dataset.l; if (LIBRE) saltoLibre([3, PA0, T0][l]); else salta(GUION.pMaq(l)); });
+[['zPrev', -1], ['zNext', 1]].forEach(([id, d]) => $(id).addEventListener('click', () => {
+  if (LIBRE) { const n = ZONES.length; saltoLibre((zonaDe(LIBRE.l, LIBRE.x, LIBRE.y) + d + n) % n); return; }
+  salta(GUION.pEst(clamp(d < 0 ? Math.ceil(curE) - 1 : Math.floor(curE) + 1, 0, ESTS.length - 1))); }));
+$('restart').addEventListener('click', () => { closeFicha(); cierraIndice(); sinSuelta(); if (LIBRE) salir(true); if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true }); else scrollTo(0, 0); });
 $('endBtn').addEventListener('click', () => $('restart').click());
-const mk = $('mk'); mk.addEventListener('click', () => { if (cardZ >= 0) openFicha(cardZ); });
+
+/* Índice de espacios: los cuartos de la casa por planta, también los de servicio. Un punto lleno: tiene estación en el recorrido */
+const indice = $('indice'), bIndice = $('bIndice');
+function cierraIndice() { indice.classList.remove('on'); bIndice.setAttribute('aria-expanded', 'false'); }
+$('indiceL').innerHTML = [['PLANTA BAJA', 0, PA0], ['PLANTA ALTA', PA0, T0], ['TERRAZA', T0, ZONES.length]].map(([t, a, b]) => `<section><h4>${t}</h4>${ZONES.slice(a, b).map((z, i) => `<button type="button" data-z="${a + i}"${z.enScroll ? ' class="e"' : ''}><span>${z.title}</span><i>${/\d$/.test(z.area) ? z.area + ' m²' : ''}</i></button>`).join('')}</section>`).join('');
+bIndice.addEventListener('click', () => { if (indice.classList.contains('on')) { cierraIndice(); return; } soloPara(); closeFicha(); indice.classList.add('on'); bIndice.setAttribute('aria-expanded', 'true'); });
+$('indiceX').addEventListener('click', cierraIndice);
+indice.addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (b) vaA(+b.dataset.z); });
+
+/* Nombres de la maqueta: columnas a los lados de la casa con una línea fina hasta cada espacio, para que nunca se encimen aunque la maqueta
+   gire. En pantallas angostas van sobre su lugar, solo los que caben; los demás quedan como un punto que también se toca. */
+const ABIERTOS = /jard|patio|comedor ext|asador|bar |jacuzzi|sala ext|balc/i;   // bajo techo el punto va casi a la altura del corte: en el piso quedaba detrás del muro de enfrente y parecía de otro cuarto
+const rotulos = $('rotulos'), rotL = $('rotulosL'), ROT = [0, 1, 2].map(l => ZONES.map((z, k) => ({ z, k })).filter(q => q.z.lv === l).map(q => {
+  const b = document.createElement('button'), svg = n => document.createElementNS('http://www.w3.org/2000/svg', n), s = svg('g'); s.append(svg('path'), svg('circle')); s.lastChild.setAttribute('r', 2.6); b.type = 'button'; b.textContent = q.z.title; b.title = q.z.title; b.className = q.z.enScroll ? 'e' : ''; b.addEventListener('click', () => vaA(q.k)); rotulos.appendChild(b); rotL.appendChild(s);
+  return { ...q, b, s, c: new THREE.Vector3(q.z.c[0] - CX, [0, F1, F2][l] + (ABIERTOS.test(q.z.name) ? .3 : 1.9), q.z.c[1] - CZ), v: new THREE.Vector3() }; }));
+let rotSig = '', rotLv = -1;
+function rotula(t, k) {   // t: el tramo de la maqueta; k: su avance
+  const lv = t ? t.lv : -1, W = innerWidth, H = innerHeight;
+  if (lv !== rotLv) { rotLv = lv; ROT.forEach((R, l) => R.forEach(q => { q.b.style.display = q.s.style.display = l === lv ? '' : 'none'; })); rotulos.classList.toggle('on', lv >= 0); }
+  if (lv < 0) return; const R = ROT[lv], angosta = W < 900, o = OLAS.find(q => q.lv === lv), r = U.uRad.value[R[4].z.rIdx[0]].z, sale = 1 - ramp(k, .9, .98);
+  const px = q => { q.v.copy(q.c).project(camera); q.x = (q.v.x * .5 + .5) * W; q.y = (-q.v.y * .5 + .5) * H; };
+  const sig = [lv, W, H].join();
+  if (sig !== rotSig) {   // el acomodo se hace una vez, con la maqueta a media vuelta, y ya no se mueve
+    rotSig = sig; const c0 = camera.clone(), y0 = LENTE.y, P = GUION.pose(t, .5, W / H < .9, { aspecto: W / H }), t0 = [CAM.pos.clone(), CAM.tgt.clone()];
+    encuadra(CAM.pos.copy(W3(P.e)), CAM.tgt.copy(W3(P.t)), fovDe(P)); camera.updateMatrixWorld(); R.forEach(px);
+    R.forEach(q => { const m = q.b.getBoundingClientRect(); q.w = m.width; q.h = m.height; q.b.classList.remove('punto'); });
+    if (angosta) { const L = []; [...R].sort((a, b) => b.z.enScroll - a.z.enScroll).forEach(q => { q.b.classList.remove('punto'); const m = q.b.getBoundingClientRect(), c = { x: clamp(q.x, m.width / 2 + 6, W - m.width / 2 - 6), y: q.y, w: m.width / 2 + 5, h: m.height / 2 + 4 }; q.punto = L.some(d => Math.abs(d.x - c.x) < d.w + c.w && Math.abs(d.y - c.y) < d.h + c.h); q.b.classList.toggle('punto', q.punto); q.w = q.punto ? 26 : m.width; L.push(q.punto ? { x: q.x, y: q.y, w: 8, h: 8 } : c); }); }
+    else {
+      const x0 = Math.min(...R.map(q => q.x)), x1 = Math.max(...R.map(q => q.x)), xm = (x0 + x1) / 2, S = [...R].sort((a, b) => a.x - b.x), n = Math.ceil(S.length / 2);
+      [S.slice(0, n), S.slice(n)].forEach((L, d) => { L.sort((a, b) => a.y - b.y); const an = Math.max(...L.map(q => q.w)), paso = Math.min(30, (H - 300) / Math.max(1, L.length - 1)), y0 = clamp(L.reduce((s, q) => s + q.y, 0) / L.length - paso * (L.length - 1) / 2, 118, H - 190 - paso * (L.length - 1));
+        const margen = W * .2; L.forEach((q, i) => { q.d = d; q.lx = d ? Math.min(W - 80 - an, Math.max(x1 + margen * .55, W * .5 + 200)) : Math.max(20 + an, Math.min(x0 - margen * .55, W * .5 - 200)); q.ly = y0 + i * paso; }); });
+    }
+    camera.copy(c0); CAM.pos.copy(t0[0]); CAM.tgt.copy(t0[1]); LENTE.y = y0;
+  }
+  camera.updateMatrixWorld(); R.forEach(px);
+  R.forEach(q => {
+    const llega = clamp((r - Math.hypot(q.z.c[0] - o.org[0], q.z.c[1] - o.org[1])) / 1.2), a = llega * sale; q.b.style.opacity = a.toFixed(3); q.b.style.pointerEvents = a > .5 ? 'auto' : 'none'; q.s.style.opacity = a.toFixed(3);
+    if (angosta) { q.b.style.transform = `translate(${clamp(q.x, q.w / 2 + 6, W - q.w / 2 - 6).toFixed(1)}px,${q.y.toFixed(1)}px) translate(-50%,-50%)`; q.s.style.display = 'none'; }
+    else { q.b.style.transform = `translate(${q.lx.toFixed(1)}px,${q.ly.toFixed(1)}px) translate(${q.d ? '0' : '-100%'},-50%)`; const m = q.d ? -8 : 8, x = q.lx + m; q.s.firstChild.setAttribute('d', `M${x.toFixed(1)} ${q.ly.toFixed(1)}h${(m * 2).toFixed(0)}L${q.x.toFixed(1)} ${q.y.toFixed(1)}`); q.s.lastChild.setAttribute('cx', q.x.toFixed(1)); q.s.lastChild.setAttribute('cy', q.y.toFixed(1)); }
+  });
+}
 
 /* ---------- hoja final: el plano dibujado en 2D ---------- */
 function drawPlan(cv, list = PLAN2D, zones = ZONES.slice(0, PA0), title = '01 — PLANTA BAJA · ESC 1:100', mini = 0) {
@@ -3749,7 +3656,7 @@ const dust = (() => {
 })();
 
 /* ---------- actualización de la interfaz por cuadro ---------- */
-let navPA = 0, shSig = ''; const navb = $('navb');
+let navPA = 0, shSig = '', FRONDAS = null; const navb = $('navb');
 const card = $('card'), rmark = $('rmark'), count = $('count'), hero = $('hero'), tblock = $('tblock'), endpage = $('endpage'), endPg = endpage.querySelector('.pg'), endSh = endpage.querySelector('.sh');
 const tmpV = new THREE.Vector3();
 const dockEl = $('dock'), TACTIL = matchMedia('(pointer: coarse)').matches;
@@ -3780,34 +3687,30 @@ function hud(p) {
   } else if (sheet.style.transform) sheet.style.transform = '';
   deskEl.style.visibility = dk < 1 ? 'visible' : 'hidden';
   document.documentElement.classList.toggle('desk', dk < .55);
-  const a = SEG.i >= 0 ? KEYS[SEG.i] : null, b = SEG.i >= 0 ? KEYS[SEG.i + 1] : null;
-  const ty = a ? a.type : 'plan', zi = a && !/^sheet/.test(ty) ? (b.type === 'move' && a.z !== undefined && a.z !== b.z && SEG.t < .5 ? a.z : (b.z ?? a.z)) : undefined;   // en la lámina 02 todavía no hay espacio activo
-  const cz = a && b && a.z !== undefined && SEG.i >= ZONES[a.z].kArr && (a.z === b.z || (b.type === 'move' && SEG.t < .35)) && !/^(sheet|lift)/.test(ty) ? a.z : undefined;   // ficha, leyenda y marcador solo con la cámara ya en el espacio (de la llave de llegada al arranque de la salida: el primer tercio del paso hacia el siguiente aún los conserva)
-  const eye = camera.position.y - (zi !== undefined ? ZONES[zi].y0 : 0) < 2.5;
-  // ficha del espacio
-  if (cz !== undefined) {
-    if (cardZ !== cz) { const z = ZONES[cz]; cardZ = cz; $('cardK').textContent = 'ESPACIO ' + pad(cz + 1); $('cardT').textContent = z.title; $('cardS').textContent = `${z.w.toFixed(2)} × ${z.d.toFixed(2)} M · ${/\d$/.test(z.area) ? z.area + ' M² · ' : ''}PLAFÓN ${z.plafon.toUpperCase()} · `; $('cardL').textContent = z.line; }
+  // la tarjeta del espacio: aparece cuando el fundido ya casi termina y se queda toda la estación. En la llegada habla de los tres espacios juntos
+  const { t, u } = AQUI, E = t.est !== undefined ? ESTS[t.est] : null, zc = LIBRE ? LIBRE.z : t.z ?? undefined;
+  if (zc !== undefined && zc !== null && (t.j || LIBRE || SUELTA || u > t.fund * .7)) {
+    const k = E && E.n ? 'e' + t.est : (t.est !== undefined ? 'p' : 's') + zc;
+    if (cardK !== k) {
+      const z = ZONES[zc], q = E && E.n ? E : null, area = q ? q.area : z.area; cardK = k; cardZ = zc; $('cardK').textContent = E ? `ESTACIÓN ${pad(t.est + 1)}` : 'ESPACIO'; $('cardT').textContent = q ? q.n : z.title;
+      $('cardS').textContent = `${q ? '' : `${z.w.toFixed(2)} × ${z.d.toFixed(2)} M · `}${/\d$/.test(area) ? area + ' M² · ' : ''}PLAFÓN ${(q || z).plafon.toUpperCase()} · `; $('cardL').textContent = q ? q.frase : z.line;
+    }
     card.classList.add('on');
-  } else { card.classList.remove('on'); if (zi === undefined) cardZ = -2; }
-  const ct = `<b>${zi !== undefined ? pad(zi + 1) : '00'}</b> / ${pad(ZONES.length)}${NODESK ? '' : ' ESPACIOS'}`; if (countT.innerHTML !== ct) countT.innerHTML = ct; curZ = zi ?? curZ;
-  rmark.style.top = (p * 100) + '%';
+  } else { card.classList.remove('on'); cardK = null; }
+  // en qué estación se va: en una maqueta o un vuelo, a medio camino entre la anterior y la siguiente
+  if (!LIBRE && !SUELTA) { const a = E ? null : GUION.T.slice(0, t.i).findLast(q => q.est !== undefined); curE = E ? t.est : a ? a.est + .5 : -.5; const T0_ = E && GUION.primera(t.est); rmark.style.top = ((E ? t.est + (t.u0 + u - T0_.u0) / (GUION.T[T0_.i + 1].u1 - T0_.u0) : a ? a.est + 1 : 0) / ESTS.length * 100).toFixed(2) + '%'; }
+  const ct = `<b>${E && !LIBRE ? pad(t.est + 1) : '—'}</b> / ${pad(ESTS.length)}`; if (countT.innerHTML !== ct) countT.innerHTML = ct;
+  rotula(t.tipo === 'maqueta' && !LIBRE ? t : null, AQUI.k);
   let h = '';
-  if (LIBRE) h = LIBRE.t0 && performance.now() - LIBRE.t0 < 9000 && !LIBRE.fin ? (TACTIL ? 'TOCA EL PISO PARA IR · ARRASTRA PARA MIRAR' : 'WASD O FLECHAS · SHIFT CORRE · ARRASTRA PARA MIRAR') : '';
+  if (LIBRE) h = performance.now() - LIBRE.t0 < 9000 ? (TACTIL ? 'TOCA EL PISO PARA IR · ARRASTRA PARA MIRAR' : 'WASD O FLECHAS · SHIFT CORRE · ARRASTRA PARA MIRAR') : '';
+  else if (SUELTA) h = performance.now() - SUELTA.t0 < 7000 ? 'DESLIZA PARA VOLVER AL RECORRIDO' : '';
   else if (p < P0 * .3) h = SOLO.on ? '' : 'DESLIZA PARA ENTRAR ↓';
-  hint.classList.toggle('alto', !!LIBRE);
+  hint.classList.toggle('alto', !!LIBRE || !!SUELTA);
   if (h && hint.textContent !== h) hint.textContent = h; hint.style.opacity = h ? 1 : 0;
   // portada
   const ho = 1 - ramp(p, P0 * .03, P0 * .13); todEl.style.opacity = 1 - ho; todEl.style.pointerEvents = ho < .5 ? 'auto' : 'none'; hero.style.opacity = ho; tblock.style.opacity = ho; hero.style.visibility = tblock.style.visibility = ho > .01 ? 'visible' : 'hidden';
-  // tinta del piso, cotas y marcadores
-  inkGrp.visible = SEG.i >= 0 && p > P_IN && !(p > P_SH0 && p < P_SH3) && !(p > P_TS0 && p < P_TS3);   // en las láminas 02 y 03 mandan sus rótulos
-  // cada rótulo de piso aparece hasta llegar a su planta: si no, flota sobre la planta de abajo en las vistas aéreas
-  const yLv = p >= P_T ? F2 : p >= P_PA ? F1 : 0; ZONES.forEach(z => { z.ink.visible = z.y0 <= yLv; });
-  // el marcador: un punto fijo en el espacio, a un lado de la composición, dibujado en pantalla (sin deformarse con la perspectiva)
-  {
-    const on = cz !== undefined && eye && !LIBRE && p > KEYS[ZONES[cz].kArr].p + .3 * (KEYS[ZONES[cz].kHold].p - KEYS[ZONES[cz].kArr].p); let v = false;
-    if (on) { tmpV.copy(marca(cz)).project(camera); const x = (tmpV.x * .5 + .5) * innerWidth, y = (-tmpV.y * .5 + .5) * innerHeight; v = tmpV.z < 1 && x > 30 && x < innerWidth - 56 && y > 120 && y < innerHeight - 130; if (v) mk.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; }
-    mk.classList.toggle('on', v);
-  }
+  // los nombres a tinta sobre el piso solo se ven caminando libre por una planta que el recorrido todavía no revela
+  const ola = LIBRE && LIBRE.olas[t.lv]; inkGrp.visible = !!ola; if (ola) ZONES.forEach(z => { z.ink.visible = z.lv === t.lv; });
   dockEl.classList.toggle('off', p > lerp(P_ROLL1, 1, .3) && !LIBRE);
   // el final: el texto aparece donde estuvo la portada, sobre la mesa
   const q = ramp(p, lerp(P_ROLL1, 1, .35), 1);
@@ -3821,11 +3724,10 @@ const CAPS = [
   { id: 'walls', t: 'Los muros se levantan', d: 'Altura libre de 2.55 m en planta baja; la sala sube a doble altura hasta 5.35 m.' },
   { id: 'levels', t: 'Tres niveles y terraza', d: 'Planta alta a N.P.T. 2.80 con tres recámaras; terraza a 5.60 con asador, bar y jacuzzi; azotea a 8.20.' },
   { id: 'street', t: 'Fachada a la calle', d: 'Volumen blanco de aplanado fino con ranura de luz, <em>lambrín grafito</em>, losa volada con <em>plafón de madera</em> y luces empotradas, puerta pivotante y cochera abierta bajo una caja blanca.' },
-  { id: 'stairs', t: 'A la planta alta', d: 'La misma escalera en U: diecisiete peraltes de 16.5 cm hasta el N.P.T. 2.80.' },
-  { id: 'stairsT', t: 'A la terraza', d: 'Otra vez la escalera en U: diecisiete peraltes más hasta el N.P.T. 5.60.' },
-  { id: 'ter', t: 'Terraza', d: 'N.P.T. 5.60 · bajo la azotea, vestíbulo, lavandería, baño y oficina; afuera, asador y bar bajo la pérgola, comedor, sala y jacuzzi. El modelo cortado a 1.20 m sobre la terraza.' },
-  { id: 'pa', t: 'Planta alta', d: 'N.P.T. 2.80 · sala TV, tres recámaras con vestidor y baño, y balcón a la calle. Otra vez el modelo cortado a 1.20 m.' },
-  { id: 'final', t: 'Tres niveles', d: '40 espacios recorridos a la altura de los ojos, de la calle a la terraza. Siguiente: la azotea.' }
+  { id: 'maq0', t: 'Planta baja', d: 'Sala de doble altura, comedor, cocina y estudio, abiertos al jardín. Toca un nombre para ir a ese lugar.' },
+  { id: 'maq1', t: 'Planta alta', d: 'N.P.T. 2.80 · sala TV sobre la doble altura y tres recámaras con vestidor y baño. Toca un nombre para ir a ese lugar.' },
+  { id: 'maq2', t: 'Terraza', d: 'N.P.T. 5.60 · asador y bar bajo la pérgola, comedor, sala y jacuzzi; bajo la azotea, oficina, baño y lavandería. Toca un nombre para ir a ese lugar.' },
+  { id: 'final', t: 'La casa de noche', d: 'Tres niveles vistos desde la calle, con las luces encendidas.' }
 ].map(c => { const el = document.createElement('div'); el.className = 'cap' + (c.nar ? ' nar' : ''); el.innerHTML = `<b>${c.t}</b><span>${c.d}</span>`; document.body.appendChild(el); return { ...c, el }; });
 
 /* ---------- cámara ---------- */
@@ -3837,9 +3739,8 @@ function dolly(s) {
   return { pos: new THREE.Vector3(hx, d * Math.cos(th), tz + d * Math.sin(th) + .001), tgt: new THREE.Vector3(hx, 0, tz), fov: THREE.MathUtils.radToDeg(2 * Math.atan(half / d)) };
 }
 // fh: campo horizontal pensado para 4:3. En pantallas más anchas abre a los lados hasta 78°; de pie (celular) manda el alto
-const lenteV = fh => { const a = camera.aspect, t = Math.tan(fh * Math.PI / 360) / 1.3333; return 2 * Math.atan(a < 1 ? Math.max(t, Math.tan(.61)) : Math.min(t, Math.tan(78 * Math.PI / 360) / a)) * 180 / Math.PI; };
+const lenteV = fh => { const a = camera.aspect, t = Math.tan(fh * Math.PI / 360) / 1.3333; return 2 * Math.atan(a < 1 ? Math.max(t, Math.tan(a < .75 ? .76 : .61)) : Math.min(t, Math.tan(78 * Math.PI / 360) / a)) * 180 / Math.PI; };
 const upA = new THREE.Vector3(0, 0, -1), upB = new THREE.Vector3(0, 1, 0);
-let SEG = { i: 0, t: 0 };
 /* Lente con desplazamiento, como la cámara de placa de los fotógrafos de arquitectura: la cámara se queda a nivel y el
    encuadre sube o baja corriendo la imagen (elements[9] de la proyección), así las verticales salen verticales. Sale solo
    del ángulo a la mira: hasta ~22° todo es desplazamiento; más allá (aéreas, láminas) el desplazamiento se apaga y la
@@ -3852,77 +3753,76 @@ function encuadra(pos, tgt, fov, alto = 0) {
   camera.fov = fov; camera.updateProjectionMatrix(); LENTE.y = sh + alto; camera.projectionMatrix.elements[9] = LENTE.y; camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
 }
 let FOCUS = 10, ROLL = -1, pxS = 0, pyS = 0;
-function muestra(p) {   // el riel en p: ojo, giro, inclinación de la mira, campo y foco
-  const u = p * UU - U0, L = camera.aspect < .9 ? RIELV : RIEL; let a = 0, b = L.N - 1; while (b - a > 1) { const m = (a + b) >> 1; if (L.U[m] <= u) a = m; else b = m; }
-  const k = clamp((u - L.U[a]) / Math.max(1e-6, L.U[b] - L.U[a])), q = c => lerp(c[a], c[b], k), w = q(L.WW); let fov = L === RIELV ? q(L.FV) : lenteV(q(L.FV)); if (w > 0) fov = lerp(fov, dolly(1).fov, w);
-  return { x: q(L.X), y: q(L.Y), z: q(L.Z), an: q(L.AN), kf: q(L.KF), fov, foco: q(L.DF) };
-}
-const MARCA = new Map();
-function marca(k) {   // dónde flota el marcador: a la derecha y un poco arriba del centro de la composición de ese espacio
-  const id = k * 4 + (camera.aspect < .9 ? 0 : camera.aspect < 1.5 ? 1 : 2); if (MARCA.has(id)) return MARCA.get(id);
-  const M = muestra(ZONES[k].pSit), [mx, my] = TOMAS[k][0].mk || [.5, .16], d = clamp(M.foco * .7, 1.6, 3.6), t = Math.tan(M.fov * Math.PI / 360) * d, c = Math.cos(M.an), s = Math.sin(M.an), r = mx * t * camera.aspect;
-  const v = new THREE.Vector3(M.x + c * d - s * r, M.y + M.kf * d + my * t, M.z + s * d + c * r); MARCA.set(id, v); return v;
-}
+/* Dónde está la cámara: el tramo del guion (o la caminata, o una vista suelta), cuánto lleva (k de 0 a 1, u en pantallas) y, en DENTRO,
+   el punto del cuarto desde el que se ve: con el muro recortado la cámara queda del otro lado, pero espejos y exposición son los del cuarto. */
+const T_LIBRE = { tipo: 'libre', lv: 0 }, AQUI = { t: GUION.T[0], k: 0, u: 0 }, DENTRO = new THREE.Vector3();
+const DOLLY1 = { e: [CX, D1 * Math.cos(TH1), CZ + D1 * Math.sin(TH1)], t: [CX, 0, CZ], f: 54 };   // la lámina ya levantada, de donde sale el vuelo y a donde vuelve
+const adentro = (e, t, c, d = .45) => { if (!c) return e; const i = c.eje === 'x' ? 0 : 2, k = clamp((c.v + c.s * d - e[i]) / (t[i] - e[i])); return e.map((v, j) => lerp(v, t[j], k)); };
+const fovDe = P => { const f = P.v ? P.f : lenteV(P.f); return P.w > 0 ? lerp(f, dolly(1).fov, P.w) : f; };   // P.v: el campo ya viene en vertical
+const poseDe = (t, k) => GUION.pose(t, k, camera.aspect < .9, { dolly: DOLLY1, aspecto: camera.aspect });
+function recorta(c) { if (!c) { muroPlane.constant = 1e5; return; } const x = c.eje === 'x'; muroPlane.normal.set(x ? c.s : 0, 0, x ? 0 : c.s); muroPlane.constant = -c.s * (c.v - (x ? CX : CZ)); }
 function setCamera(p) {
-  if (window.__cam) { const c = window.__cam; FOCUS = Math.hypot(c.pos[0] - c.tgt[0], c.pos[1] - c.tgt[1], c.pos[2] - c.tgt[2]); camera.near = c.pos[1] > 100 ? 50 : .08; encuadra(W3(c.pos), W3(c.tgt), c.fh ? lenteV(c.fh) : c.fov || 55); return; }
-  const u = p * UU - U0, uFin = RIEL.U[RIEL.N - 1];
-  { let i = 0; while (i < KEYS.length - 2 && p > KEYS[i + 1].p) i++; SEG = p <= P0 ? { i: -1, t: 0 } : { i, t: clamp((p - KEYS[i].p) / (KEYS[i + 1].p - KEYS[i].p)) }; }
-  if (LIBRE) { libreCam(); return; }
-  camera.near = p < P0 * .55 || (p > P_BACK && u > uFin + .4) ? 50 : .5;
-  if (u <= 0 || u >= uFin) {   // la lámina y su regreso: la mesa de dibujo
-    let sv = ramp(p, P0 * .25, P0);
-    if (u >= uFin) { let i = kIdx('back'); while (i < KEYS.length - 2 && p > KEYS[i + 1].p) i++; const A = KEYS[i], B = KEYS[i + 1]; sv = lerp(A.s, B.s, ease(clamp((p - A.p) / (B.p - A.p)))); }
-    const c = dolly(sv); FOCUS = c.pos.distanceTo(c.tgt); LENTE.y = 0;
+  const ahora = performance.now(), u = p * UU; let t = GUION.enU(u), k = (u - t.u0) / (t.u1 - t.u0);
+  if (LIBRE) { t = T_LIBRE; t.lv = nivelDe(LIBRE); k = 0; } else if (SUELTA) { t = SUELTA.t; k = clamp((ahora - SUELTA.t0) / SUELTA.dura); }
+  AQUI.t = t; AQUI.k = clamp(k); AQUI.u = k * (t.u1 - t.u0 || 0);
+  if (window.__cam) { const c = window.__cam; FOCUS = Math.hypot(c.pos[0] - c.tgt[0], c.pos[1] - c.tgt[1], c.pos[2] - c.tgt[2]); camera.near = c.pos[1] > 100 ? 50 : .08; const q = c.corte && { eje: c.corte[0], v: c.corte[1], s: c.tgt[c.corte[0] === 'x' ? 0 : 2] > c.corte[1] ? 1 : -1 }; recorta(q); DENTRO.copy(W3(adentro(c.pos, c.tgt, q))); encuadra(W3(c.pos), W3(c.tgt), c.fh ? lenteV(c.fh) : c.fov || 55); return; }
+  recorta(t.corte);
+  if (LIBRE) { libreCam(); DENTRO.copy(camera.position); return; }
+  if (t.tipo === 'portada' || t.tipo === 'lamina' || t.tipo === 'rollo' || t.tipo === 'mesa') {   // la lámina y su regreso: la mesa de dibujo
+    const sv = t.tipo === 'portada' ? ramp(p, P0 * .25, P0) : t.tipo === 'lamina' ? 1 - ease(k) : 0, c = dolly(sv); FOCUS = c.pos.distanceTo(c.tgt); LENTE.y = 0; camera.near = sv < .45 ? 50 : .5; DENTRO.copy(c.pos);
     camera.position.copy(c.pos); camera.up.copy(upA).lerp(upB, ease(clamp(sv * 1.4))).normalize(); camera.lookAt(c.tgt); camera.fov = c.fov; camera.updateProjectionMatrix(); return;
   }
-  const M = muestra(p), P_ = CAM.pos.set(M.x, M.y, M.z); let an = M.an, kf = M.kf; const fov = M.fov;
-  // a la altura de los ojos la vista sigue un poco al puntero y respira: un vaivén de pocos centímetros, para que nunca se congele
-  const lv = p >= P_T ? F2 : p >= P_PA ? F1 : 0, eyeK = p > P_IN && p < P_FIN ? 1 - clamp((P_.y - lv - 2.4) / 1.5) : 0;
+  const M = poseDe(t, k), P_ = CAM.pos.copy(W3(M.e)), T_ = CAM.tgt.copy(W3(M.t)); camera.near = P_.y < 14 ? .08 : .5; FOCUS = P_.distanceTo(T_);
+  // en las estaciones la vista sigue apenas al puntero y respira unos centímetros. En los fundidos se queda quieta: la toma congelada y la viva tienen que coincidir
   pxS += (ptrX - pxS) * .06; pyS += (ptrY - pyS) * .06;
-  if (eyeK > 0) { an += pxS * .13 * eyeK; kf -= pyS * .08 * eyeK; if (!QUIETO && typeof window.__forceP !== 'number') { const t = performance.now() / 1000, v = .035 * eyeK * Math.sin(t * .42); P_.x += -Math.sin(an) * v; P_.z += Math.cos(an) * v; P_.y += .012 * eyeK * Math.sin(t * .31); } }
-  if (P_.y < 14 && p > P_ST * .5 + P_AER * .5) camera.near = .08;
-  FOCUS = Math.max(1, M.foco); encuadra(P_, CAM.tgt.set(P_.x + Math.cos(an), P_.y + kf, P_.z + Math.sin(an)), fov);
+  const vivo = t.tipo !== 'toma' ? 0 : t.suelta ? 1 : clamp((AQUI.u - t.fund) / .3) * clamp((t.u1 - t.u0 - AQUI.u) / .3);
+  if (vivo > 0 && typeof window.__forceP !== 'number') {
+    const dx = T_.x - P_.x, dz = T_.z - P_.z, d = Math.hypot(dx, dz), an = Math.atan2(dz, dx) + pxS * .05 * vivo, s = ahora / 1000, v = QUIETO ? 0 : .02 * vivo * Math.sin(s * .42);
+    P_.x -= Math.sin(an) * v; P_.z += Math.cos(an) * v; if (!QUIETO) P_.y += .008 * vivo * Math.sin(s * .31); T_.set(P_.x + Math.cos(an) * d, T_.y - pyS * .03 * d * vivo, P_.z + Math.sin(an) * d);
+  }
+  if (t.tipo === 'maqueta') DENTRO.set(0, NIVEL[t.lv] + 1.5, 0); else DENTRO.copy(W3(adentro(M.e, M.t, t.corte)));
+  encuadra(P_, T_, fovDe(M), camera.aspect < .75 && t.tipo === 'toma' && !t.ext ? -.17 : 0);   // de pie, el cuarto sube para que la tarjeta no lo tape
 }
 const CAM = { pos: new THREE.Vector3(), tgt: new THREE.Vector3() }, QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- línea de tiempo ---------- */
 const bar = document.getElementById('bar'), hint = document.getElementById('hint');
+const SOL_MAQ = new THREE.Color(0xfff2e2), TINTA = new THREE.Color(.016, .016, .015), CORTE = new THREE.Color(.8, .765, .7);   // el corte de la maqueta: tinta mientras es dibujo, papel cuando ya es real
 const SOL_HOJA = new THREE.Color(0xfff3e4), OLA = { k: 0 }, LED_N = new THREE.Color(0xffd09a), GLOW_N = new THREE.Color(0xffc98c);   // de noche las luces se ven más cálidas
-function apply(p) {
-  setCamera(p); crepusculo(p);
-  // el corte sube: primero los muros de planta baja, luego la doble altura y el resto
-  const cr = ramp(p, P0 * .3, P0 * .8), cut2 = p > P_SH0 && p < P_SH3, cut3 = p > P_TS0 && p < P_TS3, cutOn = cr < 1 || cut2 || cut3;
-  cutPlane.constant = cr < 1 ? CUT0 + 8.8 * cr * cr : cut2 ? F1 + CUT0 + 1.6 * (1 - ramp(p, P_SH0, P_SH1) + ramp(p, P_SH2, P_SH3))
-    : cut3 ? F2 + CUT0 + 1.6 * (1 - ramp(p, P_TS0, P_TS1) + ramp(p, P_TS2, P_TS3)) : 1e5;
-  // si el techo está quitado, se van con él sus luminarias: el corte pasa justo debajo del plafón
-  { const alto = p >= P_FIN || LIBRE ? 0 : p >= P_T ? (camera.position.y >= F3 - .3 ? 2 : 0) : p >= P_PA && camera.position.y >= F2 - .3 ? F1 + 2.5 : 0; U.uSinTecho.value = alto === 2 ? 2 : alto ? 1 : 0; if (alto > 2) cutPlane.constant = Math.min(cutPlane.constant, alto); }
-  U.uPoche.value = cutPlane.constant < 1e4 ? 1 : 0; uCut.value = cutPlane.constant;
+function apply(p, foto) {   // foto: solo se prepara la escena para congelar una toma (ver cuadro); ni la hora ni la interfaz se mueven
+  setCamera(p); if (!foto) crepusculo(p);
+  const t = AQUI.t, maq = t.tipo === 'maqueta' && !window.__cam ? t : null, suelto = !!LIBRE || !!SUELTA;
+  // el corte sube: primero los muros de planta baja, luego la doble altura y el resto. En la maqueta pasa justo debajo del plafón de su planta
+  const cr = ramp(p, P0 * .3, P0 * .8);
+  cutPlane.constant = cr < 1 ? CUT0 + 8.8 * cr * cr : maq ? maq.techo : 1e5;
+  U.uSinTecho.value = maq ? maq.lv : 0;   // si el techo está quitado, se van con él sus luminarias
+  U.uPoche.value = maq ? 2 : cutPlane.constant < 1e4 ? 1 : muroPlane.constant < 1e4 ? 2 : 0; uCut.value = cutPlane.constant;
   // en la lámina: luz pareja y sin sombras, como papel; el sol entra conforme se levanta la casa
-  const lit = ramp(p, P0 * .45, P_AER), streetKv = ramp(p, P_AER, P_ST) * (1 - ramp(p, P_STH, P_IN));
+  const lit = ramp(p, P0 * .45, P_AER), streetK = p < P_IN ? ramp(p, P_AER, P_ST) : 0;
   stepLook();
-  const levelY = p >= P_T ? F2 : p >= P_PA ? F1 : 0;
-  const sh2 = ramp(p, P_SH0, P_SH1) * (1 - ramp(p, P_SH2, P_SH3)), sh3 = ramp(p, P_TS0, P_TS1) * (1 - ramp(p, P_TS2, P_TS3));
-  const walkK = lit * (1 - clamp((camera.position.y - levelY - 2.6) / 1.8)) * (1 - Math.max(sh2, sh3));
+  // la maqueta llega en papel, con los rótulos de su lámina, y la ola la vuelve real
+  const olaM = maq ? clamp((p - KEYS[kIdx('ola', maq.lv)].p) / (KEYS[kIdx('real', maq.lv)].p - KEYS[kIdx('ola', maq.lv)].p)) : 1, hoja = 1 - ease(olaM), rot = maq ? 1 - ramp(olaM, 0, .3) : 0;
+  const walkK = maq ? 0 : lit * (1 - clamp((camera.position.y - NIVEL[t.lv] - 2.6) / 1.8));
   const rk = ramp(p, P_ROLL0, P_ROLL1), rollX = rk < .22 ? lerp(-.06, .27, ease(rk / .22)) : rk < .36 ? .27 : lerp(.27, 1.08, ease((rk - .36) / .64));
   ROLL = finish && planOK && rk > 0 && rk < 1 ? rollX : rk >= 1 && finish && planOK ? 2 : -1;
   if (finish) {
     finish.uniforms.uRollOn.value = ROLL > -1 ? 1 : 0; finish.uniforms.uRollX.value = ROLL; finish.uniforms.uRollT.value = Math.tan(3 * Math.PI / 180) * innerHeight / innerWidth;
     const u = finish.uniforms, dt = gtao && gtao.enabled && gtao.normalRenderTarget ? gtao.normalRenderTarget.depthTexture : null;
-    u.tDepth.value = dt; u.uDof.value = dt ? .26 * walkK * (1 - OLA.k) : 0; u.uFocus.value = FOCUS; u.uNear.value = camera.near; u.uFar.value = camera.far;
+    u.tDepth.value = dt; u.uDof.value = dt ? .13 * walkK * (1 - OLA.k) : 0; u.uFocus.value = FOCUS; u.uNear.value = camera.near; u.uFar.value = camera.far;
     u.uVig.value = (LZ ? .14 : .26) * walkK; u.uGrain.value = .02 * walkK; u.uTime.value = performance.now() / 1000;
-    u.uWarm.value = LOOK.warm * lit * (1 - .7 * Math.max(sh2, sh3)) * (1 - .6 * streetKv); u.uContrast.value = lerp(1, 1.07, lit); u.uSat.value = lerp(1, 1.05, lit);
+    u.uWarm.value = maq ? 0 : LOOK.warm * lit * (1 - .7 * hoja) * (1 - .6 * streetK); u.uContrast.value = lerp(1, 1.07, lit); u.uSat.value = lerp(1, 1.05, lit);
   }
-  mirrors.forEach(m => { tmpV.copy(camera.position).sub(m.position); m.visible = walkK > .5 && tmpV.length() < 3.2 && tmpV.dot(m.userData.n) > .15 && mismoCuarto(m); });
+  mirrors.forEach(m => { tmpV.copy(camera.position).sub(m.position); m.visible = walkK > .5 && DENTRO.distanceTo(m.position) < 3.2 && tmpV.dot(m.userData.n) > .15 && mismoCuarto(m); });
   // el agua del jacuzzi se mueve: el mapa de normales se desliza y los reflejos ondulan
   if (texWaterN) { const t = performance.now() / 1000; texWaterN.offset.set(t * .021, t * .013); }
-  WALK = walkK;
+  WALK = maq ? 1 : walkK;
   TW.value = performance.now() / 1000;
   dust.material.uniforms.uCam.value.copy(camera.position); dust.material.uniforms.uTime.value = performance.now() / 1000;
   dust.material.uniforms.uOn.value = walkK * lerp(1, .35, clamp(LOOK.el / 60)); dust.material.uniforms.uPx.value = renderer.getPixelRatio() * innerHeight / 900; dust.visible = walkK > .01; if (LZ) dust.material.uniforms.uOn.value *= LZ.brillo * .35;
-  const aboveK = Math.max(1 - ramp(p, P_ST, P_STH), sh2, sh3, ramp(p, P_NOCHE, P_BACK));
+  const aboveK = Math.max(1 - ramp(p, P_ST, P_STH), maq ? 1 : 0, ramp(p, P_NOCHE, P_BACK));
   const sEl = Math.round(lerp(LOOK.el, Math.max(LOOK.el, 58), aboveK) * 2) / 2;   // de medio en medio grado: la sombra no se rehace en cada cuadro
   // de frente a la fachada: si el sol de la hora queda detrás de la casa (sin(az) < 0), se refleja hacia la calle mientras se ve desde afuera
-  const streetK = ramp(p, P_AER, P_ST) * (1 - ramp(p, P_STH, P_IN)), AZ0 = Math.sin(LOOK.az * Math.PI / 180) < 0 ? lerp(LOOK.az, 360 - LOOK.az, streetK) : LOOK.az, AZ = AZ0 === LOOK.az ? AZ0 : Math.round(AZ0 / 2) * 2;   // redondeado a 2° mientras se refleja: la firma de la sombra no cambia cada cuadro
+  const AZ0 = Math.sin(LOOK.az * Math.PI / 180) < 0 ? lerp(LOOK.az, 360 - LOOK.az, streetK) : LOOK.az, AZ = AZ0 === LOOK.az ? AZ0 : Math.round(AZ0 / 2) * 2;   // redondeado a 2° mientras se refleja: la firma de la sombra no cambia cada cuadro
   sun.position.copy(sunDirOf(AZ, sEl)).multiplyScalar(34);
   hemi.intensity = lerp(2.1, LOOK.hemi, lit); hemi.color.copy(HEMI_PAPER).lerp(LOOK.hemiCol, lit).lerp(HEMI_DUSK, streetK * lit * clamp(LOOK.warm) * .6); hemi.groundColor.set(0xb9ad96).lerp(LOOK.ground, lit);
   sun.intensity = lerp(1.1, LOOK.sun, lit); sun.color.copy(SUN_PAPER).lerp(LOOK.sunCol, lit).lerp(SUN_DUSK, streetK * lit * clamp(LOOK.warm) * .55); sun.shadow.intensity = lit;
@@ -3931,103 +3831,142 @@ function apply(p) {
   { const u = skyDome.material.uniforms, nk = clamp((.38 - LOOK.hemi) / .18); u.uNight.value = nk; if (KMAT['sheerLinen~2']) KMAT['sheerLinen~2'].emissiveIntensity = .55 * (1 - nk) * lit; u.uSun.value.copy(sunDirOf(AZ, LOOK.el)); u.uZen.value.copy(LOOK.zen); u.uGlow.value.copy(CIELO.sol).lerp(CIELO.oro, clamp(1 - (LOOK.el - 19) / 14)).lerp(CIELO.luna, nk);
     AIRE.uAirL.value.copy(LOOK.fog); AIRE.uAirS.value.copy(LOOK.fogS); AIRE.uSolV.value.copy(u.uSun.value); AIRE.uAirD.value.set(lerp(u.uSun.value.x, .55, nk), lerp(u.uSun.value.z, -.84, nk)).normalize(); }   // de noche, lo último del ocaso queda detrás de la casa
   scene.fog.color.copy(LOOK.fog);
-  const hoja = Math.max(sh2, sh3); TONO.uTonoK.value = ramp(p, lerp(P_ST, P_STH, .1), lerp(P_ST, P_STH, .8)) * (1 - hoja);
+  TONO.uTonoK.value = ramp(p, lerp(P_ST, P_STH, .1), lerp(P_ST, P_STH, .8)) * (1 - hoja);
   if (hoja > 0) { sun.color.lerp(SOL_HOJA, hoja * .85); sun.intensity *= 1 - .3 * hoja; }   // en las láminas, luz de mesa: ni naranja ni quemada
-  if (LZ) LZ.cuadro({ lit, de: LZ_A, a: lookName, k: ease(clamp((performance.now() - lookT0) / 1400)) });
+  /* la maqueta ya en color se expone como un modelo en estudio: luz fija por hora (no la del cuarto donde cae la cámara), sol más suave,
+     base lisa sin matorral ni palmeras y corte claro */
+  const mk = maq ? 1 - hoja : 0, kL = ease(clamp((performance.now() - lookT0) / 1400)), mq = MAQ_LUZ[lookName], mq0 = MAQ_LUZ[LZ_A] || mq; if (mk > 0) { sun.intensity *= lerp(1, lerp(mq0[1], mq[1], kL), mk); if (lookName !== 'noche') sun.color.lerp(SOL_MAQ, .75 * mk); }
+  if (LZ) LZ.cuadro({ lit, de: LZ_A, a: lookName, k: kL, fija: maq ? lerp(mq0[0], mq[0], kL) : 0 });
+  TOPE_AGUA.value = 1.05 / renderer.toneMappingExposure;
+  AIRE.uMq.value = maq ? 1 : 0; if (_palmM) Object.values(_palmM).forEach(m => { m.visible = !maq; });
+  TAPA.forEach((m, l) => { if (m) m.visible = !!maq && maq.lv === l; });
   if (!LAMPS) LAMPS = [mat.glow, mat.led, mat.edison, mat.woodSoffit].map(m => [m, m.emissiveIntensity]).concat(   // [material, brillo, brillo de fábrica, tope]: las pantallas de lámpara y el alabastro suben poco (se quemaban) y el fuego y las pantallas no cambian con la hora
     [[1.3, KMAT.alabastro, KMAT.globeGlow, KMAT.shade, KMAT.glowSoft], [1, mat.fuego, mat.brasa, KMAT.tvArt, mat.tvImg, mat.screen, mat.codeScr, mat.gameScr, mat.dashScr, mat.rack, mat.ledPurple, mat.ledCyan]].flatMap(([k, ...l]) => l.filter(Boolean).map(m => [m, m.emissiveIntensity, m.emissiveIntensity, k])));
   // al atardecer, frente a la fachada, las luces ya van encendidas (sin tocar LOOK)
   const lampsK = lerp(LOOK.lamps, Math.max(LOOK.lamps, 2.6), streetK * clamp((LOOK.lamps - .3) / 1.1));
   LAMPS.forEach(l => { if (l[3]) l[1] = l[2] * lerp(1, Math.min(lampsK, l[3]), lit) / lerp(1, lampsK, lit); });
   LAMPS.forEach(([m, e]) => { m.emissiveIntensity = e * lerp(1, lampsK, lit); }); { const n = clamp((LOOK.lamps - 1.4) / 1.6) * lit; mat.led.emissive.setHex(0xfff1d6).lerp(LED_N, n); mat.glow.emissive.setHex(0xffe2b5).lerp(GLOW_N, n); } if (LZ) LAMPS.forEach(([m]) => { m.emissiveIntensity *= LZ.brillo; }); if (LZ && KMAT['sheerLinen~2']) KMAT['sheerLinen~2'].emissiveIntensity *= LZ.brillo;
-  const capO = 1 - ramp(p, P0 * .95, P_AER); capMat.opacity = capO; capMeshes.forEach(c => { c.visible = capO > .01; });
-  const lab = 1 - ramp(p, P0 * .34, P0 * .55); planGrp.visible = lab > .01; planGrp.traverse(o => { if (o.material) o.material.opacity = lab; });
+  if (!HORNO) { mat.mirror.emissive.setRGB(.30, .295, .28); mat.mirror.emissiveIntensity = (maq ? 1.6 : 1) * lerp(1, .5, clamp((LOOK.lamps - 1.4) / 1.6)) * (composer ? lit / renderer.toneMappingExposure : 0); }   // un espejo visto de lejos no refleja de verdad: que se lea gris claro, no como un hueco negro
+  { const n = clamp((LOOK.lamps - 1.4) / 1.6), g = (composer ? .62 / renderer.toneMappingExposure : .74) * lerp(1, .45, n); U.uPocheC.value.setRGB(g, g * .95, g * .89);
+    if (maq) { const e = renderer.toneMappingExposure, c = TINTA.clone().lerp(CORTE, mk).multiplyScalar(1 / e), x = LZ ? 1 / LZ.U.uLzP.value : 1; U.uPocheC.value.copy(c); [tapaMat, lidMat, capMat].forEach(m => m.color.copy(c).multiplyScalar(x)); } else { lidMat.color.setHex(0x1d1d1f); capMat.color.setHex(0x1c1c1a); } }   // el canto del muro recortado: aplanado claro parejo, con la exposición ya puesta
+  const capO = maq ? 1 : 1 - ramp(p, P0 * .95, P_AER); capMat.opacity = capO; capMeshes.forEach(c => { c.visible = capO > .01; });
+  // rótulos de las tres láminas: los de planta baja en la portada, y cada uno en su maqueta mientras sigue en papel
+  [planGrp, plan2, plan3].forEach((g, l) => { const o = Math.max(maq && maq.lv === l ? rot : 0, l ? 0 : 1 - ramp(p, P0 * .34, P0 * .55)); g.visible = o > .01; if (g.visible) g.traverse(q => { if (q.material) { q.material.opacity = o; q.material.depthTest = !!maq; } }); });
   const l1 = ramp(p, P0 * .85, lerp(P0, P_AER, .5)), l2 = ramp(p, P0 * .95, P_AER);
   up1.position.y = (1 - l1) * 9; up2.position.y = (1 - l2) * 9;
-  const onPA = p >= P_PA, onT = p >= P_T, fin = p >= P_FIN, zNow = SEG.i >= 0 ? (KEYS[SEG.i + 1].z ?? KEYS[SEG.i].z) : undefined;
-  if (p < P_STH) { up1.visible = l1 > 0; up2.visible = l2 > 0; }
-  else if (onT) { up1.visible = up2.visible = true; }
-  else if (onPA) { up1.visible = true; up2.visible = camera.position.y < F2 - .3; }
-  else { const show = camera.position.y < 2.45; up1.visible = up2.visible = show; }
-  // interiores de planta alta: al recorrerla, en la vista aérea y desde la sala de doble altura
-  paIn.visible = (onPA && (!onT || p < P_TS3 || zNow === T0)) || p < P_IN || (zNow >= 11 && zNow <= 16) || fin || (!!LIBRE && camera.position.z > 19.9 - CZ);
-  // en la terraza: la azotea se quita al verla desde arriba (menos en la vista final) y los muebles de planta baja ya no se dibujan
-  up3.visible = !onT || fin || camera.position.y < F3 - .3;
-  furn.visible = !onT || fin;
-  perg.visible = !cut3 && (!onT || fin || camera.position.y < F3);
-  const o2 = ramp(p, lerp(P_SH0, P_SH1, .5), P_SH1) * (1 - ramp(p, P_SH2, lerp(P_SH2, P_SH3, .5)));
-  plan2.visible = o2 > .01; if (plan2.visible) plan2.traverse(o => { if (o.material) o.material.opacity = o2; });
-  const o3 = ramp(p, lerp(P_TS0, P_TS1, .5), P_TS1) * (1 - ramp(p, P_TS2, lerp(P_TS2, P_TS3, .5)));
-  plan3.visible = o3 > .01; if (plan3.visible) plan3.traverse(o => { if (o.material) o.material.opacity = o3; });
-  const lvl = onT ? 2 : onPA ? 1 : 0;
-  if (lvl !== navPA) { navPA = lvl; navb.querySelectorAll('button').forEach((b, k) => { b.innerHTML = k === lvl ? '<b>' + b.textContent + '</b>' : b.textContent; }); }
+  // plantas: se dibujan todas menos las que tapan la maqueta de una planta de abajo
+  up1.visible = l1 > 0 && !(maq && maq.lv === 0); up2.visible = l2 > 0 && !(maq && maq.lv < 2); up3.visible = !maq;
+  // interiores de planta alta: en ella, desde afuera, en las tomas que la alcanzan a ver (la doble altura, el jardín) y al subir por la escalera
+  const z = LIBRE ? LIBRE.z : t.z, fuera_ = !suelto && t.ext, lvl = fuera_ ? 0 : t.lv;
+  paIn.visible = fuera_ || t.lv === 1 || !!t.pa || z === T0 || (!!LIBRE && (LIBRE.e >= 0 || (t.lv === 0 && ((z >= 10 && z <= 16) || camera.position.z > 19.9 - CZ))));
+  furn.visible = fuera_ || t.lv < 2;   // en la terraza los muebles de planta baja ya no se dibujan
+  if (!foto && lvl !== navPA) { navPA = lvl; navb.querySelectorAll('button').forEach((b, k) => { b.innerHTML = k === lvl ? '<b>' + b.textContent + '</b>' : b.textContent; }); }
   // zonas: color desde donde está parado el visitante
   const sp = W3([4.0, 0, 29.6]);
   const kf0 = ramp(p, P_ST, P_STH), fuera = kf0 < .1 ? lerp(-3, 8, kf0 / .1) : kf0 < .7 ? lerp(8, 23, (kf0 - .1) / .6) : 23 * Math.pow(72, (kf0 - .7) / .3); U.uOutR.value.set(sp.x, sp.z, fuera);   // el barrido sale mientras te detienes frente a la fachada
   // cada espacio sigue a la ola de su planta. Antes de subir a una planta, lo que se ve de ella desde abajo (el balcón de la sala TV, las
-  // ventanas) llega con la ola de afuera; vuelve a tinta al pie de la escalera, donde no está a la vista, y espera la suya
-  ZONES.forEach(z => { const o = z.ola, antes = z.y0 > 0 && p < (z.y0 > F1 ? P_T : P_PA), r = antes ? fuera : lerp(-1, o.R, clamp((p - KEYS[z.revA].p) / (KEYS[z.revB].p - KEYS[z.revA].p) * 1.12)); const c = antes ? sp : null;
-    if (LIBRE && r < o.R * .98) { const q = (performance.now() - LIBRE.t0) / 1500, w = q >= 1 ? 90 : 30 * q * q; z.rIdx.forEach(k => { const v = U.uRad.value[k]; v.x = LIBRE.o[0]; v.y = LIBRE.o[1]; v.z = w; }); return; }
+  // ventanas) llega con la ola de afuera; vuelve a tinta en su maqueta y espera la suya. Caminando libre por una planta que el recorrido
+  // todavía no revela, la ola sale de los pies del visitante
+  const olaL = LIBRE && LIBRE.olas[t.lv], wL = olaL ? 30 * ((performance.now() - olaL.t0) / 1500) ** 2 : 0;
+  ZONES.forEach(z => { const o = z.ola, antes = o.lv !== undefined && p < MAQ[o.lv].p0, r = antes ? fuera : lerp(-1, o.R, clamp((p - KEYS[z.revA].p) / (KEYS[z.revB].p - KEYS[z.revA].p) * 1.12)); const c = antes ? sp : null;
+    if (olaL && z.lv === t.lv && o.lv !== undefined) { z.rIdx.forEach(k => { const v = U.uRad.value[k]; v.x = olaL.x; v.y = olaL.z; v.z = wL; }); return; }
     z.rIdx.forEach(k => { const v = U.uRad.value[k]; v.x = c ? c.x : o.org[0] - CX; v.y = c ? c.z : o.org[1] - CZ; v.z = r; }); });
+  if (olaL && wL > 45) LIBRE.olas[t.lv] = null;
   OLA.k = 0; U.uOla.value.w = 0;
-  OLAS.forEach(o => { if (o.z === undefined || LIBRE) return; const t = (p - KEYS[o.a].p) / (KEYS[o.b].p - KEYS[o.a].p) * 1.12; if (t <= 0 || t >= 1.1) return; OLA.k = clamp(t * 12) * clamp((1.1 - t) * 12); U.uOla.value.set(o.org[0] - CX, o.org[1] - CZ, lerp(-1, o.R, clamp(t)), 1); U.uOlaY.value.set(o.y[0], o.y[1]); });
-  if (gtao) { OLA.gt = OLA.gt ?? gtao.blendIntensity; gtao.blendIntensity = OLA.gt * (1 - .85 * OLA.k); }   // las piezas en el aire no coinciden con las siluetas que usa la oclusión
-  pedGate.rotation.y = -ramp(p, lerp(P_STH, P_IN, .12), lerp(P_STH, P_IN, .72)) * Math.PI / 2;
+  OLAS.forEach(o => { if (o.lv === undefined || suelto) return; const t = (p - KEYS[o.a].p) / (KEYS[o.b].p - KEYS[o.a].p) * 1.12; if (t <= 0 || t >= 1.1) return; OLA.k = clamp(t * 12) * clamp((1.1 - t) * 12); U.uOla.value.set(o.org[0] - CX, o.org[1] - CZ, lerp(-1, o.R, clamp(t)), 1); U.uOlaY.value.set(o.y[0], o.y[1]); });
+  if (gtao) { gtao.enabled = !SIN_AO && !maq; OLA.gt = OLA.gt ?? gtao.blendIntensity; gtao.blendIntensity = OLA.gt * (1 - .85 * OLA.k); }   // las piezas en el aire no coinciden con las siluetas que usa la oclusión
+  pedGate.rotation.y = -ramp(p, P_PUERTA, lerp(P_PUERTA, P_IN, .85)) * Math.PI / 2;   // la puerta se abre en la segunda toma de la fachada
   const sky = ramp(p, P0 * .8, P_AER); scene.background.copy(PAPER).lerp(LOOK.fog, sky);
-  const fogK = sky * (1 - clamp((camera.position.y - 60) / 40)); scene.fog.near = lerp(4000, 30, fogK); scene.fog.far = lerp(5000, 1700, fogK); AIRE.uAirK.value = fogK; AIRE.uAf.value = LZ ? LZ.afuera : 1; backdrop.visible = sky > .02; bushRing.visible = p > P_ST && p < P_BACK + .7 * (P_ROLL0 - P_BACK);   // cada mata sale cuando la ola de afuera pasa por su lugar
+  const fogK = sky * (1 - clamp((camera.position.y - 60) / 40)); scene.fog.near = lerp(4000, 30, fogK); scene.fog.far = lerp(5000, 1700, fogK); AIRE.uAirK.value = fogK; AIRE.uAf.value = LZ ? LZ.afuera : 1; backdrop.visible = sky > .02; bushRing.visible = !maq && p > P_ST && p < P_BACK + .7 * (P_ROLL0 - P_BACK);   // cada mata sale cuando la ola de afuera pasa por su lugar
   const cy_ = camera.position.y; cesped.visible = cy_ < 9; if (cesped.visible) cesped.children.forEach(c => { const b = c.boundingSphere, d = b.center.distanceTo(camera.position) - b.radius; c.visible = d < 12; if (c.visible) c.count = Math.ceil(c.userData.n * lerp(1, .3, clamp((d - 3) / 9))); });
   skyDome.visible = sky > .01; skyDome.material.uniforms.uOp.value = sky; skyDome.position.copy(camera.position);
   flames.children.forEach(f => { const t = performance.now() / 1000; f.scale.set(1, .75 + .35 * Math.abs(Math.sin(t * 6 + f.userData.ph)), 1); });
   // etiquetas de zona y leyenda activa
-  let cap = 'plan';
-  if (SEG.i < 0) cap = p < P0 * .3 ? 'plan' : 'walls';
-  else {
-    const a = KEYS[SEG.i], b = KEYS[SEG.i + 1];
-    const z = a.z !== undefined && SEG.i >= ZONES[a.z].kArr && (a.z === b.z || (b.type === 'move' && SEG.t < .35)) ? a.z : undefined, zWalk = b.z ?? a.z;   // la leyenda del espacio sale al llegar; caminando hacia él no hay leyenda de zona
-    const up = /^(climb|arrive)$/, sh = /^sheet/;
-    const t2 = a.lv === 2 || b.lv === 2;
-    cap = /^(back|roll|curl)$/.test(a.type) ? '' : a.type === 'final' || b.type === 'final' ? 'final' : sh.test(a.type) || sh.test(b.type) ? (t2 ? 'ter' : 'pa') : z !== undefined ? 'z' + z : up.test(a.type) || up.test(b.type) ? (t2 ? 'stairsT' : 'stairs') : zWalk !== undefined ? '' : (p < P_ST ? 'levels' : 'street');
+  if (!foto) {
+    const cap = suelto ? '' : t.tipo === 'portada' ? (p < P0 * .3 ? '' : 'walls') : t.tipo === 'vuelo' ? 'levels' : t.tipo === 'maqueta' ? (AQUI.u > t.fund * .7 ? 'maq' + t.lv : '') : t.tipo === 'toma' && t.ext && (t.j || AQUI.u >= t.fund * .7) ? (t.noche ? 'final' : 'street') : '';
+    CAPS.forEach(c => c.el.classList.toggle('on', c.id === cap));
   }
-  if (p < P0 * .3) cap = '';
-  CAPS.forEach(c => c.el.classList.toggle('on', c.id === cap));
   // la sombra del sol solo se recalcula cuando algo que la proyecta se mueve o aparece (losas que suben, plantas, portones)
-  const sig = [sun.position.x.toFixed(2), sun.position.y.toFixed(2), up1.visible, up2.visible, up3.visible, perg.visible, paIn.visible, furn.visible, Math.round(up1.position.y * 4) / 4, Math.round(up2.position.y * 4) / 4, pedGate.rotation.y].map(v => typeof v === 'number' ? v.toFixed(3) : v).join();
-  if (sig !== shSig) { shSig = sig; renderer.shadowMap.needsUpdate = true; }
-  hud(p);
+  const sig = [sun.position.x.toFixed(2), sun.position.y.toFixed(2), up1.visible, up2.visible, up3.visible, perg.visible, paIn.visible, furn.visible, Math.round(up1.position.y * 4) / 4, Math.round(up2.position.y * 4) / 4, pedGate.rotation.y, lookName === 'noche', !!maq].map(v => typeof v === 'number' ? v.toFixed(3) : v).join();
+  if (sig !== shSig) { shSig = sig; renderer.shadowMap.needsUpdate = true; if (!FRONDAS) { FRONDAS = []; scene.traverse(o => { if (_palmM && o.isMesh && Object.values(_palmM).includes(o.material)) FRONDAS.push(o); }); } FRONDAS.forEach(o => { o.castShadow = lookName !== 'noche'; }); }   // la luna no dibuja frondas en la barda: parecían vetas de mármol
+  if (!foto) hud(p);
 }
 
-/* ---------- lo que se ve al recorrer: recorrido solo y caminar libre ---------- */
-const UI = '#ficha,.card,#top,#endpage button,#endpage a,.navb,.count,#dock,#mk,.brand';
-const velo = $('velo'), bSolo = $('bSolo'), bLibre = $('bLibre');
-const irA = p => { const m = document.documentElement.scrollHeight - innerHeight; pT = clamp(p); if (window.__lenis) window.__lenis.scrollTo(pT * m, { immediate: true, force: true }); else scrollTo(0, pT * m); };
-// corte suave: la pantalla se cubre de papel, cambia de lugar y se descubre
-let veloT = 0;
-function corte(fn) { velo.classList.add('on'); clearTimeout(veloT); veloT = setTimeout(() => { fn(); pS = pT; veloT = setTimeout(() => velo.classList.remove('on'), 90); }, 340); }
+/* ---------- un cuadro ----------
+   Entre dos tomas hay un fundido. La que sale se dibuja una sola vez, en su última pose, y queda congelada en una textura; la que entra
+   va en vivo debajo, así que cada cuadro cuesta lo mismo que siempre. PASO es el fundido que avanza con el scroll (sirve igual hacia atrás);
+   SALTO, el que corre solo al brincar de un lugar a otro. */
+const PASO = { tex: null, id: '' }, SALTO = { tex: null, fn: null, t0: -1e9 }, tam = new THREE.Vector2();
+const fundM = new THREE.ShaderMaterial({ uniforms: { tFoto: { value: null }, uA: { value: 0 }, uZ: { value: 1 } }, transparent: true, depthTest: false, depthWrite: false,
+  vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+  fragmentShader: 'uniform sampler2D tFoto; uniform float uA, uZ; varying vec2 vUv; void main() { gl_FragColor = vec4(texture2D(tFoto, (vUv - 0.5) / uZ + 0.5).rgb, uA); }' });
+const fundE = new THREE.Scene(), fundC = new THREE.Camera(); { const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), fundM); q.frustumCulled = false; fundE.add(q); }
+const pinta = () => { composer ? composer.render() : renderer.render(scene, camera); };
+function congela(f) {
+  renderer.getDrawingBufferSize(tam); const i = f.tex && f.tex.image;
+  if (!i || i.width !== tam.x || i.height !== tam.y || f.rt) { if (f.rt) { f.rt.dispose(); f.rt = null; } else if (f.tex) f.tex.dispose(); f.tex = new THREE.FramebufferTexture(tam.x, tam.y); f.tex.minFilter = f.tex.magFilter = THREE.LinearFilter; f.tex.generateMipmaps = false; }
+  renderer.copyFramebufferToTexture(f.tex);
+}
+// lo mismo sin tocar la pantalla: el cuadro anterior se queda puesto mientras se dibuja la toma que falta. Al entrar a un fundido por el final
+// (subiendo) o a la mitad (scroll rápido) se dibujaban las dos tomas en un solo cuadro y se sentía el tirón
+function congelaAparte(f) {
+  renderer.getDrawingBufferSize(tam);
+  if (!f.rt || f.rt.width !== tam.x || f.rt.height !== tam.y) { if (f.rt) f.rt.dispose(); else if (f.tex) f.tex.dispose(); f.rt = new THREE.WebGLRenderTarget(tam.x, tam.y, { depthBuffer: false }); f.tex = f.rt.texture; }
+  composer.renderToScreen = false; composer.render(); composer.renderToScreen = true;
+  fundM.uniforms.tFoto.value = composer.readBuffer.texture; fundM.uniforms.uA.value = 1; fundM.uniforms.uZ.value = 1; renderer.setRenderTarget(f.rt); renderer.render(fundE, fundC); renderer.setRenderTarget(null);
+}
+function encima(f, a) { fundM.uniforms.tFoto.value = f.tex; fundM.uniforms.uA.value = a; fundM.uniforms.uZ.value = 1 + .02 * (1 - a); renderer.autoClear = false; renderer.render(fundE, fundC); renderer.autoClear = true; }   // la toma que se va se acerca apenas mientras se desvanece
+function cuadro(p) {   // devuelve true si este cuadro no tocó la pantalla (preparó la toma que se va)
+  let a = 0, foto = false;
+  if (!LIBRE && !SUELTA && !window.__cam) {
+    const t = GUION.enP(p), u = p * UU - t.u0;
+    if (t.fund && u < t.fund) {
+      renderer.getDrawingBufferSize(tam); const id = [t.i, tam.x, tam.y, lookName].join();
+      a = 1 - ease(clamp(u / t.fund));
+      if (PASO.id !== id) { apply(enP(t.u0 - 1e-4), true); PASO.id = id; const mismo = !PASO.w || (PASO.w === tam.x && PASO.h === tam.y); PASO.w = tam.x; PASO.h = tam.y; if (mismo && composer && a < .8 && performance.now() - SALTO.t0 > 700) { congelaAparte(PASO); return true; } pinta(); congela(PASO); foto = true; }
+    }
+  }
+  apply(p); if (!foto || a < .8) { pinta(); if (a > .002) encima(PASO, a); }   // al empezar el fundido la toma que sale ya está en pantalla: ese cuadro no dibuja dos escenas
+  const q = (performance.now() - SALTO.t0) / (QUIETO ? 350 : 650); if (q < 1) encima(SALTO, 1 - ease(clamp(q)));
+}
+const funde = fn => { const g = SALTO.fn; SALTO.fn = g ? () => { g(); fn(); } : fn; };   // cambia de lugar en el siguiente cuadro, con un fundido
+const pVe = () => LIBRE || SUELTA ? P_NIVEL[LIBRE ? nivelDe(LIBRE) : SUELTA.t.lv] : pS;
 
-/* Recorrido solo: avanza por el scroll a paso parejo. Con «menos movimiento» va de parada en parada con corte suave. */
-const SOLO = { on: false, t: 0, i: 0, v: 0, dura: 225 };
-const PARADAS = [P0 * .2, KEYS[kIdx('streetHold')].p, ...ZONES.flatMap((z, i) => KEYS.filter(k => k.type === 'hold' && k.z === i).map((k, j) => j === 0 ? z.pSit : k.p - .0004)), KEYS[kIdx('final') + 2].p].sort((a, b) => a - b);
-function rotulo() { bSolo.innerHTML = SOLO.on ? '❚❚ <span>PAUSAR</span>' : '▶ <span>RECORRIDO SOLO</span>'; bSolo.setAttribute('aria-pressed', SOLO.on); bLibre.innerHTML = LIBRE ? '✕ <span>VOLVER AL RECORRIDO</span>' : '<span>CAMINAR LIBRE</span>'; bLibre.setAttribute('aria-pressed', !!LIBRE); document.documentElement.classList.toggle('libre', !!LIBRE); document.documentElement.classList.toggle('solo', SOLO.on); }
-function soloPara() { if (!SOLO.on) return; SOLO.on = false; velo.classList.remove('on'); rotulo(); }
+/* ---------- lo que se ve al recorrer: recorrido solo y caminar libre ---------- */
+const UI = '#ficha,.card,#top,#endpage button,#endpage a,.navb,.count,#dock,#indice,#rotulos button,.brand';
+const bSolo = $('bSolo'), bLibre = $('bLibre');
+const irA = p => { const m = document.documentElement.scrollHeight - innerHeight; pT = clamp(p); if (window.__lenis) window.__lenis.scrollTo(pT * m, { immediate: true, force: true }); else scrollTo(0, pT * m); };
+
+/* Vista suelta: un cuarto que no está en el scroll, con su propia toma. La cámara la recorre sola y al deslizar se vuelve a donde se iba. */
+let SUELTA = null;
+function abreSuelta(k) { soloPara(); closeFicha(); cierraIndice(); funde(() => { SUELTA = { z: k, t: GUION.sueltas[k], t0: performance.now(), dura: 14000 }; if (window.__lenis) window.__lenis.stop(); rotulo(); }); }
+function cierraSuelta() { if (!SUELTA || SUELTA.fin) return; SUELTA.fin = true; funde(sinSuelta); }
+function sinSuelta() { if (!SUELTA) return; SUELTA = null; if (window.__lenis) window.__lenis.start(); rotulo(); }
+
+/* Recorrido solo: avanza por el scroll a paso parejo. Con «menos movimiento» va de estación en estación con un fundido. */
+const SOLO = { on: false, t: 0, i: 0, v: 0, dura: 240 };
+const PARADAS = [P0 * .2, ...ESTS.map((E, i) => GUION.pEst(i)), ...MAQ.map((m, l) => GUION.pMaq(l))].sort((a, b) => a - b);
+function rotulo() { bSolo.innerHTML = SOLO.on ? '❚❚ <span>PAUSAR</span>' : SUELTA ? '✕ <span>VOLVER</span>' : '▶ <span>RECORRIDO SOLO</span>'; bSolo.setAttribute('aria-pressed', SOLO.on); bLibre.innerHTML = LIBRE ? '✕ <span>VOLVER<span class="lar"> AL RECORRIDO</span></span>' : '<span>CAMINAR LIBRE</span>'; bLibre.setAttribute('aria-pressed', !!LIBRE); document.documentElement.classList.toggle('libre', !!LIBRE); document.documentElement.classList.toggle('solo', SOLO.on); }
+function soloPara() { if (!SOLO.on) return; SOLO.on = false; rotulo(); }
 function soloVa() {
   if (LIBRE) { salir(true); }
-  closeFicha(); if (pT > .994) { irA(0); pS = 0; }
+  closeFicha(); cierraIndice(); if (pT > .994) { irA(0); pS = 0; }
   SOLO.on = true; SOLO.v = 0; SOLO.u = pT * UU; SOLO.t = 3; SOLO.i = PARADAS.findIndex(q => q > pT + .001); if (SOLO.i < 0) SOLO.i = 0; rotulo();
 }
 function soloCuadro(dt) {
   if (!SOLO.on) return;
-  if (QUIETO) { SOLO.t += dt; if (SOLO.t >= 4.6) { SOLO.t = 0; const q = PARADAS[SOLO.i++]; corte(() => irA(q)); if (SOLO.i >= PARADAS.length) soloPara(); } return; }
+  if (QUIETO) { SOLO.t += dt; if (SOLO.t >= 4.6) { SOLO.t = 0; const q = PARADAS[SOLO.i++]; funde(() => { irA(q); pS = pT; }); if (SOLO.i >= PARADAS.length) soloPara(); } return; }
   SOLO.v = Math.min(1, SOLO.v + dt / 1.2);   // arranca sin tirón
   SOLO.u = Math.min(UU, SOLO.u + dt * SOLO.v * UU / SOLO.dura); irA(SOLO.u / UU); if (SOLO.u >= UU) soloPara();
 }
-bSolo.addEventListener('click', () => SOLO.on ? soloPara() : soloVa());
-['wheel', 'touchmove'].forEach(t => addEventListener(t, soloPara, { passive: true }));
+bSolo.addEventListener('click', () => SOLO.on ? soloPara() : SUELTA ? cierraSuelta() : soloVa());
+['wheel', 'touchmove'].forEach(t => addEventListener(t, e => { soloPara(); if (SUELTA && !(e.target.closest && e.target.closest('#ficha,#indice'))) { if (e.cancelable) e.preventDefault(); cierraSuelta(); } }, { passive: false }));
 addEventListener('pointerdown', e => { if (!(e.target.closest && e.target.closest('#bSolo'))) soloPara(); });
 
 /* Caminar libre. El suelo sale de la geometría: por planta se marcan en una cuadrícula de 5 cm las casillas ocupadas entre el tobillo y
    la cabeza, y de ahí la distancia al estorbo más cercano. La cámara se empuja hacia afuera de lo que toca, así que resbala por los
    muros. La escalera se resuelve aparte: dos rampas y un descanso que unen una planta con la siguiente. */
-const REJ = { x0: -.6, y0: -.6, c: .05, nx: 272, ny: 512 }, NIVEL = [0, F1, F2], RADIO = .19, OJO = 1.54;
+const REJ = { x0: -.6, y0: -.6, c: .05, nx: 272, ny: 512 }, NIVEL = [0, F1, F2], RADIO = .19, OJO = 1.54, PIE0 = [[6.4, 12.4], [8.4, 9.6], [8.5, 9.5]];   // PIE0: un punto de paso seguro en el vestíbulo de cada planta
 const MAPAS = [null, null, null], HOJAS = new Set(['agave', 'agaveB', 'grass', 'grassGold', 'grassLt', 'grassTuft', 'lavanda', 'leaf', 'leaf2', 'oliveLeaf', 'treeLeaf', 'feltPurple'].map(k => mat[k]).concat(KMAT.figLeaf, KMAT.strelLeaf));   // las hojas no estorban el paso
 function mapa(l) {
   if (MAPAS[l]) return MAPAS[l];
@@ -4055,10 +3994,11 @@ function mapa(l) {
   const zona = (x1, y1, x2, y2, val) => { for (let j = Math.floor((y1 - y0) / c); j <= (y2 - y0) / c; j++) for (let i = Math.floor((x1 - x0) / c); i <= (x2 - x0) / c; i++) if (i >= 0 && j >= 0 && i < nx && j < ny) occ[j * nx + i] = val; };
   if (piso) for (let i = 0; i < occ.length; i++) if (!piso[i]) occ[i] = 1;   // sin piso (la doble altura, el jacuzzi, el borde) no se pisa
   if (l === 1) { zona(10.72, 18.08, 11.43, 18.35, 0); zona(10.72, 18.32, 12.3, 19.75, 0); }   // tarima del baño principal (15 cm): se sube a pie entre la tina y el muro de la regadera
+  if (l === 2) zona(7.4, -.2, 12.6, 3.62, 1);   // el techo bajo sobre la recámara 3: es azotea técnica, sin acceso
   if (l < 2) zona(9.02, 10.66, 12.3, 11.62, 0); if (l > 0) zona(8.8, 8.44, 12.3, 9.4, 0);   // arranque y llegada de la escalera
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x = x0 + (i + .5) * c, y = y0 + (j + .5) * c; if (x < .1 || x > 12.42 || y < .1 || y > (l ? 19.9 : 24.6) || (l === 0 && y > 20.1 && (x < .4 || x > 12.1))) occ[j * nx + i] = 1; }
   // lo que se alcanza a pie desde el vestíbulo de la planta: ahí se camina; un hueco encerrado entre muebles no cuenta
-  const D = distancias(occ, nx, ny, c), red = new Uint8Array(nx * ny), [sx, sy] = [[6.4, 12.4], [8.4, 9.6], [8.5, 9.5]][l], pila = [Math.floor((sy - y0) / c) * nx + Math.floor((sx - x0) / c)]; red[pila[0]] = 1;
+  const D = distancias(occ, nx, ny, c), red = new Uint8Array(nx * ny), [sx, sy] = PIE0[l], pila = [Math.floor((sy - y0) / c) * nx + Math.floor((sx - x0) / c)]; red[pila[0]] = 1;
   while (pila.length) { const q = pila.pop(); for (const k of [q - 1, q + 1, q - nx, q + nx]) if (D[k] >= RADIO - .015 && !red[k]) { red[k] = 1; pila.push(k); } }
   return MAPAS[l] = { D, red };
 }
@@ -4112,44 +4052,39 @@ function camino(l, ax, ay, bx, by) {
   const o = [pts[0]]; let i = 0; while (i < pts.length - 1) { let k = Math.min(pts.length - 1, i + 160); while (k > i + 1 && !ve(pts[i], pts[k])) k = k - i > 12 ? k - 6 : k - 1; o.push(pts[k]); i = k; }
   return o;
 }
-const enRed = (l, x, y) => !!mapa(l).red[Math.floor((y - REJ.y0) / REJ.c) * REJ.nx + Math.floor((x - REJ.x0) / REJ.c)];
 const zonaDe = (l, x, y) => { let m = 0, md = 1e9; ZONES.forEach((z, k) => { if (z.y0 !== NIVEL[l]) return; z.rects.forEach(r => { const d = Math.hypot(Math.max(r[0] - x, 0, x - r[2]), Math.max(r[1] - y, 0, y - r[3])) + (r[4] !== undefined && r[4] < 0 ? .01 : 0); if (d < md - 1e-6) { md = d; m = k; } }); }); return m; };
 let LIBRE = null; const TECLAS = new Set();
 const VISTA = { pos: new THREE.Vector3(), tgt: new THREE.Vector3() };
 function entrar() {
   soloPara(); closeFicha(); TECLAS.clear();
-  const c = camera.position, x = c.x + CX, y = c.z + CZ, lv = pS >= P_T ? 2 : pS >= P_PA ? 1 : 0, enSub = SEG.i >= 0 && /climb/.test(KEYS[SEG.i].type);
-  const d = new THREE.Vector3(); camera.getWorldDirection(d);
-  let L = { l: lv, e: -1, x, y, h: NIVEL[lv], yaw: Math.atan2(d.z, d.x), kf: 0, vx: 0, vy: 0, t0: performance.now(), o: [c.x, c.z], de: null }, lejos = false;
-  const aPie = pS > P_IN && pS < P_FIN && c.y - (enSub ? altoEsc(Math.max(0, lv - 1), x, y) : NIVEL[lv]) < 2.1 && !(pS > P_SH0 && pS < KEYS[ZONES[PA0].kArr].p) && !(pS > P_TS0 && pS < KEYS[ZONES[T0].kArr].p);
-  if (!aPie) {   // desde la lámina, el dron o la calle: se empieza a pie en la entrada de esa planta
-    lejos = true; const q = pS <= P_IN ? [6.35, 22.6, 0, -Math.PI / 2] : (z => [z.stops[0][0][0], z.stops[0][0][2], z.y0 > F1 ? 2 : z.y0 ? 1 : 0, Math.atan2(z.stops[0][1][2] - z.stops[0][0][2], z.stops[0][1][0] - z.stops[0][0][0])])(ZONES[pS >= P_FIN ? T0 + 9 : lv === 2 ? T0 : PA0]);
-    Object.assign(L, { x: q[0], y: q[1], l: q[2], h: NIVEL[q[2]], yaw: q[3], o: [q[0] - CX, q[1] - CZ] });
-  } else if (enSub && x > 8.9) { L.e = Math.max(0, lv - 1); L.h = altoEsc(L.e, x, y); }
-  mapa(L.l);
-  if (L.e < 0 && !enRed(L.l, L.x, L.y)) { const q = camino(L.l, L.x, L.y, L.x, L.y); if (q) { [L.x, L.y] = q[0]; } }
-  const pon = () => { L.t0 = performance.now(); LIBRE = L; L.vista = L.kf; L.ojo = L.h + OJO; if (window.__lenis) window.__lenis.stop(); rotulo(); pintaMini(); };
-  if (lejos) corte(pon); else { L.de = { pos: camera.position.clone(), an: L.yaw, kf: CAM.tgt.y - CAM.pos.y, fov: camera.fov, t0: performance.now() }; L.kf = clamp(L.de.kf, -.35, .5); pon(); }
+  cierraIndice(); const c = camera.position, t = AQUI.t, afuera = t.ext, T_ = t.tipo === 'maqueta' ? GUION.T[t.i + 1] : t;
+  // se empieza de pie frente a lo que se estaba viendo; desde la lámina, el dron o la calle, en la entrada
+  const q = afuera ? { l: 0, x: 6.35, y: 22.6, yaw: -Math.PI / 2 } : pieDe(T_, T_ === t && camera.aspect >= .9 ? poseDe(t, AQUI.k) : T_.A);
+  const L = { l: q.l, e: -1, x: q.x, y: q.y, h: NIVEL[q.l], yaw: q.yaw, kf: 0, vista: 0, vx: 0, vy: 0, t0: performance.now(), de: null, olas: [0, 1, 2].map(l => pS < KEYS[kIdx('real', l)].p ? {} : null) };
+  const pon = () => { L.t0 = performance.now(); LIBRE = L; L.ojo = L.h + OJO; sinSuelta(); if (window.__lenis) window.__lenis.stop(); rotulo(); pintaMini(); };
+  if (afuera || t.corte || t.tipo === 'maqueta' || Math.hypot(c.x + CX - L.x, c.z + CZ - L.y) > .8) funde(pon);
+  else { const dx = CAM.tgt.x - CAM.pos.x, dz = CAM.tgt.z - CAM.pos.z; L.yaw = Math.atan2(dz, dx); L.de = { pos: c.clone(), kf: (CAM.tgt.y - CAM.pos.y) / Math.hypot(dx, dz), fov: camera.fov, t0: performance.now() }; pon(); }
   [0, 1, 2].filter(l => !MAPAS[l]).forEach((l, i) => setTimeout(() => mapa(l), 900 + 500 * i));   // las otras plantas, con calma
 }
+const nivelDe = L => L.e < 0 ? L.l : L.h > (NIVEL[L.e] + NIVEL[L.e + 1]) / 2 ? L.e + 1 : L.e;   // la planta en la que se está, también a media escalera
+function pieDe(t, P) {   // dónde se para uno para ver lo que enseña una toma: el piso libre más cercano a la cámara, del lado del cuarto
+  const d = adentro(P.e, P.t, t.corte, .6);
+  for (const f of [0, .15, .3, .45, .6, .8]) { const x = lerp(d[0], P.t[0], f), y = lerp(d[2], P.t[2], f), q = camino(t.lv, x, y, x, y); if (q && (t.z === null || t.z === undefined || zonaDe(t.lv, q[0][0], q[0][1]) === t.z || f === .8)) return { l: t.lv, x: q[0][0], y: q[0][1], yaw: Math.atan2(P.t[2] - q[0][1], P.t[0] - q[0][0]) }; }
+  return { l: t.lv, x: PIE0[t.lv][0], y: PIE0[t.lv][1], yaw: Math.PI };
+}
 function salir(seco) {
-  if (!LIBRE || LIBRE.fin) return; const L = LIBRE, k = zonaDe(L.e >= 0 ? (L.h - NIVEL[L.e] > (NIVEL[L.e + 1] - NIVEL[L.e]) / 2 ? L.e + 1 : L.e) : L.l, L.x, L.y), z = ZONES[k];
-  const fin = () => { LIBRE = null; if (window.__lenis) window.__lenis.start(); irA(z.pSit); pS = pT; rotulo(); };
-  if (seco) { fin(); return; }
-  const M = muestra(z.pSit), mx = M.x + CX, my = M.z + CZ, ruta = L.e < 0 && z.y0 === NIVEL[L.l] && !QUIETO ? camino(L.l, L.x, L.y, mx, my) : null, largo = ruta ? ruta.reduce((s, q, i) => i ? s + Math.hypot(q[0] - ruta[i - 1][0], q[1] - ruta[i - 1][1]) : 0, 0) : 1e9;
-  if (!ruta || largo > 9) { L.fin = { corte: true }; corte(fin); return; }
-  ruta[0] = [L.x, L.y]; ruta[ruta.length] = [mx, my];
-  L.fin = { ruta, t0: performance.now(), T: clamp(largo / 2.6, .9, 3) * 1000, an0: L.yaw, kf0: L.vista, M, h0: L.ojo, fov0: camera.fov, listo: fin };
+  if (!LIBRE) return; const p = ZONES[zonaDe(nivelDe(LIBRE), LIBRE.x, LIBRE.y)].pSit;   // a la estación de este espacio, o a la más cercana
+  const fin = () => { LIBRE = null; if (window.__lenis) window.__lenis.start(); irA(p); pS = pT; rotulo(); };
+  if (seco) fin(); else funde(fin);
 }
 bLibre.addEventListener('click', () => LIBRE ? salir() : entrar());
 function saltoLibre(k) {   // los saltos del menú, sin salir de la caminata
-  const z = ZONES[k], s = z.stops[0], l = z.y0 > F1 ? 2 : z.y0 ? 1 : 0; closeFicha();
-  corte(() => { if (!LIBRE) return; mapa(l); Object.assign(LIBRE, { l, e: -1, x: s[0][0], y: s[0][2], h: NIVEL[l], ojo: NIVEL[l] + OJO, yaw: Math.atan2(s[1][2] - s[0][2], s[1][0] - s[0][0]), kf: 0, vista: 0, vx: 0, vy: 0, ruta: null, de: null }); if (!enRed(l, LIBRE.x, LIBRE.y)) { const q = camino(l, LIBRE.x, LIBRE.y, LIBRE.x, LIBRE.y); if (q) [LIBRE.x, LIBRE.y] = q[0]; } });
+  const t = ZONES[k].toma; closeFicha();
+  funde(() => { if (!LIBRE) return; const q = pieDe(t, t.A); Object.assign(LIBRE, q, { e: -1, h: NIVEL[q.l], ojo: NIVEL[q.l] + OJO, kf: 0, vista: 0, vx: 0, vy: 0, ruta: null, de: null }); });
 }
 function libreCuadro(dt) {
   const L = LIBRE; if (!L) return;
-  if (L.fin) { if (L.fin.ruta) { const f = L.fin, q = clamp((performance.now() - f.t0) / f.T), e = ease(q); let s = 0; const tot = f.ruta.reduce((a, r, i) => i ? a + Math.hypot(r[0] - f.ruta[i - 1][0], r[1] - f.ruta[i - 1][1]) : 0, 0) * e; for (let i = 1; i < f.ruta.length; i++) { const A = f.ruta[i - 1], B = f.ruta[i], d = Math.hypot(B[0] - A[0], B[1] - A[1]); if (s + d >= tot || i === f.ruta.length - 1) { const t = d ? clamp((tot - s) / d) : 1; L.x = lerp(A[0], B[0], t); L.y = lerp(A[1], B[1], t); break; } s += d; }
-      L.ojo = lerp(f.h0, f.M.y, e); L.yaw = f.an0 + Math.atan2(Math.sin(f.M.an - f.an0), Math.cos(f.M.an - f.an0)) * e; L.vista = lerp(f.kf0, f.M.kf, e); L.fov = lerp(f.fov0, f.M.fov, e); if (q >= 1) f.listo(); } return; }
+  { const l = nivelDe(L), o = L.olas[l]; L.z = zonaDe(l, L.x, L.y); if (o && !o.t0) L.olas[l] = { t0: performance.now(), x: L.x - CX, z: L.y - CZ }; }   // la ola de una planta sin revelar arranca al llegar a ella
   const t = TECLAS, ad = (t.has('KeyW') || t.has('ArrowUp') ? 1 : 0) - (t.has('KeyS') || t.has('ArrowDown') ? 1 : 0), la = (t.has('KeyD') ? 1 : 0) - (t.has('KeyA') ? 1 : 0), gi = (t.has('ArrowRight') || t.has('KeyE') ? 1 : 0) - (t.has('ArrowLeft') || t.has('KeyQ') ? 1 : 0);
   const V = t.has('ShiftLeft') || t.has('ShiftRight') ? 3 : 1.55; L.yaw += gi * 1.5 * dt;
   let wx = 0, wy = 0;
@@ -4162,18 +4097,16 @@ function libreCuadro(dt) {
   const k = 1 - Math.exp(-dt * 9); L.vx += (wx - L.vx) * k; L.vy += (wy - L.vy) * k; const vel = Math.hypot(L.vx, L.vy);
   if (vel > .01) { const n = Math.max(1, Math.ceil(vel * dt / .04)); for (let i = 0; i < n; i++) anda(L, L.vx * dt / n, L.vy * dt / n); }
   if (vel > .4 && !L.mira) L.kf *= Math.exp(-dt * .7);   // al echar a andar, la vista vuelve sola al horizonte
-  L.ojo += (L.h + OJO - L.ojo) * (1 - Math.exp(-dt * 10)); L.vista += (L.kf - L.vista) * (1 - Math.exp(-dt * 14)); L.fov = undefined;
+  L.ojo += (L.h + OJO - L.ojo) * (1 - Math.exp(-dt * 10)); L.vista += (L.kf - L.vista) * (1 - Math.exp(-dt * 14));
 }
-// lo que ve la cámara y qué momento del recorrido presta su visibilidad (plantas y cuartos encendidos)
-function libreP() { const L = LIBRE; if (!L) return null; if (L.e >= 0) return L.e ? (P_T + P_TS0) / 2 : (P_PA + P_SH0) / 2; L.z = zonaDe(L.l, L.x, L.y); return ZONES[L.z].pSit; }
 function libreCam() {
-  const L = LIBRE, p = VISTA.pos.set(L.x - CX, L.ojo, L.y - CZ); let an = L.yaw, kf = L.vista, fov = L.fov ?? lenteV(76);
+  const L = LIBRE, p = VISTA.pos.set(L.x - CX, L.ojo, L.y - CZ), an = L.yaw; let kf = L.vista, fov = lenteV(76);
   if (L.de) { const q = ease(clamp((performance.now() - L.de.t0) / 900)); p.lerpVectors(L.de.pos, p, q); kf = lerp(L.de.kf, kf, q); fov = lerp(L.de.fov, fov, q); if (q >= 1) L.de = null; }
   camera.near = .08; FOCUS = 5; encuadra(p, VISTA.tgt.set(p.x + Math.cos(an), p.y + kf, p.z + Math.sin(an)), fov);
 }
 // tocar el piso: se busca dónde cae el dedo sobre el piso de esta planta, o sobre un tramo de la escalera
 function toca(cx, cy) {
-  const L = LIBRE; if (!L || L.fin) return; const o = camera.position, d = new THREE.Vector3(cx / innerWidth * 2 - 1, -(cy / innerHeight) * 2 + 1, .5).unproject(camera).sub(o).normalize();
+  const L = LIBRE; if (!L) return; const o = camera.position, d = new THREE.Vector3(cx / innerWidth * 2 - 1, -(cy / innerHeight) * 2 + 1, .5).unproject(camera).sub(o).normalize();
   if (L.e >= 0) { const q = altoEsc(L.e, L.x, L.y); const sube = d.y > -.12 || (L.y > 10.04 ? d.x > 0 : d.x < 0) === true; L.ruta = tramo(L.e, sube, L.x, L.y); return; }
   for (let t = .3; t < 14; t += .04) {
     const x = o.x + d.x * t + CX, h = o.y + d.y * t, y = o.z + d.z * t + CZ;
@@ -4185,27 +4118,27 @@ function toca(cx, cy) {
 const tramo = (e, sube, x, y) => { const r = [[9.4, 11.15], [11.75, 11.15], [11.77, 8.93], [9.2, 8.93], [8.6, 8.93]]; if (!sube) { r.pop(); r.reverse(); r.push([8.85, 11.15]); } if (x === undefined) return r; let i = 0; if (sube) i = y > 10.7 && x < 11.5 ? 1 : y > 9.4 ? 2 : 3; else i = y < 9.4 && x < 11.5 ? 1 : y < 10.7 ? 2 : 3; return r.slice(i); };
 addEventListener('keydown', e => {
   const enCampo = /^(INPUT|TEXTAREA)$/.test(e.target.tagName || '');
-  if (e.key === 'Escape') { if ($('ficha').classList.contains('on')) closeFicha(); else if (LIBRE) salir(); else soloPara(); return; }
+  if (e.key === 'Escape') { if ($('ficha').classList.contains('on')) closeFicha(); else if (indice.classList.contains('on')) cierraIndice(); else if (LIBRE) salir(); else if (SUELTA) cierraSuelta(); else soloPara(); return; }
   if (LIBRE && !enCampo && /^(Key[WASDQE]|Arrow|Shift|Space)/.test(e.code)) { if (!/^Shift/.test(e.code)) e.preventDefault(); if (!e.repeat) TECLAS.add(e.code); LIBRE.mira = false; return; }
   if (e.code === 'Space' && !LIBRE && !(e.target.closest && e.target.closest('button,a'))) { e.preventDefault(); if (!e.repeat) SOLO.on ? soloPara() : soloVa(); return; }
   if (SOLO.on && !(e.target === bSolo && (e.code === 'Space' || e.code === 'Enter'))) soloPara();
 });
 addEventListener('keyup', e => TECLAS.delete(e.code)); addEventListener('blur', () => TECLAS.clear());
 let dedo = null;
-addEventListener('pointerdown', e => { if (!LIBRE || LIBRE.fin || dedo || (e.target.closest && e.target.closest(UI)) || e.button > 0) return; dedo = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now() }; });
+addEventListener('pointerdown', e => { if (!LIBRE || dedo || (e.target.closest && e.target.closest(UI)) || e.button > 0) return; dedo = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now() }; });
 addEventListener('pointermove', e => { if (!LIBRE || !dedo || e.pointerId !== dedo.id) return; const dx = e.clientX - dedo.x, dy = e.clientY - dedo.y; if (!dedo.mov && Math.hypot(e.clientX - dedo.x0, e.clientY - dedo.y0) < 7) return; dedo.mov = true; dedo.x = e.clientX; dedo.y = e.clientY; LIBRE.arrastra = LIBRE.mira = true; const k = 2 * Math.tan(camera.fov * Math.PI / 360) / innerHeight * 1.25; LIBRE.yaw -= dx * k; LIBRE.kf = clamp(LIBRE.kf + dy * k, -1.1, 1.1); });
 ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, e => { if (!dedo || e.pointerId !== dedo.id) return; const d = dedo; dedo = null; if (!LIBRE) return; LIBRE.arrastra = false; if (t === 'pointerup' && !d.mov && performance.now() - d.t < 500) toca(e.clientX, e.clientY); }));
-['wheel', 'touchmove'].forEach(t => addEventListener(t, e => { if (LIBRE && !(e.target.closest && e.target.closest('#ficha'))) e.preventDefault(); }, { passive: false }));
+['wheel', 'touchmove'].forEach(t => addEventListener(t, e => { if (LIBRE && !(e.target.closest && e.target.closest('#ficha,#indice'))) e.preventDefault(); }, { passive: false }));
 // mini-plano: la planta donde se está, con un punto y hacia dónde se mira
 const mini = $('mini'), miniC = $('miniC'), miniP = $('miniP'); let miniL = -1;
 const MINI = [[PLAN2D, 0], [PA2D, 1], [T2D, 2]].map(([l]) => { const cv = document.createElement('canvas'); cv.width = 252; cv.height = 392; drawPlan(cv, l, [], '', 1); return cv; });
 function pintaMini() {
-  if (!LIBRE) return; const L = LIBRE, l = L.e >= 0 ? (L.h > (NIVEL[L.e] + NIVEL[L.e + 1]) / 2 ? L.e + 1 : L.e) : L.l;
+  if (!LIBRE) return; const L = LIBRE, l = nivelDe(L);
   if (l !== miniL) { miniL = l; miniC.width = 252; miniC.height = 392; miniC.getContext('2d').drawImage(MINI[l], 0, 0); $('miniT').textContent = ['PLANTA BAJA', 'PLANTA ALTA', 'TERRAZA'][l]; }
   const s = Math.min(252 / 13.3, 392 / 20.7), ox = (252 - 12.49 * s) / 2, oy = (392 - 19.93 * s) / 2; miniP.style.left = ((ox + L.x * s) / 252 * 100).toFixed(2) + '%'; miniP.style.top = (Math.min(oy + L.y * s, 388) / 392 * 100).toFixed(2) + '%'; miniP.style.transform = `rotate(${(L.yaw * 180 / Math.PI + 90).toFixed(1)}deg)`;
 }
 rotulo();
-window.__modos = { SOLO, get LIBRE() { return LIBRE; }, set LIBRE(v) { LIBRE = v; }, entrar, salir, toca, anda, camino, holgura, mapa, MAPAS, REJ, altoEsc, libreCuadro, libreP, TECLAS, PARADAS, soloVa, soloPara, soloCuadro, zonaDe, get pT() { return pT; }, get pS() { return pS; } };
+window.__modos = { SOLO, get LIBRE() { return LIBRE; }, set LIBRE(v) { LIBRE = v; }, entrar, salir, toca, anda, camino, holgura, mapa, MAPAS, REJ, altoEsc, libreCuadro, pieDe, TECLAS, PARADAS, soloVa, soloPara, soloCuadro, zonaDe, get SUELTA() { return SUELTA; }, abreSuelta, cierraSuelta, saltoLibre, vaA, salta, irA, get pT() { return pT; }, get pS() { return pS; } };
 
 /* ---------- scroll ---------- */
 let pT = 0, pS = 0;
@@ -4226,9 +4159,10 @@ mat.tile.color.setRGB(1.55, 1.6, 1.65);   // el roble del piso media 0.25: con l
 mat.wall.color.setRGB(1.22, 1.25, 1.30);   // el aplanado de la biblioteca es beige (0.58): con luz calculada el muro blanco tiene que ser blanco (0.76)
 const LZ_CTX = { THREE, scene, renderer, camera, mat, KMAT, ZONES, LOOKS, U, sun, hemi, CX, CZ, MOBILE, mover: [pedGate, flames], fuera: [backdrop, skyDome, ...mirrors], up1, up2, up3, perg, paIn, furn, paFurn, tFurn, pedGate, flames };
 LZ = HORNO || SINLUZ ? null : await montarLuz(LZ_CTX, lookName);
+if (LZ) LZ_CTX.camera = { position: DENTRO, getWorldDirection: v => camera.getWorldDirection(v) };   // la exposición se mide en el cuarto que se ve, no detrás del muro recortado
 const useBloom = !MOBILE;
 await LDstep('build', .97, 'COMPILANDO SOMBREADORES');
-let composer = null, finish = null;
+let composer = null, finish = null, SIN_AO = false;   // SIN_AO: el equipo no da para la oclusión. En la maqueta tampoco va: su pase dibuja los muros sin cortar y ensuciaba los cantos
 let gtao = null;
 if (useBloom) {
   composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth, innerHeight, { type: THREE.HalfFloatType, samples: SINLUZ ? 0 : 4 })); composer.addPass(new RenderPass(scene, camera));
@@ -4285,13 +4219,13 @@ if (useBloom) {
   });
   composer.addPass(finish);
 }
-let planTex = null, planOK = false;
+let planOK = false; const PLANO = { tex: null };
 const finishSize = () => { if (finish) { const v = new THREE.Vector2(); renderer.getDrawingBufferSize(v); finish.uniforms.uRes.value.copy(v); planOK = false; } };
 finishSize();
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; renderer.setSize(innerWidth, innerHeight); composer && composer.setSize(innerWidth, innerHeight); finishSize(); });
 camera.aspect = innerWidth / innerHeight;
 /* calidad automática: si la máquina no sostiene ~45 fps, baja la resolución y luego apaga la oclusión */
-const QUALITY = [() => { QSCALE = .7; }, () => { QSCALE = .5; }, () => { if (gtao) gtao.enabled = false; }, () => { QSCALE = .35; }];
+const QUALITY = [() => { QSCALE = .7; }, () => { QSCALE = .5; }, () => { SIN_AO = true; }, () => { QSCALE = .35; }];
 let QSCALE = 1, WALK = 0, stillCls = true;
 // el plano (líneas finas) pide 5.6 megapíxeles; caminando, con materiales y foco, bastan 3.4
 function budget() {
@@ -4319,7 +4253,7 @@ async function warmUp() {
   { let stable = 0; const t1 = performance.now();
     while (performance.now() - t1 < 20000 && stable < 4) { await new Promise(r => setTimeout(r, 50)); stable = (LD.t > 0 && LD.n >= LD.t) ? stable + 1 : 0; } }
   log('descargas');
-  renderer.render(new THREE.Scene(), camera);   // inicializa el estado de recorte (1 plano) antes de compilar
+  renderer.render(new THREE.Scene(), camera);   // inicializa el estado de recorte (los dos planos) antes de compilar
   const st = new Map(); scene.traverse(o => { st.set(o, [o.visible, o.frustumCulled]); });
   const y1 = up1.position.y, y2 = up2.position.y;
   const force = () => scene.traverse(o => { o.visible = true; o.frustumCulled = false; });
@@ -4337,8 +4271,7 @@ async function warmUp() {
   const stops = [P_FIN, P_PA, P_T, 0];
   for (let k = 0; k < stops.length && !warmDead; k++) {
     apply(stops[k]); force();
-    renderer.shadowMap.needsUpdate = true;
-    composer ? composer.render() : renderer.render(scene, camera);
+    renderer.shadowMap.needsUpdate = true; pinta(); if (!k) { congela(PASO); encima(PASO, 0); }
     log('cuadro' + k); await LDstep('warm', (k + 1) / stops.length);
   }
   } finally {
@@ -4363,12 +4296,11 @@ renderer.setAnimationLoop(now => {
   // suavizado por tiempo y no por cuadro: con pocos fps la cámara no se queda atrás del scroll
   const dt = Math.min(100, now - lastNow), k = 1 - Math.pow(.905, dt / 16.67); lastNow = now; soloCuadro(dt / 1000); libreCuadro(dt / 1000);
   if (typeof window.__forceP === 'number') pS = window.__forceP; else pS += (pT - pS) * k;
-  if (finish && !planOK && pS > P_ROLL0 - .03) {
-    const v = new THREE.Vector2(); renderer.getDrawingBufferSize(v);
-    if (planTex) planTex.dispose(); planTex = new THREE.FramebufferTexture(v.x, v.y);
-    apply(0); composer.render(); renderer.copyFramebufferToTexture(planTex); finish.uniforms.tPlan.value = planTex; planOK = true;
+  if (finish && !planOK && pS > P_BACK - .01 && !LIBRE && !SUELTA) {
+    apply(0, true); congelaAparte(PLANO); finish.uniforms.tPlan.value = PLANO.tex; planOK = true; return;   // este cuadro solo prepara el plano que se enrolla: la pantalla conserva el anterior
   }
-  apply(LIBRE ? libreP() : pS); if (LIBRE) pintaMini(); if (typeof window.__forceP !== 'number') budget(); composer ? composer.render() : renderer.render(scene, camera);
+  if (SALTO.fn) { const fn = SALTO.fn; SALTO.fn = null; if (cuadro(pVe())) cuadro(pVe()); congela(SALTO); fn(); SALTO.t0 = performance.now(); }
+  cuadro(pVe()); if (LIBRE) pintaMini(); if (typeof window.__forceP !== 'number') budget();
 });
 window.__huella = () => {   // huella por malla (FNV-1a de posiciones, índices y transformación local): dos cargas deben dar la misma lista en el mismo orden; sirve para saber si la luz calculada sigue valiendo (sin lo instanciado: matorral y césped no llevan luz calculada y en celular van con menos)
   const f = new Float32Array(1), u = new Uint32Array(f.buffer), mallas = []; let T = 2166136261;
@@ -4383,12 +4315,12 @@ window.__huella = () => {   // huella por malla (FNV-1a de posiciones, índices 
   });
   return { total: T.toString(16).padStart(8, '0'), mallas };
 };
-window.__esc = { scene, camera, THREE, ZONES, KEYS, RIEL, RIELV, NODOS, UU, U0, TOMAS, LENTE };   // para las pruebas: rayos, medidas
+window.__esc = { scene, camera, renderer, THREE, ZONES, KEYS, GUION, UU, LENTE, AQUI, DENTRO, cutPlane, muroPlane };   // para las pruebas: rayos, medidas
 window.__KEYS = KEYS.map(k => ({ p: k.p, type: k.type, z: k.z, lv: k.lv }));
 // pruebas: dibuja un cuadro en p y devuelve los ms con la GPU sincronizada (sirve aunque la pestaña esté en segundo plano)
 window.__fach = v => { fachPB.visible = fachPA.visible = fachT.visible = v; };
 window.__camInfo = () => ({ pos: [camera.position.x + CX, camera.position.y, camera.position.z + CZ].map(v => +v.toFixed(2)), fov: camera.fov, aspect: camera.aspect, near: camera.near });
-window.__frameMs = p => { const gl = renderer.getContext(), px = new Uint8Array(4), t0 = performance.now(); apply(p); composer ? composer.render() : renderer.render(scene, camera); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return performance.now() - t0; };
+window.__frameMs = p => { const gl = renderer.getContext(), px = new Uint8Array(4), t0 = performance.now(); cuadro(p); renderer.setRenderTarget(null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return performance.now() - t0; };
 // pruebas: llamadas de dibujo y triángulos de un cuadro completo en p (sombra, oclusión, color y posproceso)
 window.__info = p => { renderer.info.autoReset = false; renderer.info.reset(); const ms = window.__frameMs(p); const { calls, triangles } = renderer.info.render; renderer.info.autoReset = true; return { ms, calls, triangles, dpr: renderer.getPixelRatio(), gtao: gtao ? gtao.enabled : false }; };
 window.__ready = true;

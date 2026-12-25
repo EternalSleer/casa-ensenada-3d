@@ -42,7 +42,7 @@ La forma más segura de integrar es `python tools/montar_luz.py index.html index
    `mover` es lo que se anima (no entra al horno) y `fuera` lo que no recibe luz calculada. Los dos colores son albedo: el aplanado medía 0.58 (beige) y el roble 0.25 (nogal); con luz real así se veían.
 
 4. **`apply()`**, antes de `if (!LAMPS) LAMPS = …` (después de que se fija `toneMappingExposure`):
-   `if (LZ) LZ.cuadro({ lit, de: LZ_A, a: lookName, k: ease(clamp((performance.now() - lookT0) / 1400)) });`
+   `if (LZ) LZ.cuadro({ lit, de: LZ_A, a: lookName, k: ease(clamp((performance.now() - lookT0) / 1400)), fija });` (`fija`: exposición única para las maquetas; 0 = la del cuarto)
 
 5. **`apply()`**, detalles que dependen de la exposición del cuarto:
    - tras `LAMPS.forEach(…)`: `if (LZ) LAMPS.forEach(([m]) => { m.emissiveIntensity *= LZ.brillo; });` y `if (LZ && KMAT['sheerLinen~2']) KMAT['sheerLinen~2'].emissiveIntensity *= LZ.brillo;` (el brillo del lino se vuelve a fijar en cada cuadro, antes de esta línea)
@@ -67,6 +67,8 @@ La forma más segura de integrar es `python tools/montar_luz.py index.html index
 
 - **Hemisferio y entorno** se apagan donde hay luz calculada; en papel (`swS` = 0) vuelven, así que el escaneo papel→real no cambia. Papel, tinta, filo naranja, rótulos y marcadores conservan la exposición del dibujo.
 - **Muro o mueble con el mismo material**: el atributo `aLuz` trae el lugar en el mapa; vale (0, 0) o falta en muebles y ahí se lee el volumen.
+- **Color sin manchas**: el volumen y el color del mapa se guardan sin pérdida, y el horno promedia el color (no la luz) de cada punto con sus vecinos. Si vuelven manchas rosas o verdes en telas claras, buscar ahí.
+- **Materiales con `onBeforeCompile` propio**: `luz.js` conserva la llave de caché del original; sin eso dos materiales comparten programa.
 - **Exposición por cuarto**: el ojo se acostumbra a la luz media de donde está la cámara. `LZ.EXP` (general), `LZ.adapta` (0 a 1, cuánto se iguala un cuarto oscuro con uno claro) y `LZ.porHora` se cambian en vivo desde la consola con `__LZ`.
 - **Sombra del sol**: los muros pasan a proyectar con sus dos caras (`shadowSide`) y molduras y marcos a recibirla. Con solo la cara trasera entraba una raya de sol por la junta del muro con el plafón.
 

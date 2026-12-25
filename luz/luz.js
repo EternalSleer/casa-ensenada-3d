@@ -8,7 +8,7 @@
    LZ.lista(hora)                                 ya esta en la tarjeta de video?
    LZ.mezcla(horaA, horaB, t)                     fundido entre dos horas ya cargadas (t de 0 a 1)
    LZ.parche(material)                            monta la luz sobre un material suelto (encima de su onBeforeCompile)
-   LZ.cuadro({ lit, de, a, k })                   una vez por cuadro: fundido y exposicion del cuarto
+   LZ.cuadro({ lit, de, a, k, fija })             una vez por cuadro: fundido y exposicion del cuarto (o la que diga fija)
    LZ.exposicion(camara)                          factor de exposicion en donde esta la camara
    LZ.brillo                                      factor para focos encendidos y polvo
    LZ.oclusion(gtao)                              deja del GTAO solo el contacto fino (el mapa ya trae la oclusion)
@@ -57,9 +57,13 @@ struct LzV { vec4 r, g, b; };
 LzV lzVolumen(int c, vec3 p) {
   vec4 a = lzFila(c, 0), s = lzFila(c, 1), o = lzFila(c, 2);   // a: primer punto; s: 1/paso; o: lugar y tamano en el atlas
   vec3 q = clamp((p - a.xyz) * s.xyz, vec3(0.0), vec3(o.z - 1.0, uLzRD.w - 1.0, o.w - 1.0)) + 0.5;
+  float f = 0.0; if (c == int(uLzDim.z)) { vec3 b = q - (p - a.xyz) * s.xyz - 0.5; f = smoothstep(0.0, 4.0, length(b.xz)); }   // mas alla de la rejilla de afuera la orilla se estiraba en vetas por el suelo: ahi solo queda el cielo abierto
   vec3 z = vec3(textureSize(uLzVol, 0)), u = vec3((o.x + q.x) / z.x, (o.y + q.z) / z.y, q.y / z.z), d = vec3(0.0, 0.0, uLzRD.w / z.z);
   LzV v = LzV(textureLod(uLzVol, u, 0.0), textureLod(uLzVol, u + d, 0.0), textureLod(uLzVol, u + d * 2.0, 0.0));
   if (uLzT > 0.0) { v.r = mix(v.r, textureLod(uLzVol2, u, 0.0), uLzT); v.g = mix(v.g, textureLod(uLzVol2, u + d, 0.0), uLzT); v.b = mix(v.b, textureLod(uLzVol2, u + d * 2.0, 0.0), uLzT); }
+  if (f > 0.0) { u = vec3((o.x + 0.5) / z.x, (o.y + 0.5) / z.y, (uLzRD.w - 0.5) / z.z); LzV w = LzV(textureLod(uLzVol, u, 0.0), textureLod(uLzVol, u + d, 0.0), textureLod(uLzVol, u + d * 2.0, 0.0));
+    if (uLzT > 0.0) { w.r = mix(w.r, textureLod(uLzVol2, u, 0.0), uLzT); w.g = mix(w.g, textureLod(uLzVol2, u + d, 0.0), uLzT); w.b = mix(w.b, textureLod(uLzVol2, u + d * 2.0, 0.0), uLzT); }
+    v.r = mix(v.r, w.r, f); v.g = mix(v.g, w.g, f); v.b = mix(v.b, w.b, f); }
   return v;
 }
 vec3 lzE(LzV v, vec3 n) { vec3 c = vec3(v.r.x, v.g.x, v.b.x); return max(c + vec3(dot(v.r.yzw, n), dot(v.g.yzw, n), dot(v.b.yzw, n)), c * 0.12); }
@@ -183,6 +187,9 @@ async function monta(ctx, hora0) {
   }
 
   /* ---------- parche sobre los materiales ---------- */
+  // la llave de fabrica es el texto de onBeforeCompile: al envolverlo hay que guardar la del original, o materiales distintos comparten programa
+  // (la tapa de los muros cortados se quedaba sin su sombreador y no salia)
+  const llave = (m, antes, clave) => clave === T.Material.prototype.customProgramCacheKey ? antes.toString() : clave.call(m);
   function parche(m) {
     if (m.userData.luz) return m; m.userData.luz = true; const vidrio = m.transparent && m.opacity < .6 && m.roughness < .4;   // el vidrio limpio casi no difunde: si no, se ve lechoso
     const antes = m.onBeforeCompile, clave = m.customProgramCacheKey;
@@ -190,13 +197,13 @@ async function monta(ctx, hora0) {
       sh.vertexShader = VERT + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vLzUv = aLuz; { vec4 lzp = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n lzp = instanceMatrix * lzp;\n#endif\n vLzP = (modelMatrix * lzp).xyz; }');
       const s = /float swS/.test(sh.fragmentShader); sh.fragmentShader = '#define LZ_S ' + (s ? 'swS' : '1.0') + '\n#define LZ_D ' + (vidrio ? '0.12' : '1.0') + '\n' + sh.fragmentShader.replace('void main() {', FRAG + '\nvoid main() {').replace('#include <lights_fragment_maps>', CUERPO)
         .replace('#include <opaque_fragment>', s ? 'outgoingLight *= mix(uLzP, lzAfuera, swS * (1.0 - clamp(zb.y, 0.0, 1.0)));\n#include <opaque_fragment>' : 'outgoingLight *= lzAfuera;\n#include <opaque_fragment>'); };   // el papel, la tinta y el filo naranja conservan la exposicion del dibujo
-    m.customProgramCacheKey = function () { return (typeof clave === 'function' ? clave.call(this) : '') + '|luz' + (vidrio ? 2 : 1); }; m.needsUpdate = true; return m;
+    m.customProgramCacheKey = function () { return llave(this, antes, clave) + '|luz' + (vidrio ? 2 : 1); }; m.needsUpdate = true; return m;
   }
   { const mats = new Set(), walk = o => { if (fuera.has(o)) return; if (o.isMesh && o.material && o.material.isMeshStandardMaterial) mats.add(o.material); o.children.forEach(walk); }; walk(scene); mats.forEach(parche); }
 
   // marcadores, rotulos, pantallas y lineas de tinta tampoco suben con la exposicion del cuarto
   { const mats = new Set(), walk = o => { if (fuera.has(o)) return; if (o.material && (o.material.isMeshBasicMaterial || o.material.isLineBasicMaterial) && !o.material.userData.luz) mats.add(o.material); o.children.forEach(walk); }; walk(scene);
-    mats.forEach(m => { m.userData.luz = true; const antes = m.onBeforeCompile, clave = m.customProgramCacheKey; m.onBeforeCompile = function (sh, r) { antes.call(this, sh, r); sh.uniforms.uLzP = U.uLzP; sh.fragmentShader = 'uniform float uLzP;\n' + sh.fragmentShader.replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb *= uLzP;\n#include <tonemapping_fragment>'); }; m.customProgramCacheKey = function () { return (typeof clave === 'function' ? clave.call(this) : '') + '|luzB'; }; m.needsUpdate = true; }); }
+    mats.forEach(m => { m.userData.luz = true; const antes = m.onBeforeCompile, clave = m.customProgramCacheKey; m.onBeforeCompile = function (sh, r) { antes.call(this, sh, r); sh.uniforms.uLzP = U.uLzP; sh.fragmentShader = 'uniform float uLzP;\n' + sh.fragmentShader.replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb *= uLzP;\n#include <tonemapping_fragment>'); }; m.customProgramCacheKey = function () { return llave(this, antes, clave) + '|luzB'; }; m.needsUpdate = true; }); }
 
   // el sol directo sigue en vivo y con la exposicion de un cuarto cualquier rendija se quema: la arquitectura proyecta sombra con sus dos
   // caras (solo con la de atras se colaba por la junta del muro con el plafon) y molduras y marcos tambien la reciben
@@ -213,8 +220,8 @@ async function monta(ctx, hora0) {
   const HORA = h => LZ.porHora[h] || 1;
   const LZ = {
     porHora: { manana: 1.15, mediodia: 1.1, dorada: .88, noche: .5 }, brillo: 1,   // brillo: cuanto bajar lo que solo se ve (focos, polvo) para que la exposicion del cuarto no lo queme
-    U, casa, parche, mezcla, carga, lista, exposicion, adapta: .62, clave: 1, horas: () => lugar.map(l => l && l.hora),
-    cuadro({ lit = 1, de = null, a, k = 1 }) { mezcla(de || a, a, k); const e = exposicion(ctx.camera) * (ver && ver.q ? HORA(ver.p.hora) * (1 - ver.t) + HORA(ver.q.hora) * ver.t : HORA(a)), x = renderer.toneMappingExposure, y = x + (LZ.EXP * e - x) * lit; renderer.toneMappingExposure = y; U.uLzX.value = y / 3.6; U.uLzP.value = x / y; LZ.brillo = Math.min(1, 1.9 / y); LZ.afuera = U.uLzAf.value = Math.min(1, LZ.VENTANA / y); },
+    U, casa, parche, mezcla, carga, lista, exposicion, adapta: .72, clave: 1, horas: () => lugar.map(l => l && l.hora),
+    cuadro({ lit = 1, de = null, a, k = 1, fija = 0 }) { mezcla(de || a, a, k); const e = fija || exposicion(ctx.camera) * (ver && ver.q ? HORA(ver.p.hora) * (1 - ver.t) + HORA(ver.q.hora) * ver.t : HORA(a)), x = renderer.toneMappingExposure, y = x + (LZ.EXP * e - x) * lit; renderer.toneMappingExposure = y; U.uLzX.value = y / 3.6; U.uLzP.value = x / y; LZ.brillo = Math.min(1, 1.9 / y); LZ.afuera = U.uLzAf.value = Math.min(1, LZ.VENTANA / y); },
     VENTANA: 2.1, afuera: 1,
     EXP: 2.5,
     oclusion(g) { g.blendIntensity = .4; g.updateGtaoMaterial({ radius: .28, distanceExponent: 1.2, thickness: .6, scale: 1, samples: 12 }); }

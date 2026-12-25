@@ -25,10 +25,10 @@ export const AJ = {
 /* La luz del cielo de cada hora (W relativos a la intensidad del sol de LOOKS). cenit/horizonte: radiancia; halo: resplandor
    alrededor del sol; lamp: cuanto rinden las lamparas; blanco: cuanto se neutraliza su color (de noche menos: calida); balance: lo mismo para toda la luz del cuarto. El cielo del horneado es limpio: sin nubes no hay manchas. */
 export const CIELOS = {
-  manana:   { cenit: [.30, .42, .66], horiz: [.78, .84, .92], halo: [.95, .80, .58], haloN: 7, lamp: .72 },
-  mediodia: { cenit: [.36, .50, .76], horiz: [.86, .92, 1.0], halo: [.9, .86, .78], haloN: 9, lamp: .7 },
-  dorada:   { cenit: [.27, .36, .56], horiz: [.74, .74, .78], halo: [1.7, 1.08, .62], haloN: 5, lamp: .5 },
-  noche:    { cenit: [.018, .032, .078], horiz: [.046, .066, .118], halo: [.05, .05, .06], haloN: 6, lamp: 1.5, blanco: .1, balance: .06, tinte: [1.06, .98, .80] }   // hora azul: el cielo todavía alumbra un poco los muros de afuera
+  manana:   { cenit: [.30, .42, .66], horiz: [.78, .84, .92], halo: [.95, .80, .58], haloN: 7, lamp: .85 },
+  mediodia: { cenit: [.36, .50, .76], horiz: [.86, .92, 1.0], halo: [.9, .86, .78], haloN: 9, lamp: .82 },
+  dorada:   { cenit: [.27, .36, .56], horiz: [.74, .74, .78], halo: [1.7, 1.08, .62], haloN: 5, lamp: .6 },
+  noche:    { cenit: [.018, .032, .078], horiz: [.046, .066, .118], halo: [.05, .05, .06], haloN: 6, lamp: 1.5, blanco: .25, balance: .22, tinte: [1.05, .985, .87] }   // hora azul: el cielo todavía alumbra un poco los muros de afuera
 };
 /* Las superficies que se ven encendidas estan escritas para verse bien, no para alumbrar: esto las lleva a su flujo real
    (un spot de 7 W, una tira LED, una pantalla de lino). Se multiplica la emision medida solo dentro del horno. */
@@ -577,6 +577,14 @@ async function volumen(E) {
   Q.forEach(q => { for (let it = 0; it < 30; it++) { const nu = []; for (let y = 0; y < NY; y++) for (let z = 0; z < q.nz; z++) for (let x = 0; x < q.nx; x++) { const i = q.of + (y * q.nz + z) * q.nx + x; if (ok[i]) continue; const s = new Float32Array(12); let w = 0;
     for (const [a, b, c, g] of [[1, 0, 0, 1], [-1, 0, 0, 1], [0, 0, 1, 1], [0, 0, -1, 1], [0, 1, 0, .7], [0, -1, 0, .7]]) { const X = x + a, Y = y + b, Z = z + c; if (X < 0 || Y < 0 || Z < 0 || X >= q.nx || Y >= NY || Z >= q.nz) continue; const j = q.of + (Y * q.nz + Z) * q.nx + X; if (!ok[j]) continue; for (let t = 0; t < 12; t++) s[t] += F[j * 12 + t] * g; w += g; }
     if (w) nu.push([i, s.map(v => v / w)]); } if (!nu.length) break; nu.forEach(([i, s]) => { F.set(s, i * 12); ok[i] = 1; }); } });
+  // el color sale con mucho mas ruido que la luz (de ahi las manchas rosas y verdes en telas claras): la luz de cada punto se queda como esta
+  // y su color se promedia con los puntos de alrededor; el de los terminos con direccion se acerca ademas a neutro
+  Q.forEach(q => { const n = q.nx * q.nz * NY, C = new Float32Array(n * 12);
+    for (let i = 0; i < n; i++) { const o = (q.of + i) * 12, l0 = Math.max(lum(F[o], F[o + 1], F[o + 2]), 1e-5); for (let j = 0; j < 12; j += 3) { const l = lum(F[o + j], F[o + j + 1], F[o + j + 2]); for (let a = 0; a < 3; a++) C[i * 12 + j + a] = (F[o + j + a] - l) / l0; } }
+    for (let paso = 0; paso < 2; paso++) { const A = C.slice(); for (let y = 0; y < NY; y++) for (let z = 0; z < q.nz; z++) for (let x = 0; x < q.nx; x++) { const s = new Float32Array(12); let w = 0;
+      for (let b = -1; b <= 1; b++) for (let c = -1; c <= 1; c++) for (let a = -1; a <= 1; a++) { const X = x + a, Y = y + b, Z = z + c; if (X < 0 || Y < 0 || Z < 0 || X >= q.nx || Y >= NY || Z >= q.nz) continue; const j = ((Y * q.nz + Z) * q.nx + X) * 12, g = 1 / (1 << (Math.abs(a) + Math.abs(b) + Math.abs(c))); for (let t = 0; t < 12; t++) s[t] += A[j + t] * g; w += g; }
+      const i = ((y * q.nz + z) * q.nx + x) * 12; for (let t = 0; t < 12; t++) C[i + t] = s[t] / w; } }
+    for (let i = 0; i < n; i++) { const o = (q.of + i) * 12, l0 = Math.max(lum(F[o], F[o + 1], F[o + 2]), 1e-5); for (let j = 0; j < 12; j += 3) { const l = lum(F[o + j], F[o + j + 1], F[o + j + 2]), g = j ? .6 : 1; for (let a = 0; a < 3; a++) F[o + j + a] = l + C[i * 12 + j + a] * l0 * g; if (!j) for (let a = 0; a < 3; a++) F[o + a] = Math.max(F[o + a], l * .02); } } });
   return F;
 }
 async function reflejos(E) {
@@ -621,13 +629,13 @@ async function guardaHora(E, hora, M, F, R) {
     it((x, y, i) => { const v = Math.round((L2(lum(M[i], M[i + 1], M[i + 2])) - lo) / (hi - lo) * 255); Y[i] = Y[i + 1] = Y[i + 2] = v; });
     // color: cada texel de media resolucion promedia los suyos dentro de la carta
     for (let y = c.y >> 1; y <= (c.y + c.h - 1) >> 1; y++) for (let x = c.x >> 1; x <= (c.x + c.w - 1) >> 1; x++) { let r = 0, g = 0, b = 0; for (let j = 0; j < 4; j++) { const X = Math.min(c.x + c.w - 1, Math.max(c.x, x * 2 + (j & 1))), Yy = Math.min(c.y + c.h - 1, Math.max(c.y, y * 2 + (j >> 1))), i = (Yy * W + X) * 4; r += M[i]; g += M[i + 1]; b += M[i + 2]; } const s = r + g + b || 1, i = (y * w2 + x) * 4; if (s > 0) { K[i] = Math.round((r / s - .08) / .62 * 255); K[i + 1] = Math.round((g / s - .08) / .52 * 255); } } });
-  partes.push(['Y', 'webp', await webp(Y, W, H)], ['K', 'webp', await webp(K, w2, h2, .9)], ['rg', 'gz', await gz(u8(rg))]);
+  partes.push(['Y', 'webp', await webp(Y, W, H)], ['K', 'webp', await webp(K, w2, h2)], ['rg', 'gz', await gz(u8(rg))]);
   // volumen: NY capas una bajo otra; 4 imagenes lado a lado (c0 y c1x, c1y, c1z entre c0)
   const vw = E.volW, vh = E.volH, NY = AJ.NY, X = new Uint8ClampedArray(vw * 4 * vh * NY * 4).fill(255), vr = []; let li = 0;
   E.cuartos.forEach(q => { let lo = 1e9, hi = -1e9; const n = q.nx * q.nz * NY; for (let i = 0; i < n; i++) for (let a = 0; a < 3; a++) { const l = L2(F[(q.of + i) * 12 + a]); if (l < lo) lo = l; if (l > hi) hi = l; } if (hi - lo < .02) hi = lo + .02; vr.push(+lo.toFixed(4), +hi.toFixed(4)); let sl = 0;
     for (let y = 0; y < NY; y++) for (let z = 0; z < q.nz; z++) for (let x = 0; x < q.nx; x++) { const s = (q.of + (y * q.nz + z) * q.nx + x) * 12, d = ((y * vh + q.oz + z) * vw * 4 + q.ox + x) * 4; sl += Math.log(1e-3 + Math.max(0, lum(F[s], F[s + 1], F[s + 2]))); for (let a = 0; a < 3; a++) { X[d + a] = Math.round((L2(F[s + a]) - lo) / (hi - lo) * 255); for (let j = 1; j < 4; j++) X[d + j * vw * 4 + a] = Math.round((F[s + j * 3 + a] / Math.max(F[s + a], 1e-4) / 2.05 * .5 + .5) * 255); } }
     q.media = Math.exp(sl / n); });
-  partes.push(['V', 'webp', await webp(X, vw * 4, vh * NY, .95)]);
+  partes.push(['V', 'webp', await webp(X, vw * 4, vh * NY)]);   // sin perdida: son datos, y comprimir su color pintaba manchas
   // reflejos: por cuarto una fila; los niveles, uno tras otro
   const N = AJ.REF, n = E.cuartos.length, RW = N * 2, Z = new Uint8ClampedArray(RW * N * n * 4).fill(255), rr = [];
   for (let c = 0; c < n; c++) { let lo = 1e9, hi = -1e9; const it = f => R.niv.forEach(({ M: m, off }, l) => { const sx = N * 2 - (N * 2 >> l), X0 = l ? N : 0, Y0 = l ? N - (N >> (l - 1)) : 0; void sx; for (let y = 0; y < m; y++) for (let x = 0; x < m; x++) f((off + c * m * m + y * m + x) * 4, ((c * N + Y0 + y) * RW + X0 + x) * 4); }); it(s => { for (let a = 0; a < 3; a++) { const l = L2(R.o[s + a]); if (l < lo) lo = l; if (l > hi) hi = l; } }); lo = Math.max(lo, hi - 11); if (hi - lo < .02) hi = lo + .02; rr.push(+lo.toFixed(4), +hi.toFixed(4)); it((s, d) => { for (let a = 0; a < 3; a++) Z[d + a] = Math.round((L2(R.o[s + a]) - lo) / (hi - lo) * 255); }); }
