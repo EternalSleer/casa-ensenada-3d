@@ -2,6 +2,21 @@
 
 Responder siempre en español.
 
+## Dos versiones en el mismo sitio: ORIGINAL y PRUEBAS
+- **ORIGINAL**: esta carpeta (`index.html`, `muebles/`, `recorrido/`, `luz/`…). Se abre en `/`.
+- **PRUEBAS**: la carpeta `pruebas/`, con su propia copia de todo. Se abre en `/pruebas/`. Lleva la planta alta rediseñada (`pruebas/CLAUDE.md`).
+- El botón ORIGINAL | PRUEBAS (`#version`, bajo el nombre) pasa de una a otra y conserva el lugar (`#en=<estación>`). Una estación que solo existe en una versión necesita su equivalente en `OTRA`.
+- No hay ramas por versión: las dos viven en `main` y se publican juntas.
+
+Qué versión cambiar:
+1. Dice «pruebas», «testing», «la nueva» o «el rediseño»: solo `pruebas/`.
+2. Dice «la original» o «la oficial»: solo la original, sin tocar `pruebas/`.
+3. Dice «en las dos»: las dos, una por una.
+4. No dice cuál: `pruebas/`. La original nunca se toca por suposición.
+5. «Pásalo a la original»: solo los cambios que nombró. Si no queda claro cuáles, preguntar.
+
+Al terminar, decir en cuál se trabajó y comprobar con `git status` que la otra no cambió.
+
 ## Qué es
 Landing de scroll en un solo `index.html` (sin build): three.js 0.170 (importmap jsdelivr), GSAP 3.12.5 + ScrollTrigger (cdnjs), Lenis 1.1.13 (unpkg). Referencia: Lintel (Casa Serra) de Sam Aing, https://github.com/Sam1983Aing/lintel-flat-2d (el autor la compartió con la comunidad y el cliente dio permiso de copiar su código: clon local en ../../lintel-flat-2d). Las 4 fases para parecernos están hechas (tapas, hora del día, acabado de foto, portada en mesa de dibujo, recorrido a pie, escaneo por piezas, tramas, plano completo, rollo de papel, tarjeta anclada, espejos); queda pendiente preguntar por los rayos de sol.
 
@@ -16,7 +31,7 @@ Landing de scroll en un solo `index.html` (sin build): three.js 0.170 (importmap
 ## Archivos de la página
 - `index.html`: la casa, los materiales, la luz en vivo, la interfaz y el bucle de dibujo.
 - `recorrido/guion.js`: la cámara (estaciones, maquetas, vistas sueltas y tiempos). Se importa como módulo.
-- `muebles/`: `kit.js` (el juego de piezas y sus reglas, en su cabecera), `kit-pa.js`, `kit-terraza.js` y un módulo por planta (`pb.js`, `pa.js`, `terraza.js`).
+- `muebles/`: `kit.js` (el juego de piezas y sus reglas, en su cabecera), `kit-pa.js`, `kit-terraza.js`, `kit-vida.js` (equipo del estudio, herramientas, libros, plantas, cocina, baño y luz decorativa; sus pantallas y luces de color tienen fila en `EMITE`), `autos.js` (Honda Accord y Honda CR-V por secciones) y un módulo por planta (`pb.js`, `pa.js`, `terraza.js`). Gusto del cliente (2026-12-25): moderno pero **habitado**, no minimalista de catálogo; el estudio es de programador y gamer con sala y televisión, nunca un despacho; los cuartos de servicio van equipados.
 - `luz/`: la luz calculada de las cuatro horas (`luz.js` y los `.bin`), que se hornea con `tools/horno.js`. Cómo volver a hornear: `luz/INTEGRACION.md`. Un cambio de geometría, de material o de `LOOKS` pide hornear otra vez; si cambia la geometría, las cuatro horas.
 - `obra.html` y `obra/`: el time-lapse de la construcción, aparte del recorrido.
 

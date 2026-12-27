@@ -1,0 +1,27 @@
+# Versión de PRUEBAS
+
+Esta carpeta es la casa de pruebas: se abre en `/pruebas/` y con el botón ORIGINAL | PRUEBAS de la página. La original es la carpeta de arriba (`../index.html`, `../muebles`, `../recorrido`, `../luz`) y no se toca desde aquí. La guía técnica es `../CLAUDE.md`; aquí solo va lo que cambia.
+
+- Es una copia completa: `index.html`, `muebles/`, `recorrido/`, `luz/`, `lintel/`, `tex/` y `tools/` propios. No importar nada de `../`, para que un cambio en una versión nunca afecte a la otra. Lo único compartido es `../obra.html`, que construye la casa con la planta alta original.
+- La luz se hornea con `python pruebas/tools/servidor_luz.py` (sirve esta carpeta y escribe en `pruebas/luz/`). No copiar los `.bin` entre versiones.
+
+## Planta alta rediseñada (2026-12-26)
+Donde la guía hable de la planta alta de ARQ-02, aquí vale esto:
+- Iguales y en su sitio: la doble altura (x 1.43–7.56, y 3.65–8.26), la escalera y el ducto de instalaciones.
+- Máster a todo el frente: dormitorio (x 8.05–11.94, y 11.8–16.7), estancia con ventanal (x 5.79–12.49, y 16.7–19.93), vestidor (x 5.79–8.05, y 11.8–16.7) y baño (x 1.43–5.79, y 15.6–18.21). Sin balcón.
+- Recámara 2 (x 1.43–5.79, y 11.8–15.6) y recámara 3 (x 7.56–12.49, y 0–5.23, con domo) sin baño propio; comparten el de x 8.8–12.49, y 5.23–8.23. Galería con barandal de vidrio en x 7.56–8.8.
+- `ZONES` conserva 13 espacios de planta alta, con otros nombres. `ESTACIONES` son 18: se agregó `estancia`.
+
+## Planta baja rediseñada (2026-12-26)
+Donde la guía hable de la planta baja de ARQ-01, aquí vale esto:
+- Cochera de muro a muro (x 5.79–12.49, y 13.86–19.93; 6.50 m libres). Ya no hay andador de acceso ni muro en x 6.97: la puerta principal (x 5.85–6.91, y 13.86) queda al fondo y abre hacia el vestíbulo.
+- **A pie se entra por el patio frontal** (idea del usuario, 27 dic 2026; no regresar la puerta peatonal junto al portón ni el pasillo con muro): puerta de la calle `pedGate` (x 2.42–3.44, y 19.93, bisagra en x 3.44) en medio de la barda → patio frontal de piedra de 2.40 m de fondo, abierto a la cochera → paso techado junto al muro de madera (x 5.88–6.90) → puerta principal en y 13.86. Portón eléctrico `porton` de lado a lado (x 5.90–12.38; `abrePorton(k)`, 1 = abierto): se ve abrir en la segunda toma de la fachada y al abrir la vista de la cochera. Las dos piezas van en `mover`, fuera de la luz calculada. Con el portón cerrado los autos deben caber entre y 13.99 y 19.68.
+- El bloque recámara/estudio + baño va de y 10.92 a 17.31 (muros en 10.92, 15.71 y 17.31); el comedor, de y 8.26 a 10.92, con mesa para 8 y puras sillas. La fachada de planta baja está en `YB` = 17.43 y la de arriba en `YF` = 18.33: la planta alta vuela 90 cm sobre el patio.
+- Al frente, contra la barda: basura con persiana a la calle (x 3.66–4.74, zona 6) y medidor de CFE (x 1.80). **Sin gas al frente**: su lugar está por decidir con el usuario.
+- Baño del estudio de muro a muro (x 1.53–5.69). La cisterna de 5,000 L ya está bajo la cochera (`obra/casa.js`, `CIS`); aquí solo se ve su registro.
+- El vestíbulo no lleva clóset y el muro x 7.56–9.03, y 4.25 es liso (el vidrio fijo parecía puerta).
+- Patio trasero hasta y 4.25: el ventanal de la sala se remetió .60 solo en planta baja. El muro alto con las cuatro ventanas sigue en y 3.65, sobre una losa que por fuera es alero y por dentro repisa; la doble altura no cambió.
+- Cocina de y 2.55 a 9.50, con isla de 2.40 m (y 5.25–7.65) y paso libre por los cuatro lados. Alacena en la esquina sureste (x 10.85–12.49, y 7.90–9.50) con puerta en diagonal.
+- Escalera de dos tramos de 1.00 (y 9.56–11.72, ojo de .17), igual en los dos pisos. Las medidas están repetidas en `escalera`, `kBarandal`, los huecos de las losas, `TR`/`YM`, `toca`, `tramo` y `mapa`. Lo que soltó es, en planta alta, un rincón de lectura (y 8.29–9.44).
+- El cuarto de lavado se queda donde está. No tomar en cuenta lo que hay en la terraza para decidir cambios en otras plantas.
+- **Luz: por ahora solo mediodía** (pedido del usuario, 27 dic 2026: calcular las cuatro horas tarda demasiado). Hornear con `?horno=auto&horas=mediodia`. La constante `HORAS` de `index.html` dice qué horas se ofrecen; los `.bin` de las demás están atrasados. No calcular las otras hasta que las pida.

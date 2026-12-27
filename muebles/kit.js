@@ -1,4 +1,4 @@
-/* Casa Ensenada · juego de muebles (moderno, minimalista, cálido)
+/* Casa Ensenada · juego de muebles (moderno, cálido y habitado: líneas limpias, pero cada cuarto con sus objetos, color y capas)
 
    CÓMO SE USA
    index.html arma el juego una vez, `const K = crearKit({...})`, y llama a los tres módulos: amueblarPB(K), amueblarPA(K) y amueblarTerraza(K).
@@ -8,7 +8,9 @@
                           giro 0: el frente mira al sur (calle) · PI: al norte (jardín) · PI/2: al oriente · -PI/2: al poniente.
                           Con giro 0 la x del marco va al oriente; con PI, al poniente; con PI/2, al norte; con -PI/2, al sur.
                           Todo lo que se dibuja en el mismo K.en llega completo y de golpe en el paso papel → real: un mueble = un K.en.
-   K.decor(fn)            lo que se crea dentro es objeto suelto (no sale en el dibujo a tinta y llega al último). Máximo 3 por cuarto.
+   K.decor(fn)            lo que se crea dentro es objeto suelto (no sale en el dibujo a tinta y llega al último). Cada cuarto lleva los suyos,
+                          agrupados y con uso claro; ninguno en el paso.
+   kit-vida.js            lo que hace que la casa se vea vivida: equipo del estudio, herramientas, libros, plantas, cocina, baño y luz decorativa.
    Las piezas grandes (K.sofaL, K.silla, K.cama…) ya abren su propio K.en: se llaman con (x, y, giro, opciones) y se ponen en el paño del muro o en el centro,
    según diga su comentario. Las primitivas (K.caja, K.perfil, K.cojin, K.barra…) se usan dentro de un K.en para lo que no exista.
 
@@ -248,12 +250,12 @@ export function crearKit(C) {
     if (cubierta) caja(cubierta, -w / 2 - .004, .003, w / 2 + .004, d + .006, zt + .001, z1, .003); if (luz) K.tira(-w / 2 + .08, .06, w / 2 - .08, .07, z0 - .006, z0 - .001); });
   const macizo = (x0, y0, x1, y1) => plana('relleno', x0, y0, x1, y1, .9, .903); K.macizo = macizo;   // relleno invisible: un mueble hueco no cuenta como piso libre en el mapa de paso
   // clóset liso de piso a techo. Origen: centro del paño del muro; hojas lisas con uñero corrido; abierto: índice del módulo sin puerta, con luz y pocas prendas
-  K.closet = (x, y, giro, { w, h = C.H1 - .004, d = .6, n = Math.max(2, Math.round(w / .5)), m = 'laca', abierto = -1, interior = 'roble', prendas = ['lino', 'gris', 'arena', 'tinta'] } = {}) => K.en(x, y, giro, () => { const x0 = -w / 2, u = w / n;
+  K.closet = (x, y, giro, { w, h = C.H1 - .004, d = .6, n = Math.max(2, Math.round(w / .5)), m = 'laca', abierto = -1, interior = 'roble', prendas = ['lino', 'tinta', 'arena', 'terracota', 'gris', 'olivo'] } = {}) => K.en(x, y, giro, () => { const x0 = -w / 2, u = w / n, AB = [].concat(abierto);
     plana('sombra', x0 + .01, .02, w / 2 - .01, d - .05, 0, .06);
-    for (let i = 0; i < n; i++) { const a = x0 + i * u, b = a + u; if (i !== abierto) { caja(m, a, .003, b, d - .021, .058, h, .001); macizo(a + .03, .03, b - .03, d - .05); plana('sombra', a + .002, d - .0212, b - .002, d - .0192, .062, h - .004); frentes(a, b, d, .06, h, 1, m, .004); const c = (i % 2 === (abierto >= 0 && i > abierto ? (abierto + 1) % 2 : 0)) ? b - .022 : a + .006; plana('sombra', c, d - .0005, c + .016, d + .0006, .95, 1.25); continue; }
+    for (let i = 0; i < n; i++) { const a = x0 + i * u, b = a + u; if (!AB.includes(i)) { caja(m, a, .003, b, d - .021, .058, h, .001); macizo(a + .03, .03, b - .03, d - .05); plana('sombra', a + .002, d - .0212, b - .002, d - .0192, .062, h - .004); frentes(a, b, d, .06, h, 1, m, .004); const c = (i % 2 === (AB[0] >= 0 && i > AB[0] ? (AB[0] + 1) % 2 : 0)) ? b - .022 : a + .006; plana('sombra', c, d - .0005, c + .016, d + .0006, .95, 1.25); continue; }
       caja(interior, a, .003, b, .022, .058, h, .001); [[a, a + .02], [b - .02, b]].forEach(([p, q]) => caja(interior, p, .022, q, d - .002, .058, h, .0015)); [[.058, .08], [.5, .522], [2.1, 2.122], [h - .02, h]].forEach(([p, q]) => caja(interior, a + .02, .022, b - .02, d - .012, p, q, .0015));
       frentes(a + .024, b - .024, d - .02, .084, .496, 2, interior); K.tira(a + .03, .03, b - .03, .038, 2.088, 2.096); barra('negro', [a + .02, d * .5, 1.99], [b - .02, d * .5, 1.99], .011, 12);
-      K.decor(() => { const k = Math.min(prendas.length, Math.floor((u - .14) / .1)); for (let q = 0; q < k; q++) prenda(prendas[q], a + .11 + q * .105, d * .5, 1.99, q); }); } });
+      K.decor(() => { const k = Math.min(prendas.length, Math.floor((u - .14) / .1)); for (let q = 0; q < k; q++) prenda(prendas[(q + i) % prendas.length], a + .11 + q * .105, d * .5, 1.99, q); if (K.zapatos) { K.zapatos((a + b) / 2 - (u > .46 ? .12 : 0), d * .55, .523, i % 2 ? 'azulC' : 'blanco', PI); if (u > .46) K.zapatos((a + b) / 2 + .13, d * .55, .523, 'cuero', PI); } }); } });
   // prenda colgada, vista de canto: hombros a lo largo de y
   const prenda = (m, x, y, z, k = 0) => { const L = [.86, 1.02, .8, .95][k % 4], a = .215; tubo('negro', [[x, y, z + .006], [x, y + .012, z + .03], [x, y - .004, z + .035], [x, y, z - .035]], .0022, 10, 5);
     pon(m, anillos([[0, .19, .016], [.12, .195, .02], [.5, .2, .021], [.8, a, .019], [.9, a, .02], [.955, .15, .02], [1, .055, .017]].map(([t, b, g], i) => ({ a: g * (1 + .25 * Math.sin(i * 2.1 + k)), b, r: g * .8, x: .006 * Math.sin(t * 5 + k), z: L * t })), { nc: 3, ns: 4, forma: ([X, Y, Z], i) => [X + .006 * Math.sin(Y * 34 + k) * (1 - Z / L), Y, Z] }), x, y, z - .04 - L); };

@@ -32,6 +32,9 @@ html.desk #tblock{background:transparent;color:#efebe2;border-color:rgba(239,235
 #loader small{font:500 10px/1.4 "Geist Mono",monospace;letter-spacing:.2em;color:#9d968a}
 #scroll{height:9000vh;position:relative}
 .brand{position:fixed;left:max(16px,env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));font:600 15px/1 "Geist",sans-serif;letter-spacing:.18em;z-index:3;background:var(--glass);padding:8px 10px;border-radius:3px}
+#version{display:flex;margin-top:8px;border:1px solid var(--ink);border-radius:999px;overflow:hidden;width:max-content;font:500 9.5px/1 "Geist Mono",monospace;letter-spacing:.1em}
+#version a{padding:7px 11px;color:#56534e;text-decoration:none}#version a[aria-current]{background:var(--ink);color:var(--paper)}#version a.pru[aria-current]{background:#b8370a;color:#fff}
+#version a:not([aria-current]):hover{color:var(--ink);text-decoration:underline}#version a:focus-visible{outline:2px solid #f0500f;outline-offset:-2px}
 .brand small{display:block;font:400 10px/1.5 "Geist Mono",monospace;letter-spacing:.08em;color:var(--mut);margin-top:3px}
 .prog{position:fixed;right:max(16px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);width:2px;height:40vh;background:rgba(28,28,26,.15);z-index:3}
 .prog i{position:absolute;left:0;top:0;width:2px;background:var(--ink);height:0}
@@ -157,6 +160,8 @@ html.desk #endpage h2{color:#efebe2}html.desk #endpage p,html.desk #endpage .et 
 .navb{font-size:8.5px;letter-spacing:.04em;padding:7px 8px}.count{padding:6px 4px}#dock button{letter-spacing:.03em;font-size:9.5px;padding:0 10px}.hint.alto{top:calc(110px + env(safe-area-inset-top,0px));letter-spacing:.08em;font-size:9px}.card h2{font-size:23px}.card p{font-size:9px;letter-spacing:.03em}.card em{font-size:16px}#mini{bottom:auto;top:calc(142px + env(safe-area-inset-top,0px));width:88px}}
 @media (max-width:980px){#tblock{bottom:calc(100px + env(safe-area-inset-bottom,0px))}}
 #err{position:fixed;inset:auto 16px 16px 16px;color:#a00;font-size:12px;z-index:9}
+/* el selector de versión hace más alto el rótulo: en celular la segunda fila baja con él */
+@media (max-width:760px){.brand>small{display:none}#tod,#top #obraTop{top:calc(86px + env(safe-area-inset-top,0px))}.hint.alto{top:calc(124px + env(safe-area-inset-top,0px))}#hero{top:calc(124px + env(safe-area-inset-top,0px))}}
 </style>
 <script type="importmap">
 {"imports":{
@@ -178,7 +183,7 @@ html.desk #endpage h2{color:#efebe2}html.desk #endpage p,html.desk #endpage .et 
   <svg viewBox="0 0 220 220" style="left:27vw;top:4vh;width:min(17vw,230px);transform:rotate(11deg);opacity:.9"><path d="M4 4 L216 216 L4 216 Z" fill="rgba(198,214,214,.18)" stroke="rgba(230,240,240,.55)" stroke-width="2"/><path d="M44 96 L124 176 L44 176 Z" fill="none" stroke="rgba(230,240,240,.4)" stroke-width="1.5"/><g stroke="rgba(230,240,240,.6)"><line x1="8" y1="216" x2="8" y2="204"/><line x1="18" y1="216" x2="18" y2="210"/><line x1="28" y1="216" x2="28" y2="210"/><line x1="38" y1="216" x2="38" y2="210"/><line x1="48" y1="216" x2="48" y2="210"/><line x1="58" y1="216" x2="58" y2="204"/><line x1="68" y1="216" x2="68" y2="210"/><line x1="78" y1="216" x2="78" y2="210"/><line x1="88" y1="216" x2="88" y2="210"/><line x1="98" y1="216" x2="98" y2="210"/><line x1="108" y1="216" x2="108" y2="204"/><line x1="118" y1="216" x2="118" y2="210"/><line x1="128" y1="216" x2="128" y2="210"/><line x1="138" y1="216" x2="138" y2="210"/><line x1="148" y1="216" x2="148" y2="210"/><line x1="158" y1="216" x2="158" y2="204"/><line x1="168" y1="216" x2="168" y2="210"/><line x1="178" y1="216" x2="178" y2="210"/><line x1="188" y1="216" x2="188" y2="210"/><line x1="198" y1="216" x2="198" y2="210"/></g></svg>
 </div>
 <div id="sheet"><canvas id="c"></canvas><span id="roll"></span></div>
-<div class="brand">CASA ENSENADA<small>Planta baja, alta y terraza</small></div>
+<div class="brand">CASA ENSENADA<small>Planta baja, alta y terraza</small><nav id="version" aria-label="Versión de la casa"><a href="./" aria-current="page">ORIGINAL</a><a class="pru" href="pruebas/">PRUEBAS</a></nav></div>
 <div class="prog"><i id="bar"></i></div>
 <div class="hint" id="hint">DESLIZA PARA ENTRAR ↓</div>
 <div id="top"><a id="obraTop" href="obra.html">VER LA OBRA →</a><div id="tod" role="group" aria-label="Hora del día"><button type="button" data-tod="manana">MAÑANA</button><button type="button" data-tod="mediodia">MEDIODÍA</button><button type="button" data-tod="dorada">DORADA</button><button type="button" data-tod="noche">NOCHE</button></div><button class="pill" id="restart" type="button" aria-label="Reiniciar el recorrido">↺<span> REINICIAR</span></button></div>
@@ -213,6 +218,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { montarLuz } from './luz/luz.js';
 import { crearKit } from './muebles/kit.js';
+import { crearAutos } from './muebles/autos.js';
 import { amueblarPB } from './muebles/pb.js';
 import { amueblarPA } from './muebles/pa.js';
 import { amueblarTerraza } from './muebles/terraza.js';
@@ -551,14 +557,7 @@ const mat = {
   ledBlue: M({ color: 0x0d1117, emissive: 0x58a6ff, emissiveIntensity: 5.5 }),
   screen: M({ color: 0x000000, emissive: 0xffffff, emissiveMap: texScreen, emissiveIntensity: 1.4, roughness: .2 }),
   water: M({ color: 0x5fb3c9, roughness: .05, metalness: .1 }),
-  // pintura de auto con barniz (clearcoat): azul noche y blanco perla
-  carA: sw(new THREE.MeshPhysicalMaterial({ color: 0x14233f, roughness: .55, metalness: .08, clearcoat: .55, clearcoatRoughness: .2 })),
-  carB: sw(new THREE.MeshPhysicalMaterial({ color: 0xeceae4, roughness: .5, metalness: .05, clearcoat: .7, clearcoatRoughness: .2 })),
-  carWin: vidrioVivo(M({ color: 0x0b1013, roughness: .05, metalness: 0, transparent: true, opacity: .5, envMapIntensity: 1.6 }), 'auto', .7, .98, 1),   // vidrio tintado: de frente deja intuir asientos y volante; al rasante refleja
-  carRim: M({ color: 0xb7bdc3, roughness: .25, metalness: 1 }),
-  carCal: M({ color: 0x9c1e1e, roughness: .4, metalness: .2 }),
   carDark: M({ color: 0x060606, roughness: .9, side: THREE.DoubleSide }),
-  carSeat: M({ color: 0xa8967c, roughness: .65 }),
   tyre: M({ color: 0x151515, roughness: .9 }),
   pebble: M({ color: 0xd9d4ca, roughness: .8 }),   // (antes en el segundo Object.assign: la fachada lo necesita antes)
   plasterW: M({ color: 0xf7f5f0, roughness: .88 }),
@@ -2525,184 +2524,7 @@ const kBarandal = alto => {
 };
 
 /* ================== COCHERA ================== */
-/* autos: silueta continua. El perfil lateral (cofre, parabrisas, techo, cajuela) sale de splines suaves y se barre con una sección de superelipse
-   (hombros redondeados, caída del techo); los huecos de rueda son parte del perfil inferior. Vidrio tintado con pilares negros, tiras LED,
-   rines de aleación con rayos, llanta con perfil, disco y caliper (geometrías compartidas por las cuatro ruedas) e interior sugerido. */
-const spl = pts => {
-  const n = pts.length, m = pts.map((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)]; return (b[1] - a[1]) / ((b[0] - a[0]) || 1); });
-  return x => {
-    if (x <= pts[0][0]) return pts[0][1]; if (x >= pts[n - 1][0]) return pts[n - 1][1];
-    let i = 1; while (x > pts[i][0]) i++;
-    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], d = x1 - x0, u = (x - x0) / d, u2 = u * u, u3 = u2 * u;
-    return (2 * u3 - 3 * u2 + 1) * y0 + (u3 - 2 * u2 + u) * d * m[i - 1] + (-2 * u3 + 3 * u2) * y1 + (u3 - u2) * d * m[i];
-  };
-};
-const lagW = (u, a, b, c) => a * (1 - u) * (1 - 2 * u) + b * 4 * u * (1 - u) + c * u * (2 * u - 1);   // ancho a lo alto de la sección: abajo, al centro, arriba
-function shell(g, h, s0, s1, f, m, N = 120, Mr = 40) {
-  const pos = [], idx = [];
-  for (let i = 0; i <= N; i++) {
-    const s = s0 + (s1 - s0) * i / N, q = f(s), yc = (q.yb + q.yt) / 2, hh = Math.max(0, (q.yt - q.yb) / 2);
-    for (let j = 0; j < Mr; j++) {
-      const a = j / Mr * 2 * PI, c = Math.cos(a), si = Math.sin(a), py = Math.sign(si) * Math.pow(Math.abs(si), 2 / q.n), u = (py + 1) / 2;
-      pos.push(lagW(u, q.wb, q.wm, q.wt) * Math.sign(c) * Math.pow(Math.abs(c), 2 / q.n), yc + hh * py, s - h);
-    }
-  }
-  for (let i = 0; i < N; i++) for (let j = 0; j < Mr; j++) { const a = i * Mr + j, b = i * Mr + (j + 1) % Mr, c = a + Mr, d = b + Mr; idx.push(a, b, c, b, d, c); }
-  [[0, s0], [N, s1]].forEach(([i, s], k) => {
-    const q = f(s), dz = k ? .008 : -.008, base = i * Mr * 3, cy_ = (q.yb + q.yt) / 2;   // tapa con canto redondeado y vértices propios: antes quedaba volteada y se veía el hueco
-    const an = pos.length / 3; [[1, 0], [.97, .55], [.9, 1], [0, 1.15]].forEach(([e, d]) => { for (let j = 0; j < Mr; j++) pos.push(pos[base + j * 3] * e, cy_ + (pos[base + j * 3 + 1] - cy_) * e, s - h + dz * d); });
-    for (let r = 0; r < 3; r++) for (let j = 0; j < Mr; j++) { const a = an + r * Mr + j, b = an + r * Mr + (j + 1) % Mr, c = a + Mr, d = b + Mr; k ? idx.push(a, b, c, b, d, c) : idx.push(a, c, b, b, c, d); }
-  });
-  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
-  geo.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2));
-  const me = _m(g, geo, m, 0, 0, 0); me.userData.edgeTh = 50; return me;
-}
-// x del costado a la altura y, y altura de la superficie superior a la distancia lateral x (para pegar manijas, líneas y luces al cuerpo)
-const sideX = (f, s, y) => { const q = f(s), hh = Math.max(.001, (q.yt - q.yb) / 2), py = Math.max(-.999, Math.min(.999, (y - (q.yb + q.yt) / 2) / hh)); return lagW((py + 1) / 2, q.wb, q.wm, q.wt) * Math.pow(1 - Math.pow(Math.abs(py), q.n), 1 / q.n); };
-const surf = (f, s, x) => { const q = f(s); let py = .9; for (let k = 0; k < 6; k++) { const w = lagW((py + 1) / 2, q.wb, q.wm, q.wt), r = Math.min(1, Math.abs(x) / w); py = Math.pow(1 - Math.pow(r, q.n), 1 / q.n); } return (q.yb + q.yt) / 2 + (q.yt - q.yb) / 2 * py; };
-function strut(g, a, b, t, m) {
-  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), len = d.length();
-  const me = _m(g, new RoundedBoxGeometry(t, t, len, 1, t * .3), m, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
-  me.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), d.normalize()); me.userData.noEdge = true; return me;
-}
-// rueda: eje en x, cara exterior hacia +x; se arma una vez por tamaño y las cuatro ruedas comparten geometrías
-const WHS = {};
-function wheelSet(key, r, w, rr) {
-  if (WHS[key]) return WHS[key];
-  const V = pts => pts.map(([a, b]) => new THREE.Vector2(a, b)), rot = geo => geo.rotateZ(-PI / 2);
-  const tire = rot(new THREE.LatheGeometry(V([[rr * .97, -w * .40], [rr * 1.07, -w * .45], [r * .9, -w * .5], [r * .98, -w * .4], [r, -w * .2], [r, w * .2], [r * .98, w * .4], [r * .9, w * .5], [rr * 1.07, w * .45], [rr * .97, w * .40]]), 44));
-  const parts = [new THREE.LatheGeometry(V([[rr * .86, w * .34], [rr * .98, w * .44], [rr * 1.02, w * .47], [rr * .93, w * .475]]), 44)];
-  for (let k = 0; k < 10; k++) { const sp_ = new THREE.BoxGeometry(.03, .022, rr * .82); sp_.translate(0, 0, rr * .47); sp_.rotateY(k * PI / 5 + (k % 2) * .08); sp_.translate(0, w * .4, 0); parts.push(sp_); }
-  parts.push(new THREE.CylinderGeometry(rr * .24, rr * .24, .04, 24).translate(0, w * .41, 0));
-  const alloy = rot(mergeGeometries(parts));
-  const disc = rot(new THREE.CylinderGeometry(rr * .84, rr * .84, .024, 36).translate(0, w * .12, 0));
-  const cal = rot(new RoundedBoxGeometry(.07, .05, .14, 1, .014).translate(-rr * .42, w * .22, rr * .46));
-  return WHS[key] = { tire, alloy, disc, cal };
-}
-function wheelAt(g, sx, x, y, z, S) {
-  [[S.tire, mat.rubber], [S.alloy, mat.carRim], [S.disc, mat.steel], [S.cal, mat.carCal]].forEach(([geo, m]) => { const me = _m(g, geo, m, sx * x, y, z); me.rotation.y = sx > 0 ? 0 : PI; me.userData.noEdge = true; });
-}
-// faros y calaveras: carcasa negra delgada con el LED al frente, sobre la cara (no enterrados en el cofre)
-function lamp(g, pts, rh, rl, mled, dz) {
-  tb(g, pts, rh, mat.black, 20, 6);
-  tb(g, pts.map(p => [p[0], p[1], p[2] + dz]), rl, mled, 20, 5);
-}
-function wheelWell(g, y, z, ra) {
-  const l = _m(g, new THREE.CylinderGeometry(ra - .012, ra - .012, 1.5, 22, 1, true, 0, PI), mat.carDark, 0, y, z); l.rotation.z = PI / 2; l.userData.noEdge = true;
-}
-const sm = me => { me.userData.noEdge = true; return me; };
-let WS_S, WS_P;
-// lo que se intuye tras el vidrio tintado: tablero, volante, respaldos con cabeceras y fondo oscuro sobre la línea de cintura
-function cabina(g, Z, y, [tab, del, tras], an, px) {
-  sm(rb(g, an, .014, tras - tab + .5, 0, y, Z((tab + tras) / 2 + .04), mat.carDark, .004, 1)); sm(rb(g, an, .075, .26, 0, y + .01, Z(tab), mat.black, .03, 2));
-  sm(rb(g, .3, .13, .02, 0, y + .06, Z(tab + .1), mat.black, .008, 1)); sm(rb(g, .27, .1, .004, 0, y + .075, Z(tab + .113), mat.dark, .002, 1));
-  const R = .165, c = [-px, y + .08, Z(tab + .3)]; tb(g, Array.from({ length: 13 }, (_, i) => { const a = i / 12 * PI * 1.2 - PI * .1; return [c[0] + Math.cos(a) * R, c[1] + Math.sin(a) * R * .93, c[2] - Math.sin(a) * R * .38]; }), .014, mat.black, 26, 6);
-  [-1, 1].forEach(s => { sm(rb(g, .45, .24, .13, s * px, y + .005, Z(del), mat.cognac, .05, 3)); sm(rb(g, .23, .13, .09, s * px, y + .26, Z(del + .04), mat.cognac, .035, 3)); });
-  sm(rb(g, an - .12, .16, .13, 0, y + .005, Z(tras), mat.cognac, .05, 3)); [-1, 1].forEach(s => sm(rb(g, .22, .1, .08, s * px, y + .17, Z(tras + .03), mat.cognac, .03, 3)));
-}
-
-function carSedan(g, m) {
-  const L = 4.6, h = L / 2, Z = s => s - h, wy = .30, ra = .42, WF = [.78, 3.78];
-  const arc = s => { let y = 0; WF.forEach(c => { const d = Math.abs(s - c); if (d < ra) y = Math.max(y, wy + Math.sqrt(ra * ra - d * d)); }); return y; };
-  // frente bajo y anguloso (nariz de sedán eléctrico), cofre largo, cintura marcada
-  const ytS = spl([[0, .71], [.05, .73], [.3, .77], [.8, .82], [1.4, .89], [1.9, .945], [3.2, .955], [3.9, .965], [4.3, .93], [4.5, .84], [4.6, .70]]);
-  const ybS = spl([[0, .38], [.07, .31], [.22, .26], [.6, .25], [4.0, .25], [4.4, .27], [4.52, .33], [4.6, .42]]);
-  const kw = spl([[0, .80], [.06, .88], [.2, .96], [.5, 1], [4.1, 1], [4.4, .93], [4.6, .78]]);
-  const nS = spl([[0, 4.6], [.3, 4.6], [1.2, 4.2], [1.9, 4.6], [3.6, 4.6], [4.4, 3.8], [4.6, 3.4]]);
-  const f = s => ({ yb: Math.max(ybS(s), arc(s)), yt: ytS(s), wb: .8 * kw(s), wm: .91 * kw(s), wt: .87 * kw(s), n: nS(s) });
-  sm(bx(g, 1.9, .004, L + .1, 0, .002, 0, mat.rubber));
-  shell(g, h, 0, L, f, m, 150);
-  // cabina: vidrio tintado, techo del color de la carrocería y pilares negros que hacen de marco
-  const gh = spl([[1.42, .86], [1.52, .92], [1.95, 1.24], [2.3, 1.4], [2.6, 1.44], [3.1, 1.43], [3.45, 1.35], [3.8, 1.1], [4.02, .88]]);
-  cabina(g, Z, .965, [1.72, 2.6, 3.36], 1.3, .36);
-  shell(g, h, 1.42, 4.02, s => ({ yb: .86, yt: Math.max(.865, gh(s)), wb: .70, wm: .80, wt: .58, n: 4 }), mat.carWin, 50, 32);
-  shell(g, h, 2.15, 3.45, s => ({ yb: gh(s) - .04, yt: gh(s) + .012, wb: .55, wm: .6, wt: .55, n: 6 }), m, 20, 28);
-  [-1, 1].forEach(sx => {
-    strut(g, [sx * .78, .9, Z(1.5)], [sx * .6, 1.39, Z(2.28)], .05, mat.black);
-    strut(g, [sx * .76, .9, Z(2.8)], [sx * .6, 1.42, Z(2.8)], .06, mat.black);
-    strut(g, [sx * .6, 1.36, Z(3.42)], [sx * .78, .93, Z(3.95)], .08, mat.black);
-    tb(g, [1.52, 2.4, 3.3, 3.95].map(s => [sx * .78, surf(f, s, .78) + .004, Z(s)]), .007, mat.chrome, 24, 5);   // moldura del vidrio
-    // espejo, manijas al ras y líneas de puerta
-    sm(rb(g, .13, .1, .11, sx * .93, .96, Z(1.62), m, .035, 3)); sm(rb(g, .1, .07, .01, sx * .93, .975, Z(1.68), mat.carWin, .004, 1)); tb(g, [.35, .8, 1.4].map((s, i) => [sx * [.6, .66, .7][i], surf(f, s, [.6, .66, .7][i]) + .001, Z(s)]), .0035, mat.black, 16, 4); tb(g, [[sx * .1, .925, Z(1.47)], [sx * .32, .975, Z(1.6)], [sx * .5, .985, Z(1.63)]], .007, mat.black, 10, 4);
-    sm(rb(g, .05, .018, .06, sx * .85, .955, Z(1.64), mat.black, .006, 1));
-    [2.12, 3.15].forEach(s => sm(rb(g, .018, .02, .15, sideX(f, s, .83) * sx, .83, Z(s), mat.black, .005, 1)));
-    [1.58, 2.8, 3.86].forEach(s => { const y0 = Math.max(.34, arc(s) + .02); tb(g, [y0, (y0 + .9) / 2, .9].map(y => [sx * (sideX(f, s, y) + .005), y, Z(s)]), .005, mat.black, 12, 4); });
-    sm(rb(g, .035, .07, 1.5, sx * (sideX(f, 2.3, .3) + .003), .3, Z(2.3), mat.black, .015, 1));   // moldura inferior
-    // faros: tira angosta sobre la cara frontal, que gira la esquina; calavera en la cara trasera
-    const hy = .625, hp = [[.34, 0], [.5, 0], [.62, .005], [.69, .04]].map(([fx, s]) => [sx * Math.min(fx, sideX(f, s, hy) - .01), hy + (fx > .6 ? .008 : 0), Z(s) - .004]);
-    lamp(g, hp, .016, .01, mat.head, -.012);
-    const ty = .625, tp = [[.62, 4.6], [.5, 4.6], [.36, 4.6], [.66, 4.57]].map(([fx, s]) => [sx * Math.min(fx, sideX(f, s, ty) - .01), ty, Z(s) + .004]);
-    lamp(g, [tp[2], tp[1], tp[0], tp[3]], .016, .01, mat.tail, .012);
-    wheelAt(g, sx, .76, .34, Z(WF[0]), WS_S); wheelAt(g, sx, .76, .34, Z(WF[1]), WS_S);
-  });
-  // línea de cintura marcada a cada lado y tira de luz trasera de lado a lado
-  [-1, 1].forEach(sx => tb(g, [.55, 1.4, 2.4, 3.4, 4.25].map(s => [sx * (sideX(f, s, .79) + .004), .79, Z(s)]), .0055, mat.carDark, 24, 4));
-  tb(g, [-.3, 0, .3].map(x => [x, .625, Z(L) + .004]), .009, mat.tail, 8, 5);
-  WF.forEach(s => wheelWell(g, wy, Z(s), ra));
-  // frente: parrilla integrada delgada (cinta negra entre los faros), toma de aire baja y placa de .52 × .11
-  sm(rb(g, 1.1, .04, .03, 0, .6, Z(-.004), mat.black, .012, 1)); sm(rb(g, 1.0, .05, .05, 0, .34, Z(.02), mat.black, .02, 1)); sm(rb(g, 1.45, .035, .1, 0, .27, Z(.07), mat.black, .015, 1));
-  sm(rb(g, .56, .14, .012, 0, .465, Z(-.012), mat.black, .006, 1)); sm(rb(g, .52, .11, .014, 0, .465, Z(-.02), mat.white, .006, 1));
-  sm(rb(g, .56, .14, .012, 0, .39, Z(L + .012), mat.black, .006, 1)); sm(rb(g, .52, .11, .014, 0, .39, Z(L + .02), mat.white, .006, 1));
-  [-.55, .55].forEach(x => { sm(cy(g, .035, .06, x, .3, Z(L - .01), mat.chrome, 14)).rotation.x = PI / 2; });
-  sm(rb(g, 1.1, .05, .06, 0, .3, Z(L - .02), mat.black, .02, 1));
-}
-
-function carPickup(g, m) {
-  const L = 5.35, h = L / 2, Z = s => s - h, wy = .40, ra = .5, WF = [.95, 4.23];
-  const arc = s => { let y = 0; WF.forEach(c => { const d = Math.abs(s - c); if (d < ra) y = Math.max(y, wy + Math.sqrt(ra * ra - d * d)); }); return y; };
-  // cofre más bajo y con caída hacia el frente, algo abombado al centro (n menor al frente)
-  const ytS = spl([[0, .86], [.06, .94], [.3, .98], [.8, 1.04], [1.2, 1.11], [1.45, 1.2], [3.1, 1.21], [3.2, 1.19], [5.2, 1.18], [5.35, 1.08]]);
-  const ybS = spl([[0, .62], [.06, .5], [.2, .46], [5.1, .46], [5.3, .52], [5.35, .6]]);
-  const kw = spl([[0, .8], [.08, .92], [.3, 1], [5.0, 1], [5.25, .95], [5.35, .88]]);
-  const nP = spl([[0, 4], [.4, 3.5], [1.4, 3.6], [1.7, 4.4], [5.35, 4.4]]);
-  const f = s => ({ yb: Math.max(ybS(s), arc(s)), yt: ytS(s), wb: .9 * kw(s), wm: .99 * kw(s), wt: .96 * kw(s), n: nP(s) });
-  sm(bx(g, 2.05, .004, L + .1, 0, .002, 0, mat.rubber));
-  shell(g, h, 0, L, f, m, 160);
-  const gh = spl([[1.44, 1.2], [1.6, 1.3], [2.2, 1.84], [2.4, 1.9], [2.9, 1.9], [3.05, 1.8], [3.12, 1.3], [3.14, 1.2]]);
-  cabina(g, Z, 1.215, [1.78, 2.34, 2.92], 1.5, .42);
-  shell(g, h, 1.44, 3.14, s => ({ yb: 1.18, yt: Math.max(1.185, gh(s)), wb: .86, wm: .93, wt: .76, n: 5 }), mat.carWin, 44, 32);
-  shell(g, h, 2.1, 3.0, s => ({ yb: gh(s) - .04, yt: gh(s) + .015, wb: .74, wm: .78, wt: .74, n: 6 }), m, 20, 28);
-  [-1, 1].forEach(sx => {
-    strut(g, [sx * .86, 1.2, Z(1.55)], [sx * .76, 1.86, Z(2.3)], .07, mat.black);
-    strut(g, [sx * .88, 1.2, Z(2.62)], [sx * .76, 1.88, Z(2.62)], .07, mat.black);
-    strut(g, [sx * .76, 1.84, Z(3.04)], [sx * .86, 1.2, Z(3.12)], .09, mat.black);
-    tb(g, [1.56, 2.2, 2.8, 3.1].map(s => [sx * .88, surf(f, s, .88) + .004, Z(s)]), .008, mat.chrome, 24, 5);
-    sm(rb(g, .14, .19, .12, sx * 1.06, 1.24, Z(1.7), m, .04, 3)); sm(rb(g, .11, .15, .01, sx * 1.06, 1.26, Z(1.765), mat.carWin, .004, 1)); tb(g, [.35, .8, 1.38].map((s, i) => [sx * [.74, .78, .8][i], surf(f, s, [.74, .78, .8][i]) + .001, Z(s)]), .004, mat.black, 16, 4); tb(g, [.3, .8, 1.36].map(s => [sx * .3, surf(f, s, .3) + .001, Z(s)]), .006, mat.carDark, 16, 4); sm(rb(g, .05, .02, .08, sx * .97, 1.24, Z(1.72), mat.black, .006, 1));
-    [2.2, 2.9].forEach(s => sm(rb(g, .02, .022, .17, sideX(f, s, 1.04) * sx, 1.04, Z(s), mat.black, .005, 1)));
-    [1.72, 2.62, 3.1].forEach(s => { const y0 = Math.max(.5, arc(s) + .02); tb(g, [y0, (y0 + 1.18) / 2, 1.18].map(y => [sx * (sideX(f, s, y) + .005), y, Z(s)]), .005, mat.black, 12, 4); });
-    sm(rb(g, .07, .06, 1.6, sx * (sideX(f, 2.4, .42) + .02), .38, Z(2.4), mat.black, .02, 1));   // estribo
-    // faros: tira junto a la parrilla, sobre la cara frontal; calavera vertical en la trasera
-    const hy = .8, hp = [[.66, 0], [.74, 0], [.8, .02], [.85, .07]].map(([fx, s]) => [sx * Math.min(fx, sideX(f, s, hy) - .01), hy, Z(s) - .004]);
-    lamp(g, hp, .02, .012, mat.head, -.014);
-    lamp(g, [.74, .9, 1.06].map(y => [sx * (sideX(f, 5.35, y) - .08), y, Z(5.35) + .004]), .02, .012, mat.tail, .014);
-    wheelAt(g, sx, .84, .42, Z(WF[0]), WS_P); wheelAt(g, sx, .84, .42, Z(WF[1]), WS_P);
-    sm(rb(g, .1, .09, 2.15, sx * .91, 1.17, Z(4.22), m, .035, 2));   // bordes de la caja
-  });
-  WF.forEach(s => wheelWell(g, wy, Z(s), ra));
-  // caja: cubierta negra con nervaduras, compuerta y rieles
-  sm(rb(g, 1.7, .03, 2.1, 0, 1.17, Z(4.22), mat.black, .01, 2));
-  for (let k = 0; k < 6; k++) sm(rb(g, 1.7, .012, .035, 0, 1.2, Z(3.4 + k * .35), mat.carDark, .004, 1));
-  sm(rb(g, 1.9, .07, .1, 0, 1.17, Z(5.27), m, .03, 2)); sm(rb(g, 1.9, .1, .1, 0, 1.17, Z(3.2), m, .03, 2));
-  sm(rb(g, .3, .04, .02, 0, 1.0, Z(L + .005), mat.black, .008, 1));
-  // frente: parrilla con marco cromado y barras, defensa baja y faros LED a los lados
-  sm(rb(g, 1.2, .26, .05, 0, .73, Z(.0), mat.black, .02, 1));
-  sm(rb(g, 1.26, .03, .04, 0, .865, Z(-.02), mat.chrome, .012, 1)); sm(rb(g, 1.26, .03, .04, 0, .595, Z(-.02), mat.chrome, .012, 1));
-  [-.62, .62].forEach(x => sm(rb(g, .03, .3, .04, x, .73, Z(-.02), mat.chrome, .012, 1)));
-  for (let k = 0; k < 5; k++) sm(rb(g, 1.16, .014, .02, 0, .66 + k * .045, Z(-.035), mat.steel, .005, 1));
-  sm(rb(g, .03, .22, .02, 0, .73, Z(-.035), mat.steel, .005, 1));
-  sm(rb(g, 1.9, .16, .14, 0, .34, Z(.06), mat.black, .05, 2));
-  sm(rb(g, .6, .16, .014, 0, .38, Z(-.07), mat.black, .006, 1)); sm(rb(g, .56, .12, .014, 0, .4, Z(-.077), mat.white, .006, 1));
-  sm(rb(g, 1.95, .16, .12, 0, .38, Z(L - .03), mat.black, .05, 2)); sm(rb(g, 1.9, .03, .02, 0, .53, Z(L + .035), mat.chrome, .01, 1));
-  sm(rb(g, .6, .16, .014, 0, .42, Z(L + .09), mat.black, .006, 1)); sm(rb(g, .56, .12, .014, 0, .44, Z(L + .097), mat.white, .006, 1));
-}
-function car(x, y, m, kind = 'sedan') {
-  const g = G(x, y); g.userData.whole = true;   // llega completo, aunque mida más de 3.2 m
-  if (kind === 'sedan') { WS_S = WS_S || wheelSet('s', .34, .22, .235); carSedan(g, m); }
-  else { WS_P = WS_P || wheelSet('p', .42, .28, .285); carPickup(g, m); }
-  return g;
-}
-
-
+const { accord, crv, MT: AUTO_MT } = crearAutos({ THREE, mergeGeometries, RoundedBoxGeometry, M, sw, mat, G });   // Honda Accord y Honda CR-V (muebles/autos.js)
 
 /* ================== JARDÍN ================== */
 // palmera: tronco delgado con anillos y leve curva, 18 frondas finas arqueadas (cinta con textura de pinnas y alfa) y corona de hojas secas; todo en pocas mallas
@@ -2759,7 +2581,7 @@ function palm(x, y, s = 1) {
 
 /* ================== MUEBLES: juego de piezas y planta baja (muebles/kit.js, pb.js, pa.js, terraza.js) ================== */
 const K = crearKit({ THREE, mergeGeometries, M, mat, KM, KMAT, KSIMPLE, CM, kTono, kitFrame, kitThing, KB, KD, KMX, kitUv, kitBox, kMatTwo, kDrapeGeo, kRng, ctex, P, G, bx, floor, rect, H1, H2, F1, F2, MIRRORS,
-  vHoja, vMalla, vTubo, vRama, vMata, crown, agave, grasses, topaMuros, palm, car, autoA: mat.carA, autoB: mat.carB, kBarandal, cajillo, rejilla, kPanos, kChimenea,
+  vHoja, vMalla, vTubo, vRama, vMata, crown, agave, grasses, topaMuros, palm, accord, crv, kBarandal, cajillo, rejilla, kPanos, kChimenea,
   fijaNivel: (y, g) => { GY = y; GP = g; }, nivelActual: () => GY, semilla: (n, fn) => { const s0 = _sd; _sd = n; fn(); _sd = s0; } });
 window.__K = K;
 K.nivel(0, null); amueblarPB(K);
@@ -3262,8 +3084,8 @@ await LDstep('build', 0.85, 'UNIENDO GEOMETRÍA');
 /* ---------- lo que emite luz ----------
    Convención para el horno: todo emisor es MeshStandardMaterial opaco y lleva `userData.emite = { color, nits, tipo }`
    (nits de la luz real, no del brillo en pantalla); las luces de la escena llevan nombre. */
-const EMITE = { glow: 2500, led: 4000, edison: 3000, screen: 250, ledBlue: 60, tvImg: 200, head: 600, tail: 150, codeScr: 180, gameScr: 200, dashScr: 180, rack: 60, ledPurple: 1200, ledCyan: 1200, fuego: 3500, brasa: 5000, glowSoft: 600, globeGlow: 1800, shade: 700, alabastro: 1600, tvArt: 60 };
-const TIPO_EMITE = { fuego: 'fuego', brasa: 'fuego', screen: 'pantalla', tvImg: 'pantalla', codeScr: 'pantalla', gameScr: 'pantalla', dashScr: 'pantalla', tvArt: 'pantalla', rack: 'pantalla', head: 'auto', tail: 'auto' };
+const EMITE = { glow: 2500, led: 4000, edison: 3000, screen: 250, ledBlue: 60, tvImg: 200, head: 600, tail: 150, codeScr: 180, gameScr: 200, dashScr: 180, rack: 60, ledPurple: 1200, ledCyan: 1200, fuego: 3500, brasa: 5000, glowSoft: 600, globeGlow: 1800, shade: 700, alabastro: 1600, tvArt: 60, rgbMorado: 330, rgbHalo: 45, rgbCian: 330, rgbRosa: 330, rgbAzul: 300, rgbVerdeLed: 120, neon: 420, scrCodigo: 170, scrLog: 170, scrJuego: 210, scrCosta: 120, scrPanel: 150, scrSerie: 170 };
+const TIPO_EMITE = { fuego: 'fuego', brasa: 'fuego', screen: 'pantalla', tvImg: 'pantalla', codeScr: 'pantalla', gameScr: 'pantalla', dashScr: 'pantalla', tvArt: 'pantalla', rack: 'pantalla', head: 'auto', tail: 'auto', scrCodigo: 'pantalla', scrLog: 'pantalla', scrJuego: 'pantalla', scrCosta: 'pantalla', scrPanel: 'pantalla', scrSerie: 'pantalla' };
 Object.entries(EMITE).forEach(([k, nits]) => { [mat[k], KMAT[k], KMAT[k + '~2']].forEach(m => { if (m && m.emissive) { m.name = 'emite:' + k; m.userData.emite = { color: '#' + m.emissive.getHexString(), nits, tipo: TIPO_EMITE[k] || 'lampara' }; } }); });
 if (KMAT['sheerLinen~2']) KMAT['sheerLinen~2'].userData.transmite = true;   // cortina: su brillo es luz de día a contraluz, no una lámpara
 sun.name = 'sol'; hemi.name = 'cielo';
@@ -3321,33 +3143,33 @@ const ZONES = [
     rects: [[-.3, 3.65, 1.43, 18.21, 2.76]], c: [.7, 10.9] },
   { name: 'Andador de acceso', desc: 'Piso de adoquín con luz rasante a un lado y muro de madera al otro; la puerta principal lleva <em>cerradura inteligente</em> y videoportero.',
     rects: [[5.82, 13.86, 6.93, 19.93]], c: [6.37, 16.9] },
-  { name: 'Vestíbulo', desc: 'Paso libre al estudio, a la cochera y al medio baño. Abrigos y bolsas quedan en un <em>clóset liso de roble</em> de piso a techo.',
+  { name: 'Vestíbulo', desc: 'Paso libre al estudio, a la cochera y al medio baño sobre un tapete largo. Abrigos y bolsas quedan en un <em>clóset liso de roble</em> de piso a techo.',
     rects: [[5.82, 11.82, 9.03, 13.86]], c: [7.4, 12.85] },
-  { name: 'Estudio · 19.48 m²', desc: 'Escritorio de roble en L, un monitor ancho y dos sillones de visita. Al fondo, un <em>mueble cerrado de muro a muro</em> y una sola repisa con luz.',
+  { name: 'Estudio · 19.48 m²', desc: '<em>Puesto de programador y gamer:</em> monitor curvo, otro vertical para el código, computadora de vidrio con luz de color y silla de carreras. Enfrente, una sala con sofá, consolas y televisión de 75 pulgadas, y un librero entre las dos puertas.',
     rects: [[1.43, 11.82, 5.82, 16.61]], c: [3.6, 14.2] },
   { name: 'Baño del estudio · 3.64 m²', desc: 'Regadera de travertino tras un <em>vidrio fijo</em>, lavabo volado de piedra y espejo liso con luz perimetral.',
     rects: [[3.11, 16.61, 5.82, 18.21]], c: [4.4, 17.4] },
-  { name: 'Cuarto de servidores · 2.20 m²', desc: '<em>Centro de domótica:</em> un gabinete negro cerrado con la red y los controles de la casa.',
+  { name: 'Cuarto de servidores · 2.20 m²', desc: '<em>Centro de domótica:</em> un gabinete de red de piso a techo con los servidores de la casa y una repisa para la laptop de mantenimiento.',
     rects: [[1.43, 16.61, 3.11, 18.21]], c: [2.2, 17.4] },
-  { name: 'Cochera · 31.40 m²', desc: 'Dos autos con paso libre entre ellos, <em>cargador eléctrico</em> en el muro y puerta directa al vestíbulo.',
+  { name: 'Cochera · 31.40 m²', desc: 'Un <em>Honda Accord</em> y una <em>Honda CR-V</em> con paso libre entre ellos, cargador eléctrico, bicicleta colgada, repisa alta y puerta directa al vestíbulo.',
     rects: [[6.93, 13.86, 12.6, 19.93, -1]], c: [9.7, 16.9] },
-  { name: 'Cuarto de herramientas · 2.69 m²', desc: 'Banco de trabajo corrido con gabinetes cerrados y un panel de roble con luz.',
+  { name: 'Cuarto de herramientas · 2.69 m²', desc: 'Banco de trabajo con tornillo y cajonera roja, <em>tablero con cada herramienta en su lugar</em>, anaquel de acero con cajas, pinturas y compresor, y escalera de tijera.',
     rects: [[10.82, 11.82, 12.6, 13.86]], c: [11.7, 12.85] },
   { name: 'Medio baño · 3.15 m²', desc: 'Baño de visitas: <em>muro de travertino</em>, lavabo volado de la misma piedra y espejo con luz perimetral.',
     rects: [[9.03, 11.82, 10.82, 13.86]], c: [9.9, 12.85] },
   { name: 'Pasillo y escalera', desc: 'Escalera en U de 17 peraltes de 16.5 cm con peldaños de acero negro y luces de escalón; debajo, una <em>banca de piedra</em> frente a una cama de grava con agaves.',
     rects: [[5.82, 8.26, 12.6, 11.82]], c: [8.6, 10.0] },
-  { name: 'Comedor para 8', desc: 'Mesa de roble de canto suave con <em>ocho sillas iguales</em>, una lámpara lineal, credenza volada bajo la ventana y un cuadro grande.',
+  { name: 'Comedor para 8', desc: 'Mesa de roble de canto suave ya puesta, <em>ocho sillas de cuero</em>, una lámpara lineal, credenza volada bajo la ventana y un cuadro grande.',
     rects: [[1.43, 8.26, 5.82, 11.82]], c: [3.6, 10.0] },
-  { name: 'Sala · doble altura', desc: 'Ventanal de 6 × 2.55 m al jardín y doble altura. Sofá modular bajo en L, mesa de piedra maciza y, enfrente, un <em>monolito de travertino</em> de piso a techo con chimenea lineal y pantalla sobre una banca de hogar.',
+  { name: 'Sala · doble altura', desc: 'Ventanal de 6 × 2.55 m al jardín y doble altura. Sofá modular en L con cojines de color, mesa de piedra, sillón de cuero con su lámpara y, enfrente, un <em>monolito de travertino</em> de piso a techo con chimenea lineal y pantalla.',
     rects: [[1.43, 3.65, 7.4, 8.26, 5.42]], c: [4.4, 5.95] },
-  { name: 'Cocina · 21.10 m²', desc: '<em>Isla de piedra en cascada</em> con la parrilla al ras y tres bancos bajo el vuelo. En el muro, tarja, gabinetes lisos y el refrigerador oculto tras un panel de roble.',
+  { name: 'Cocina · 21.10 m²', desc: '<em>Isla de piedra en cascada</em> con la parrilla al ras, tres bancos de cuero y dos campanas de luz. En el muro, tarja, cafetera, tablas y frascos a la mano, y el refrigerador oculto tras un panel de roble.',
     rects: [[7.4, 3.65, 12.6, 7.08], [9.03, 2.55, 12.6, 3.65]], c: [10.0, 5.0] },
-  { name: 'Alacena · 2.76 m²', desc: 'Gabinetes cerrados abajo y entrepaños de roble con luz arriba, uno en cada extremo.',
+  { name: 'Alacena · 2.76 m²', desc: 'Gabinetes cerrados abajo y, arriba, entrepaños de roble con luz <em>surtidos de punta a punta</em>: frascos, latas, cajas y canastas.',
     rects: [[9.03, 7.08, 12.6, 8.26]], c: [10.8, 7.67] },
   { name: 'Cuarto de lavado · 7.54 m²', desc: 'Tarja, lavadora y secadora en línea bajo una sola cubierta de piedra y gabinetes lisos; el resto del piso queda libre, con puertas a la cocina y al jardín.',
     rects: [[9.03, -.3, 12.6, 2.55]], c: [10.8, 1.3] },
-  { name: 'Jardín · 49.85 m²', desc: 'Un <em>olivo sobre pasto</em> con cuatro agaves y, junto al ventanal, una plataforma de adoquín con banca corrida de concreto y mesa baja. Plantas de poco riego para el clima de Ensenada.',
+  { name: 'Jardín · 49.85 m²', desc: 'Un <em>olivo sobre pasto</em> con cuatro agaves y, junto al ventanal, una plataforma de adoquín con banca corrida, dos sillones, mesa baja, linternas y una guirnalda de focos. Plantas de poco riego para el clima de Ensenada.',
     rects: [[-.3, -.3, 9.03, 3.65, 2.76]], c: [4.5, 1.8] }
 ];
 // planta alta (ARQ-02): mismas reglas un piso más arriba; las paradas llevan altura absoluta (ojo a 4.40)
@@ -3357,25 +3179,25 @@ const PA0 = ZONES.length;
 ZONES.push(
   { name: 'Llegada y pasillo', y0: F1, desc: 'Diecisiete peraltes después, un pasillo abierto a la sala TV reparte a las tres recámaras y al baño completo; al fondo, un <em>muro de travertino</em> bañado de luz y el paso libre de muebles.',
     rects: [[6.6, 8.26, 9.21, 13.84], [5.79, 11.8, 6.6, 13.84]], c: [7.6, 11.0] },
-  { name: 'Sala TV · 21.00 m²', y0: F1, desc: 'Sofá en L color crudo de espaldas al vacío de doble altura, con la sala de abajo a la vista, mesa redonda de travertino sobre un tapete liso y repisa volada para la TV en un <em>muro de roble claro</em> a paños completos.',
+  { name: 'Sala TV · 21.00 m²', y0: F1, desc: 'Sofá en L de espaldas al vacío de doble altura, con la sala de abajo a la vista, mesa redonda de travertino, tres láminas de la costa, lámpara de lectura y TV en un <em>muro de roble claro</em> a paños completos.',
     rects: [[1.43, 8.26, 6.6, 11.8]], c: [4.0, 10.0] },
-  { name: 'Recámara 2 · 21.15 m²', y0: F1, desc: 'Cama matrimonial con ropa de lino contra una cabecera corrida de roble con luz arriba, burós volados con lámpara, sillón de lectura con su mesita y TV sobre travertino; al fondo, espejo de cuerpo y su propio <em>vestidor</em>.',
+  { name: 'Recámara 2 · 21.15 m²', y0: F1, desc: 'Cama matrimonial con ropa de lino, cabecera corrida de roble y dos láminas de color, banca al pie, burós con lámpara, sillón de lectura con su mesita y TV sobre travertino; al fondo, espejo de cuerpo y su propio <em>vestidor</em>.',
     rects: [[1.43, 11.8, 5.79, 16.14], [3.91, 16.14, 5.79, 18.21]], c: [3.6, 14.2] },
-  { name: 'Vestidor · 4.47 m²', y0: F1, desc: 'Clóset de piso a techo con puertas lisas en tono claro y un solo módulo abierto de roble con luz; el resto del cuarto queda libre bajo la ventana.',
+  { name: 'Vestidor · 4.47 m²', y0: F1, desc: 'Clóset de piso a techo con puertas lisas en tono claro y tres módulos abiertos de roble con luz para ropa y zapatos; el resto del cuarto queda libre bajo la ventana.',
     rects: [[1.43, 16.14, 3.91, 18.21]], c: [2.67, 17.2] },
   { name: 'Baño completo · 5.00 m²', y0: F1, desc: 'Lavabo volado de roble y travertino con grifo de bronce y espejo con halo de luz, inodoro suspendido, <em>nicho abierto</em> con repisas para toallas y regadera de lluvia a piso corrido tras un vidrio fijo.',
     rects: [[9.21, 11.8, 12.49, 13.84], [8.71, 12.8, 9.21, 13.84]], c: [10.8, 12.8] },
   { name: 'Recámara principal · 18.18 m²', y0: F1, desc: 'Cama king con ropa de lino contra una cabecera corrida tapizada en crudo, burós volados con dos globos de luz colgados, <em>muro de travertino</em> para la TV, cajillo de luz perimetral, cortinas de lino y <em>cancel corredizo</em> al balcón sobre la calle; vestidor y baño propios.',
     rects: [[5.79, 13.84, 9.83, 18.69]], c: [7.8, 16.3] },
-  { name: 'Vestidor principal · 5.21 m²', y0: F1, desc: 'Clóset en escuadra de roble claro, de piso a techo y con puertas lisas; un módulo abierto con luz, espejo de cuerpo completo y paso directo al baño principal.',
+  { name: 'Vestidor principal · 5.21 m²', y0: F1, desc: 'Clóset en escuadra de roble claro, de piso a techo, con dos módulos abiertos con luz para ropa y zapatos, espejo de cuerpo completo y paso directo al baño principal.',
     rects: [[9.83, 13.84, 12.49, 16.14]], c: [11.2, 15.0] },
   { name: 'Baño principal · 8.81 m²', y0: F1, desc: 'Doble lavabo volado de roble y travertino bajo un espejo corrido con luz; sobre una tarima de caliza, <em>tina exenta</em> con llave de muro y regadera abierta tras un muro de travertino, con la ventana a la calle.',
     rects: [[9.83, 16.14, 12.49, 19.93]], c: [11.2, 18.0] },
-  { name: 'Balcón · 4.56 m²', y0: F1, desc: 'Balcón al frente bajo la losa de la terraza, despejado: barandal de vidrio en escuadra, plafón de madera y una sola maceta con agave.',
+  { name: 'Balcón · 4.56 m²', y0: F1, desc: 'Balcón al frente bajo la losa de la terraza: dos sillones y una mesita para ver la calle, barandal de vidrio en escuadra, plafón de madera y una maceta con agave.',
     rects: [[5.79, 18.69, 9.86, 20.03]], c: [7.8, 19.3] },
   { name: 'Recámara 3 · 18.46 m²', y0: F1, desc: 'Al fondo, hacia el jardín: cama queen contra una cabecera corrida de lino con luz arriba, burós volados, TV sobre un panel de roble claro, <em>clóset liso</em> de muro a muro y una salita junto a la ventana; vestidor y baño propios.',
     rects: [[7.56, 3.63, 12.49, 8.23]], c: [10.0, 5.9] },
-  { name: 'Vestidor · 3.37 m²', y0: F1, desc: 'Clóset de piso a techo en una sola línea, con puertas lisas y un módulo abierto de roble con luz; enfrente, espejo de cuerpo completo.',
+  { name: 'Vestidor · 3.37 m²', y0: F1, desc: 'Clóset de piso a techo en una sola línea, con dos módulos abiertos de roble con luz para ropa y zapatos; enfrente, espejo de cuerpo completo.',
     rects: [[10.25, 1.8, 12.49, 3.63]], c: [11.4, 2.7] },
   { name: 'Salita · 4.69 m²', y0: F1, desc: 'Sillón de lectura curvo, mesita de piedra y un globo de luz colgado frente a la ventana al jardín, con cortinas de lino y el paso libre al baño.',
     rects: [[7.56, 1.8, 10.25, 3.63]], c: [8.9, 2.7] },
@@ -3391,7 +3213,7 @@ ZONES.push(
     rects: [[9.03, 11.75, 12.49, 13.86]], c: [10.6, 12.8] },
   { name: 'Baño · 2.37 m²', y0: F2, plafon: '2.35 m', desc: 'Medio baño junto al vestíbulo: muro de travertino, lavabo volado de la misma piedra, espejo liso con luz perimetral, inodoro suspendido y ventila alta.',
     rects: [[5.79, 13.46, 7.56, 15.06]], c: [6.7, 14.25] },
-  { name: 'Oficina · 9.99 m²', y0: F2, plafon: '2.35 m', desc: 'Escritorio de roble apoyado en un <em>mueble bajo cerrado</em>, un monitor ancho, dos sillones de visita y una repisa con luz; <em>cancel corredizo</em> a la terraza del frente y archivo a un lado.',
+  { name: 'Oficina · 9.99 m²', y0: F2, plafon: '2.35 m', desc: 'Escritorio de roble con monitor, laptop y lámpara, dos sillones de visita, libros y plantas sobre el <em>mueble bajo corrido</em>; cancel corredizo a la terraza del frente y archivo a un lado.',
     rects: [[7.56, 13.86, 12.49, 15.06], [9.07, 15.06, 12.49, 16.62]], c: [10.4, 14.75] },
   { name: 'Archivo · 1.83 m²', y0: F2, plafon: '2.35 m', desc: 'Un armario liso de roble, de piso a techo y de muro a muro, para guardar todo a puerta cerrada.',
     rects: [[7.56, 15.06, 9.07, 16.62]], c: [8.4, 15.85] },
@@ -3403,7 +3225,7 @@ ZONES.push(
     rects: [[4.9, 3.65, 7.4, 7.73, 8.4]], c: [5.9, 5.6] },
   { name: 'Área de jacuzzi · 19.77 m²', y0: F2, yMin: F2 - .24, plafon: 'cielo abierto', desc: '<em>Jacuzzi en un solo bloque de travertino</em> con luz bajo el borde, escalón y jardinera de agaves en L de la misma piedra; dos camastros bajos sobre deck de madera clara, al resguardo del pretil.',
     rects: [[7.4, 3.65, 12.49, 8.26], [7.4, -.2, 12.7, 3.65]], c: [9.9, 5.9] },
-  { name: 'Sala exterior · 17.96 m²', y0: F2, plafon: 'cielo abierto', desc: '<em>Sofá en L</em> de lino sobre una tarima baja de madera clara, dos sillones, mesa de travertino y un olivo; al frente, la terraza queda abierta y vacía hacia la calle.',
+  { name: 'Sala exterior · 17.96 m²', y0: F2, plafon: 'cielo abierto', desc: '<em>Sofá en L</em> de lino sobre una tarima baja de madera clara, dos sillones, mesa de travertino, un olivo y guirnaldas de focos de lado a lado; al frente, la terraza queda abierta hacia la calle.',
     rects: [[1.43, 12.6, 5.79, 18.21], [4.79, 16.62, 12.49, 20.69], [5.79, 15.06, 7.56, 16.62]], c: [3.2, 16.0] }
 );
 ZONES.forEach(z => { z.y0 = z.y0 ?? 0; });
@@ -3467,11 +3289,11 @@ plan3.children.forEach(m => { m.position.y = F2 + .06; }); plan3.visible = false
   ['Un andador angosto, losa por losa, hasta el fondo del jardín.', 'Losas de piedra sobre grava'],
   ['Adoquín, madera y una puerta que te reconoce.', 'Adoquín'],
   ['Se entra y no estorba nada: los abrigos desaparecen tras una puerta de roble.', 'Madera vinílica gris cálida'],
-  ['Un escritorio, una ventana y silencio.', 'Madera vinílica gris cálida'],
+  ['Código de un lado, consola del otro.', 'Madera vinílica gris cálida'],
   ['Piedra, vidrio, agua y nada más.', 'Caliza clara'],
   ['Dos metros cuadrados que piensan por toda la casa.', 'Loseta técnica gris'],
-  ['Dos autos, un cargador y la cochera abierta hacia la calle.', 'Concreto pulido'],
-  ['Cada herramienta tras su puerta.', 'Concreto'],
+  ['Un Accord, una CR-V y la cochera abierta hacia la calle.', 'Concreto pulido'],
+  ['Cada herramienta a la vista y en su lugar.', 'Concreto'],
   ['Pequeño, claro, con un muro entero de travertino.', 'Caliza clara'],
   ['Diecisiete peraltes negros hacia la planta alta.', 'Madera vinílica · peldaños de acero negro'],
   ['Ocho sillas y una sola línea de luz.', 'Madera vinílica gris cálida'],
@@ -3483,12 +3305,12 @@ plan3.children.forEach(m => { m.position.y = F2 + .06; }); plan3.visible = false
   ['Diecisiete peraltes arriba, la casa se reparte en tres recámaras.', 'Madera vinílica gris cálida'],
   ['Una sala para la tele, asomada a cinco metros de vacío.', 'Madera vinílica gris cálida'],
   ['Roble, lino y, al fondo, su propio vestidor.', 'Madera vinílica gris cálida'],
-  ['Puertas lisas de piso a techo y un solo módulo abierto.', 'Madera vinílica gris cálida'],
+  ['Puertas lisas de piso a techo y la ropa a la vista.', 'Madera vinílica gris cálida'],
   ['Travertino, bronce y vidrio de piso a techo.', 'Caliza clara'],
   ['La recámara principal mira a la calle desde su balcón.', 'Madera vinílica gris cálida'],
-  ['Todo guardado tras el roble, y el baño al fondo.', 'Madera vinílica gris cálida'],
+  ['Ropa y zapatos entre roble, y el baño al fondo.', 'Madera vinílica gris cálida'],
   ['Dos lavabos, una tina y la luz de la calle.', 'Caliza clara'],
-  ['Un balcón despejado para ver pasar la tarde.', 'Adoquín'],
+  ['Dos sillones para ver pasar la tarde.', 'Adoquín'],
   ['Al fondo, el cuarto que mira al jardín.', 'Madera vinílica gris cálida'],
   ['Un vestidor compacto en una sola línea.', 'Madera vinílica gris cálida'],
   ['Un sillón, una mesita y la ventana al jardín.', 'Madera vinílica gris cálida'],
@@ -3841,7 +3663,7 @@ function apply(p, foto) {   // foto: solo se prepara la escena para congelar una
   AIRE.uMq.value = maq ? 1 : 0; if (_palmM) Object.values(_palmM).forEach(m => { m.visible = !maq; });
   TAPA.forEach((m, l) => { if (m) m.visible = !!maq && maq.lv === l; });
   if (!LAMPS) LAMPS = [mat.glow, mat.led, mat.edison, mat.woodSoffit].map(m => [m, m.emissiveIntensity]).concat(   // [material, brillo, brillo de fábrica, tope]: las pantallas de lámpara y el alabastro suben poco (se quemaban) y el fuego y las pantallas no cambian con la hora
-    [[1.3, KMAT.alabastro, KMAT.globeGlow, KMAT.shade, KMAT.glowSoft], [1, mat.fuego, mat.brasa, KMAT.tvArt, mat.tvImg, mat.screen, mat.codeScr, mat.gameScr, mat.dashScr, mat.rack, mat.ledPurple, mat.ledCyan]].flatMap(([k, ...l]) => l.filter(Boolean).map(m => [m, m.emissiveIntensity, m.emissiveIntensity, k])));
+    [[1.3, KMAT.alabastro, KMAT.globeGlow, KMAT.shade, KMAT.glowSoft], [1, mat.fuego, mat.brasa, KMAT.tvArt, mat.tvImg, mat.screen, mat.codeScr, mat.gameScr, mat.dashScr, mat.rack, mat.ledPurple, mat.ledCyan, ...['rgbMorado', 'rgbHalo', 'rgbCian', 'rgbRosa', 'rgbAzul', 'rgbVerdeLed', 'neon', 'scrCodigo', 'scrLog', 'scrJuego', 'scrCosta', 'scrPanel', 'scrSerie'].map(k => KMAT[k])]].flatMap(([k, ...l]) => l.filter(Boolean).map(m => [m, m.emissiveIntensity, m.emissiveIntensity, k])));
   // al atardecer, frente a la fachada, las luces ya van encendidas (sin tocar LOOK)
   const lampsK = lerp(LOOK.lamps, Math.max(LOOK.lamps, 2.6), streetK * clamp((LOOK.lamps - .3) / 1.1));
   LAMPS.forEach(l => { if (l[3]) l[1] = l[2] * lerp(1, Math.min(lampsK, l[3]), lit) / lerp(1, lampsK, lit); });
@@ -4323,6 +4145,13 @@ window.__camInfo = () => ({ pos: [camera.position.x + CX, camera.position.y, cam
 window.__frameMs = p => { const gl = renderer.getContext(), px = new Uint8Array(4), t0 = performance.now(); cuadro(p); renderer.setRenderTarget(null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return performance.now() - t0; };
 // pruebas: llamadas de dibujo y triángulos de un cuadro completo en p (sombra, oclusión, color y posproceso)
 window.__info = p => { renderer.info.autoReset = false; renderer.info.reset(); const ms = window.__frameMs(p); const { calls, triangles } = renderer.info.render; renderer.info.autoReset = true; return { ms, calls, triangles, dpr: renderer.getPixelRatio(), gtao: gtao ? gtao.enabled : false }; };
+/* ORIGINAL | PRUEBAS: son dos páginas (./ y ./pruebas/). El enlace lleva en qué lugar ibas (#en=<estación> o #en=planta<n>) y la otra abre ahí mismo */
+{ const OTRA = { estancia: 'recamara1' }, enlace = $('version').querySelector('a:not([aria-current])'), base = enlace.getAttribute('href');
+  const lugar = () => { const t = AQUI.t, z = SUELTA ? SUELTA.z : LIBRE ? LIBRE.z : null, e = z !== null && ZONES[z] ? ZONES[z].est : t.est; return t.tipo === 'maqueta' ? 'planta' + t.lv : e !== undefined && ESTS[e] ? ESTS[e].id : ''; };
+  const pon = () => { const l = lugar(); enlace.href = base + (l ? '#en=' + l : ''); };
+  ['pointerdown', 'focus', 'click'].forEach(q => enlace.addEventListener(q, pon));
+  const m = /^#en=(\w+)$/.exec(location.hash);
+  if (m) { const pl = /^planta([0-2])$/.exec(m[1]), busca = id => ESTS.findIndex(E => E.id === id); let i = busca(m[1]); if (i < 0) i = busca(OTRA[m[1]]); if (pl || i >= 0) { irA(pl ? GUION.pMaq(+pl[1]) : GUION.pEst(i)); pS = pT; } history.replaceState(null, '', location.pathname + location.search); } }
 window.__ready = true;
 if (HORNO) import('./tools/horno.js').then(m => m.abrir(LZ_CTX));
 window.__TONO = TONO; window.__LZ = LZ; window.__LZCTX = LZ_CTX;
