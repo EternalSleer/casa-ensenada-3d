@@ -32,3 +32,7 @@ Donde la guía hable de la planta baja de ARQ-01, aquí vale esto:
 - `ligera/ligera.js`: `aligera()` cambia los materiales por código por imágenes («estampas») con un solo programa; `recorta()` dibuja solo los muebles a la vista, y desde la calle omite la mitad de atrás (`fondo`). Sin espejos, sombra de 4 lecturas, un reflejo por pixel, menos matas en el campo.
 - Si se agrega o cambia un material por código, rehacer las estampas con `tools/estampas.js` (servidor de `tools/servidor_luz.py`) y copiarlas a `ligera/`. Mover muebles no lo requiere.
 - Todo cambio visual se revisa en las dos calidades.
+
+## Caminar libre: tres vistas
+
+`#vista` (dentro del mini plano) o la tecla V eligen `amplia` (gran angular), `real` (50° por el lado largo, tamaños naturales) o `tercera`; se recuerda en `localStorage['ce-vista']`. El cuerpo es `ESTATURA` en `recorrido/persona.js` (1.66 m, ojos a 1.55), `RADIO` .22 y paso de 1.35 m/s. La persona es una sola pieza articulada con color por vértice; no entra al horneado (con `?horno` no se crea) ni estorba en `mapa()` (`userData.persona`), así que cambiarla no pide recalcular la luz. La cámara de tercera va 2.3–2.5 m atrás, choca contra `MAPAS[l].A` (lo que hay entre 1.50 y 2.05 m) y vuelve a primera persona si no cabe o en la escalera. `DENTRO` sigue siendo la persona, no la cámara.
