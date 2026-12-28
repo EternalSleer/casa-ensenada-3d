@@ -47,7 +47,7 @@ export function crearKit(C) {
   /* ---------- paleta ---------- */
   // variante de un material en código: tinte por canal, saturación y contraste de la veta alrededor de un tono medio (calma las piedras muy movidas)
   const tono = (base, k, sat, medio, contraste) => { const m = C.CM.build(base, M({})), b = m.onBeforeCompile, key = ['kit', base, ...k, sat, ...medio, contraste].join('_'), v = a => `vec3(${a.map(q => q.toFixed(3)).join(',')})`, t = 'diffuseColor.rgb = mix(paperCol()';
-    m.onBeforeCompile = (sh, q) => { b(sh, q); sh.fragmentShader = sh.fragmentShader.replace(t, `diffuseColor.rgb = mix(${v(medio)}, mix(vec3(dot(diffuseColor.rgb, vec3(.333))), diffuseColor.rgb, ${sat.toFixed(2)}) * ${v(k)}, ${contraste.toFixed(2)});\n ` + t); }; m.customProgramCacheKey = () => key; return m; };
+    m.onBeforeCompile = (sh, q) => { b(sh, q); sh.fragmentShader = sh.fragmentShader.replace(t, `diffuseColor.rgb = mix(${v(medio)}, mix(vec3(dot(diffuseColor.rgb, vec3(.333))), diffuseColor.rgb, ${sat.toFixed(2)}) * ${v(k)}, ${contraste.toFixed(2)});\n ` + t); }; m.customProgramCacheKey = () => key; m.userData.tono = { k, sat, medio, c: contraste }; return m; };
   K.tono = tono;
   const PALETA = {
     roble: () => kTono('cabinet', [1.62, 1.92, 2.2], .82), robleV: () => kTono('cabinet', [1.62, 1.92, 2.2], .82),

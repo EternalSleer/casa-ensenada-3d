@@ -46,6 +46,8 @@ html.desk #tblock{background:transparent;color:#efebe2;border-color:rgba(239,235
 .hint{position:fixed;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.2em;color:var(--mut);z-index:3;transition:opacity .4s}
 
 .prog{display:none}
+#calidad{display:block;margin-top:8px;font:500 9px/1 "Geist Mono",monospace;letter-spacing:.14em;color:var(--ink);background:none;border:1px solid var(--ink);border-radius:999px;padding:7px 10px;cursor:pointer}#calidad[hidden]{display:none}
+#medidor{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:30;margin:0;padding:8px 10px;background:rgba(0,0,0,.78);color:#fff;font:500 10px/1.5 "Geist Mono",monospace;border-radius:4px;pointer-events:none}
 .hint.alto{bottom:auto;top:calc(64px + env(safe-area-inset-top,0px))}
 .hint:not(.alto){bottom:calc(58px + env(safe-area-inset-bottom,0px))}
 .hint{font:500 10px/1.4 "Geist Mono",monospace;letter-spacing:.22em;color:var(--ink);background:var(--glass);padding:7px 12px;border-radius:2px;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis;pointer-events:none}
@@ -161,7 +163,7 @@ html.desk #endpage h2{color:#efebe2}html.desk #endpage p,html.desk #endpage .et 
 @media (max-width:980px){#tblock{bottom:calc(100px + env(safe-area-inset-bottom,0px))}}
 #err{position:fixed;inset:auto 16px 16px 16px;color:#a00;font-size:12px;z-index:9}
 /* el selector de versión hace más alto el rótulo: en celular la segunda fila baja con él */
-@media (max-width:760px){.brand>small{display:none}#tod,#top #obraTop{top:calc(86px + env(safe-area-inset-top,0px))}.hint.alto{top:calc(124px + env(safe-area-inset-top,0px))}#hero{top:calc(124px + env(safe-area-inset-top,0px))}}
+@media (max-width:760px){.brand>small{display:none}#tod,#top #obraTop{top:calc(86px + env(safe-area-inset-top,0px))}.hint.alto{top:calc(124px + env(safe-area-inset-top,0px))}#hero{top:calc(124px + env(safe-area-inset-top,0px))}html.cal #tod,html.cal #top #obraTop{top:calc(118px + env(safe-area-inset-top,0px))}html.cal .hint.alto,html.cal #hero{top:calc(156px + env(safe-area-inset-top,0px))}}
 </style>
 <script type="importmap">
 {"imports":{
@@ -183,7 +185,7 @@ html.desk #endpage h2{color:#efebe2}html.desk #endpage p,html.desk #endpage .et 
   <svg viewBox="0 0 220 220" style="left:27vw;top:4vh;width:min(17vw,230px);transform:rotate(11deg);opacity:.9"><path d="M4 4 L216 216 L4 216 Z" fill="rgba(198,214,214,.18)" stroke="rgba(230,240,240,.55)" stroke-width="2"/><path d="M44 96 L124 176 L44 176 Z" fill="none" stroke="rgba(230,240,240,.4)" stroke-width="1.5"/><g stroke="rgba(230,240,240,.6)"><line x1="8" y1="216" x2="8" y2="204"/><line x1="18" y1="216" x2="18" y2="210"/><line x1="28" y1="216" x2="28" y2="210"/><line x1="38" y1="216" x2="38" y2="210"/><line x1="48" y1="216" x2="48" y2="210"/><line x1="58" y1="216" x2="58" y2="204"/><line x1="68" y1="216" x2="68" y2="210"/><line x1="78" y1="216" x2="78" y2="210"/><line x1="88" y1="216" x2="88" y2="210"/><line x1="98" y1="216" x2="98" y2="210"/><line x1="108" y1="216" x2="108" y2="204"/><line x1="118" y1="216" x2="118" y2="210"/><line x1="128" y1="216" x2="128" y2="210"/><line x1="138" y1="216" x2="138" y2="210"/><line x1="148" y1="216" x2="148" y2="210"/><line x1="158" y1="216" x2="158" y2="204"/><line x1="168" y1="216" x2="168" y2="210"/><line x1="178" y1="216" x2="178" y2="210"/><line x1="188" y1="216" x2="188" y2="210"/><line x1="198" y1="216" x2="198" y2="210"/></g></svg>
 </div>
 <div id="sheet"><canvas id="c"></canvas><span id="roll"></span></div>
-<div class="brand">CASA ENSENADA<small>Planta baja, alta y terraza</small><nav id="version" aria-label="Versión de la casa"><a href="../">ORIGINAL</a><a class="pru" href="./" aria-current="page">PRUEBAS</a></nav></div>
+<div class="brand">CASA ENSENADA<small>Planta baja, alta y terraza</small><nav id="version" aria-label="Versión de la casa"><a href="../">ORIGINAL</a><a class="pru" href="./" aria-current="page">PRUEBAS</a></nav><button type="button" id="calidad" hidden></button></div>
 <div class="prog"><i id="bar"></i></div>
 <div class="hint" id="hint">DESLIZA PARA ENTRAR ↓</div>
 <div id="top"><a id="obraTop" href="../obra.html">VER LA OBRA →</a><div id="tod" role="group" aria-label="Hora del día"><button type="button" data-tod="manana">MAÑANA</button><button type="button" data-tod="mediodia">MEDIODÍA</button><button type="button" data-tod="dorada">DORADA</button><button type="button" data-tod="noche">NOCHE</button></div><button class="pill" id="restart" type="button" aria-label="Reiniciar el recorrido">↺<span> REINICIAR</span></button></div>
@@ -257,12 +259,25 @@ const ramp = (p, a, b) => ease(clamp((p - a) / (b - a)));
 
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-const MOBILE = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+/* ¿celular? Manda lo que haya elegido el visitante; si no, cualquiera de estas señales: el navegador lo dice, se usa con el dedo y sin
+   mouse, o la tarjeta es de celular. Hacen falta las tres: un plegable abierto puede pedir el «sitio de escritorio» y decir que es una PC */
+const CALIDAD = (() => {
+  const gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info'), gpu = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER)), dedos = navigator.maxTouchPoints > 0;
+  const porque = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || (navigator.userAgentData && navigator.userAgentData.mobile) ? 'navegador' : dedos && matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches ? 'táctil' : dedos && (/Mali|Adreno|PowerVR|Xclipse|Immortalis/i.test(gpu) || (navigator.maxTouchPoints > 1 && /Apple GPU/i.test(gpu))) ? 'tarjeta' : '';
+  let pide = new URLSearchParams(location.search).get('calidad'); try { pide = pide || localStorage.getItem('ce-calidad'); } catch (e) {}
+  if (new URLSearchParams(location.search).has('horno')) pide = 'completa';   // la luz se hornea siempre con los materiales de verdad
+  return { celular: !!porque, porque, gpu, ligera: pide === 'ligera' || (pide !== 'completa' && !!porque) };
+})();
+const MOBILE = CALIDAD.ligera;
 let DPR = Math.min(devicePixelRatio, MOBILE ? 1.25 : 1.5);
 renderer.setPixelRatio(DPR);
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = MOBILE ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+if (MOBILE) THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fragment.replace(/#if defined\( SHADOWMAP_TYPE_PCF \)[\s\S]*?#elif defined\( SHADOWMAP_TYPE_PCF_SOFT \)/, `#if defined( SHADOWMAP_TYPE_PCF )
+      vec2 tx = 1.0 / shadowMapSize, uv = shadowCoord.xy * shadowMapSize - 0.5, f = fract(uv); uv = (floor(uv) + 0.5) * tx; float z = shadowCoord.z;
+      shadow = mix(mix(texture2DCompare(shadowMap, uv, z), texture2DCompare(shadowMap, uv + vec2(tx.x, 0.0), z), f.x), mix(texture2DCompare(shadowMap, uv + vec2(0.0, tx.y), z), texture2DCompare(shadowMap, uv + tx, z), f.x), f.y);
+    #elif defined( SHADOWMAP_TYPE_PCF_SOFT )`);   // versión ligera: 4 lecturas de sombra por pixel en vez de 17
 renderer.shadowMap.autoUpdate = false;   // se pide en apply() solo cuando cambia algo que proyecta sombra
 /* Tono: la escena se revela con AgX (conserva el color de lo muy iluminado: maderas y blancos no se van al naranja) con un poco más de contraste y
    saturación; el dibujo sigue con la curva de siempre, para que el papel y la tinta no cambien. TONO.uTonoK pasa de una a otra (0 papel, 1 foto) */
@@ -319,6 +334,7 @@ const mkLook = L => { const o = {}; LOOK_KEYS.forEach(k => { o[k] = L[k]; }); LO
 // horas con la luz calculada al día. Mientras se diseña solo se calcula el mediodía; para regresar las otras: hornearlas y agregarlas aquí
 const HORAS = ['mediodia'];
 let lookName = HORAS.includes('dorada') ? 'dorada' : HORAS[0];
+let RECORTE = null;   // versión ligera: dibuja solo los muebles a la vista (ligera/ligera.js)
 let LZ = null, LZ_A = null;   // luz calculada; la hora de la que viene el fundido
 try { const v = localStorage.getItem('ce-luz'); if (HORAS.includes(v)) lookName = v; } catch (e) {}
 const LOOK = mkLook(LOOKS[lookName]); let lookFrom = mkLook(LOOKS[lookName]), lookTo = lookFrom, lookT0 = -1e9;
@@ -365,6 +381,7 @@ const U = { uSinTecho: { value: 0 },   // 1 mientras el techo de la planta está
   uRad: { value: Array.from({ length: NZ }, () => new THREE.Vector4(0, 0, -50, -10)) },   // centro del barrido, radio y altura mínima de la zona
   uYmax: { value: new Array(NZ).fill(2.6) },
   uOutR: { value: new THREE.Vector3(0, 0, -50) },
+  uTodo: { value: 0 },   // versión ligera: 1 = ya nada está en papel, no hay que buscar el cuarto de cada pixel (ver apply)
   uOla: { value: new THREE.Vector4(0, 0, 0, 0) }, uOlaY: { value: new THREE.Vector2(0, 0) },   // la ola que corre ahora (x, z, radio, encendida) y las alturas de su planta
   uPoche: { value: 1 }, uPocheC: { value: new THREE.Color() },   // 1: tinta, en las láminas · 2: aplanado liso, cuando la vista completa recorta un muro
   uPaperLift: { value: .45 }
@@ -376,7 +393,7 @@ const CUT0 = 1.2, cutPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), CUT0);
 const muroPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 1e5);
 renderer.clippingPlanes = [cutPlane, muroPlane];
 const ZONE_GLSL = `
-uniform vec4 uRect[${NZ}]; uniform vec4 uRad[${NZ}]; uniform float uYmax[${NZ}]; uniform vec3 uOutR; uniform vec3 uPaper; uniform sampler2D uPaperTex; uniform float uPoche; uniform vec3 uPocheC; uniform float uPaperLift; uniform float uSinTecho;
+uniform vec4 uRect[${NZ}]; uniform vec4 uRad[${NZ}]; uniform float uYmax[${NZ}]; uniform vec3 uOutR; uniform vec3 uPaper; uniform sampler2D uPaperTex; uniform float uPoche; uniform vec3 uPocheC; uniform float uPaperLift; uniform float uSinTecho; uniform float uTodo;
 #define SIN_TECHO if (uSinTecho > 0.5 && vSwP.y > 2.6 && vSwP.y < 5.6 && distance(vSwP.xz, vec2(${(5.345 - CX).toFixed(3)}, ${(5.9 - CZ).toFixed(3)})) < 1.9) discard; if (uSinTecho > 1.5 && vSwP.y > 7.9 && vSwP.x > ${(5.6 - CX).toFixed(3)} && vSwP.z > ${(8.1 - CZ).toFixed(3)} && vSwP.z < ${(16.75 - CZ).toFixed(3)}) discard;
 varying vec3 vSwP; varying vec4 vCtr;
 float zh(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
@@ -385,6 +402,7 @@ vec3 zN() { vec3 c = cross(dFdx(vSwP), dFdy(vSwP)); return dot(c, c) > 1e-14 ? n
 // Los muros y pisos llegan pieza por pieza (losas de 60 x 120 cm, paneles de 1.20 m) desde la puerta por la que se entra;
 // cada mueble llega completo cuando el frente alcanza su centro (vCtr.w = 2; la decoración, 3, ni se dibuja antes).
 vec2 zoneSB() {
+  if (uTodo > 0.5) return vec2(1.0, 0.0);
   vec3 n = zN();
   float px = max(length(fwidth(vSwP)), 1e-4);
   bool whole = vCtr.w > 1.5;
@@ -445,7 +463,7 @@ float hatchOf() {
   return 0.0;
 }`;
 function hookZones(sh) {
-  Object.assign(sh.uniforms, { uPaperTex: U.uPaperTex, uPaper: U.uPaper, uRect: U.uRect, uRad: U.uRad, uYmax: U.uYmax, uOutR: U.uOutR, uPoche: U.uPoche, uPocheC: U.uPocheC, uPaperLift: U.uPaperLift, uSinTecho: U.uSinTecho, uOla: U.uOla, uOlaY: U.uOlaY });
+  Object.assign(sh.uniforms, { uPaperTex: U.uPaperTex, uPaper: U.uPaper, uRect: U.uRect, uRad: U.uRad, uYmax: U.uYmax, uOutR: U.uOutR, uPoche: U.uPoche, uPocheC: U.uPocheC, uPaperLift: U.uPaperLift, uSinTecho: U.uSinTecho, uTodo: U.uTodo, uOla: U.uOla, uOlaY: U.uOlaY });
   sh.vertexShader = 'varying vec3 vSwP; attribute vec4 aCtr; varying vec4 vCtr; uniform vec4 uOla; uniform vec2 uOlaY;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\n vSwP = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz; vCtr = vec4((modelMatrix * instanceMatrix)[3].xyz, 3.0);\n#else\n vSwP = (modelMatrix * vec4(transformed, 1.0)).xyz; vCtr = aCtr;\n // al llegar la ola, cada mueble cae unos centímetros y se asienta (la decoración, desde más arriba)\n if (uOla.w > 0.5 && aCtr.w > 1.5 && vSwP.y > uOlaY.x && vSwP.y < uOlaY.y) { float oq = clamp((uOla.z - distance(aCtr.xz, uOla.xy)) / 2.2, 0.0, 1.0); if (oq > 0.0) transformed.y += (aCtr.w > 2.5 ? 0.42 : 0.2) * (1.0 - oq) * (1.0 - oq) * abs(cos(oq * 5.5)); }\n#endif');
   sh.fragmentShader = ZONE_GLSL + '\n' + sh.fragmentShader;
 }
@@ -2061,7 +2079,7 @@ const texPenumbra = ctex(1024, 576, (g, w, h) => { const gr = g.createLinearGrad
 KMAT.tvArt = M({ color: 0x050506, emissive: 0xffffff, emissiveMap: texPenumbra, emissiveIntensity: .55, roughness: .1, envMapIntensity: 1.3 });
 KSIMPLE.mate = () => M({ color: 0x0c0b0a, roughness: 1, envMapIntensity: .1 });   // fondo de juntas y ranuras: no refleja, así no centellea
 // variante de tono de un material en código: k multiplica el color ya calculado y sat lo acerca (o aleja) de su gris
-const kTono = (base, k, sat = 1) => { const m = CM.build(base, M({})), b = m.onBeforeCompile, key = 'tono-' + base + k.join('_') + sat;
+const kTono = (base, k, sat = 1) => { const m = CM.build(base, M({})); m.userData.tono = { k, sat }; const b = m.onBeforeCompile, key = 'tono-' + base + k.join('_') + sat;
   m.onBeforeCompile = (sh, r) => { b(sh, r); const t = 'diffuseColor.rgb = mix(paperCol()'; sh.fragmentShader = sh.fragmentShader.replace(t, `diffuseColor.rgb = mix(vec3(dot(diffuseColor.rgb, vec3(.333))), diffuseColor.rgb, ${sat.toFixed(2)}) * vec3(${k.map(v => v.toFixed(3)).join(',')});\n ` + t); }; m.customProgramCacheKey = () => key; return m; };
 KSIMPLE.travClaro = () => KM('travertino');
 KSIMPLE.alabastro = () => M({ color: 0xeadfca, emissive: 0xffcf94, emissiveIntensity: 1.5, roughness: .4 });
@@ -2854,7 +2872,7 @@ const deCampo = (m, clave) => { const antes = m.onBeforeCompile; m.onBeforeCompi
   // en ocho gajos alrededor de la casa: solo se dibujan los que caen en cuadro, y después de la casa (lo que tapa un muro no se pinta)
   const gajos = q => { const L = Array.from({ length: 8 }, () => []), M4 = new THREE.Matrix4(), C3 = new THREE.Color(); for (let i = 0; i < q.count; i++) { q.getMatrixAt(i, M4); L[Math.floor((Math.atan2(M4.elements[14], M4.elements[12]) / PI + 1) * 4) % 8].push(i); }
     L.forEach(l => { if (!l.length) return; const g = new THREE.InstancedMesh(q.geometry, q.material, l.length); l.forEach((i, j) => { q.getMatrixAt(i, M4); g.setMatrixAt(j, M4); q.getColorAt(i, C3); g.setColorAt(j, C3); }); g.computeBoundingSphere(); g.renderOrder = 6; g.userData.noEdge = true; bushRing.add(g); }); };
-  const half = MOBILE ? .5 : 1, hojaDe = (tx, col, clave) => { const m = new THREE.MeshStandardMaterial({ map: tx, color: col, alphaTest: .4, side: DS, roughness: .95, envMapIntensity: .3, alphaToCoverage: !MOBILE });
+  const half = MOBILE ? .25 : 1, hojaDe = (tx, col, clave) => { const m = new THREE.MeshStandardMaterial({ map: tx, color: col, alphaTest: .4, side: DS, roughness: .95, envMapIntensity: .3, alphaToCoverage: !MOBILE });
     m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace(/float faceDirection = [^;]+;/, 'float faceDirection = 1.0;')); }; return deCampo(m, clave); };
   const liso = deCampo(new THREE.MeshStandardMaterial({ roughness: 1, side: DS, envMapIntensity: .1 }), 'liso');
   // mata de chaparral: ramitas de hoja menuda sobre un corazón oscuro
@@ -3702,8 +3720,9 @@ function apply(p, foto) {   // foto: solo se prepara la escena para congelar una
     const cap = suelto ? '' : t.tipo === 'portada' ? (p < P0 * .3 ? '' : 'walls') : t.tipo === 'vuelo' ? 'levels' : t.tipo === 'maqueta' ? (AQUI.u > t.fund * .7 ? 'maq' + t.lv : '') : t.tipo === 'toma' && t.ext && (t.j || AQUI.u >= t.fund * .7) ? (t.noche ? 'final' : 'street') : '';
     CAPS.forEach(c => c.el.classList.toggle('on', c.id === cap));
   }
+  if (MOBILE) { U.uTodo.value = !maq && U.uOutR.value.z > 1500 ? 1 : 0; edgeMat.visible = !U.uTodo.value; if (RECORTE) RECORTE.fondo = !maq && camera.position.z > 20.5 - CZ && camera.position.y < 9 ? 10 - CZ : -1e9; }   // desde la calle, la mitad de atrás queda tapada
   // la sombra del sol solo se recalcula cuando algo que la proyecta se mueve o aparece (losas que suben, plantas, portones)
-  const sig = [sun.position.x.toFixed(2), sun.position.y.toFixed(2), up1.visible, up2.visible, up3.visible, perg.visible, paIn.visible, furn.visible, Math.round(up1.position.y * 4) / 4, Math.round(up2.position.y * 4) / 4, pedGate.rotation.y, PORTON.k, lookName === 'noche', !!maq].map(v => typeof v === 'number' ? v.toFixed(3) : v).join();
+  const sig = [sun.position.x.toFixed(2), sun.position.y.toFixed(2), up1.visible, up2.visible, up3.visible, perg.visible, paIn.visible, furn.visible, Math.round(up1.position.y * 4) / 4, Math.round(up2.position.y * 4) / 4, ...[pedGate.rotation.y, PORTON.k].map(v => MOBILE ? Math.round(v * 6) / 6 : v), lookName === 'noche', !!maq].map(v => typeof v === 'number' ? v.toFixed(3) : v).join();
   if (sig !== shSig) { shSig = sig; renderer.shadowMap.needsUpdate = true; if (!FRONDAS) { FRONDAS = []; scene.traverse(o => { if (_palmM && o.isMesh && Object.values(_palmM).includes(o.material)) FRONDAS.push(o); }); } FRONDAS.forEach(o => { o.castShadow = lookName !== 'noche'; }); }   // la luna no dibuja frondas en la barda: parecían vetas de mármol
   if (!foto) hud(p);
 }
@@ -3970,11 +3989,14 @@ if (window.gsap && window.ScrollTrigger && window.Lenis) {
 
 /* ---------- luz calculada (luz/luz.js, horneada con tools/horno.js) ---------- */
 const HORNO = new URLSearchParams(location.search).has('horno'), SINLUZ = new URLSearchParams(location.search).has('sinluz');
+if (MOBILE) { try { await (await import('./ligera/ligera.js')).aligera({ THREE, scene, renderer, mat, KMAT, sw }); } catch (e) { console.warn('[ligera]', e.message); } }
 mat.tile.color.setRGB(1.55, 1.6, 1.65);   // el roble del piso media 0.25: con luz real se veia nogal
 mat.wall.color.setRGB(1.22, 1.25, 1.30);   // el aplanado de la biblioteca es beige (0.58): con luz calculada el muro blanco tiene que ser blanco (0.76)
 const LZ_CTX = { THREE, scene, renderer, camera, mat, KMAT, ZONES, LOOKS, U, sun, hemi, CX, CZ, MOBILE, mover: [pedGate, porton, flames], fuera: [backdrop, skyDome, ...mirrors], up1, up2, up3, perg, paIn, furn, paFurn, tFurn, pedGate, flames };
 LZ = HORNO || SINLUZ ? null : await montarLuz(LZ_CTX, lookName);
 if (LZ) LZ_CTX.camera = { position: DENTRO, getWorldDirection: v => camera.getWorldDirection(v) };   // la exposición se mide en el cuarto que se ve, no detrás del muro recortado
+RECORTE = MOBILE ? await import('./ligera/ligera.js').then(m => m.recorta({ THREE, renderer, raices: [furn, paFurn, tFurn] })).catch(e => { console.warn('[ligera]', e.message); return null; }) : null;
+if (MOBILE) mirrors.forEach(m => m.removeFromParent());   // cada espejo dibuja la casa otra vez: en la ligera refleja solo la luz del cuarto
 const useBloom = !MOBILE;
 await LDstep('build', .97, 'COMPILANDO SOMBREADORES');
 let composer = null, finish = null, SIN_AO = false;   // SIN_AO: el equipo no da para la oclusión. En la maqueta tampoco va: su pase dibuja los muros sin cortar y ensuciaba los cantos
@@ -4045,15 +4067,15 @@ let QSCALE = 1, WALK = 0, stillCls = true;
 // el plano (líneas finas) pide 5.6 megapíxeles; caminando, con materiales y foco, bastan 3.4
 function budget() {
   if (WALK < .05) stillCls = true; else if (WALK > .5) stillCls = false;
-  const want = clamp(Math.sqrt((stillCls ? 5.6e6 : 3.4e6) * QSCALE / (innerWidth * innerHeight)), .6, Math.min(devicePixelRatio, stillCls ? 2 : MOBILE ? 1.25 : 1.5));
+  const want = clamp(Math.sqrt((stillCls ? 5.6e6 : 3.4e6) * QSCALE / (innerWidth * innerHeight)), .6, Math.min(devicePixelRatio, MOBILE ? (stillCls ? 1.5 : 1.25) : stillCls ? 2 : 1.5));
   if (Math.abs(want - DPR) > .08) setDPR(want);
 }
 let qLvl = 0, qT = [], qLast = 0, qSlow = 0, qHold = performance.now() + 2500;
 function setDPR(d) { DPR = d; renderer.setPixelRatio(d); renderer.setSize(innerWidth, innerHeight); composer && (composer.setPixelRatio(d), composer.setSize(innerWidth, innerHeight)); finishSize(); }
 function governor(now) {
   const dt = now - qLast; qLast = now;
-  if (document.hidden || dt > 120 || now < qHold || qLvl >= QUALITY.length || typeof window.__forceP === 'number') return;
-  qT.push(dt); if (qT.length < 40) return;
+  if (document.hidden || dt > 800 || now < qHold || qLvl >= QUALITY.length || typeof window.__forceP === 'number') return;
+  qT.push(dt); if (qT.length < (dt > 60 ? 8 : 40)) return;   // yendo muy lento no se esperan 40 cuadros: serían varios segundos trabado
   const med = qT.sort((a, b) => a - b)[qT.length >> 1]; qT = [];
   qSlow = med > 22 ? qSlow + 1 : 0;   // dos tandas lentas seguidas: no reacciona a un tirón aislado
   if (qSlow >= 2) { QUALITY[qLvl++](); qSlow = 0; qHold = now + 1000; }
@@ -4103,7 +4125,7 @@ async function warmUp() {
   await LDstep('warm', 1, 'LISTO');
 }
 let warmDead = false;
-try { await Promise.race([warmUp(), new Promise(r => setTimeout(() => { warmDead = true; r(); }, 25000))]); } catch (e) { console.warn(e); }
+try { await Promise.race([warmUp(), new Promise(r => setTimeout(() => { warmDead = true; r(); }, MOBILE ? 45000 : 25000))]); } catch (e) { console.warn(e); }
 LD.n = LD.t = Math.max(LD.t, 1); LD.ready = true;
 let lastNow = performance.now();
 renderer.setAnimationLoop(now => {
@@ -4144,7 +4166,15 @@ window.__info = p => { renderer.info.autoReset = false; renderer.info.reset(); c
   const pon = () => { const l = lugar(); enlace.href = base + (l ? '#en=' + l : ''); };
   ['pointerdown', 'focus', 'click'].forEach(q => enlace.addEventListener(q, pon));
   const m = /^#en=(\w+)$/.exec(location.hash);
-  if (m) { const pl = /^planta([0-2])$/.exec(m[1]), busca = id => ESTS.findIndex(E => E.id === id); let i = busca(m[1]); if (i < 0) i = busca(OTRA[m[1]]); if (pl || i >= 0) { irA(pl ? GUION.pMaq(+pl[1]) : GUION.pEst(i)); pS = pT; } history.replaceState(null, '', location.pathname + location.search); } }
+  if (m) { const pl = /^planta([0-2])$/.exec(m[1]), busca = id => ESTS.findIndex(E => E.id === id); let i = busca(m[1]); if (i < 0) i = busca(OTRA[m[1]]); if (pl || i >= 0) { irA(pl ? GUION.pMaq(+pl[1]) : GUION.pEst(i)); pS = pT; } history.replaceState(null, '', location.pathname + location.search); }
+  // LIGERA | COMPLETA: sale en celulares (o si ya se eligió una vez); vuelve a cargar en el mismo lugar
+  const b = $('calidad'); let elegida = null; try { elegida = localStorage.getItem('ce-calidad'); } catch (e) {}
+  b.hidden = !(CALIDAD.celular || elegida); document.documentElement.classList.toggle('cal', !b.hidden); b.textContent = 'CALIDAD: ' + (MOBILE ? 'LIGERA' : 'COMPLETA'); b.setAttribute('aria-label', 'Calidad ' + (MOBILE ? 'ligera' : 'completa') + '. Cambiar a ' + (MOBILE ? 'completa' : 'ligera'));
+  b.addEventListener('click', () => { try { localStorage.setItem('ce-calidad', MOBILE ? 'completa' : 'ligera'); } catch (e) {} const q = new URLSearchParams(location.search), l = lugar(); q.delete('calidad'); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + (l ? '#en=' + l : '')); location.reload(); }); }
+/* ?medir: cuadros por segundo y lo que se está dibujando, para revisar un celular de verdad */
+if (new URLSearchParams(location.search).has('medir')) { const d = document.createElement('pre'); d.id = 'medidor'; document.body.append(d); const carga = Math.round(performance.now() / 1000); let T = [], u = 0, peor = 0;
+  const f = t => { requestAnimationFrame(f); if (u) T.push(t - u); u = t; const s = T.reduce((a, v) => a + v, 0); if (s < 1000) return; peor = Math.max(...T); const c = renderer.getDrawingBufferSize(new THREE.Vector2());
+    d.textContent = `${Math.round(T.length * 1000 / s)} cuadros/s · peor ${Math.round(peor)} ms\n${MOBILE ? 'LIGERA' : 'COMPLETA'} (${CALIDAD.porque || 'computadora'}) · bajó ${qLvl}\n${c.x}×${c.y}${RECORTE ? ' · ' + Math.round(RECORTE.tri / T.length / 1000) + ' mil tri.' : ''}\n${renderer.info.programs.length} programas · abrió en ${carga} s\n${CALIDAD.gpu.slice(0, 44)}`; if (RECORTE) RECORTE.tri = 0; T = []; }; requestAnimationFrame(f); }
 window.__ready = true;
 if (HORNO) import('./tools/horno.js').then(m => m.abrir(LZ_CTX));
 window.__TONO = TONO; window.__LZ = LZ; window.__LZCTX = LZ_CTX;

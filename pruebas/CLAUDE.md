@@ -25,3 +25,10 @@ Donde la guía hable de la planta baja de ARQ-01, aquí vale esto:
 - Escalera de dos tramos de 1.00 (y 9.56–11.72, ojo de .17), igual en los dos pisos. Las medidas están repetidas en `escalera`, `kBarandal`, los huecos de las losas, `TR`/`YM`, `toca`, `tramo` y `mapa`. Lo que soltó es, en planta alta, un rincón de lectura (y 8.29–9.44).
 - El cuarto de lavado se queda donde está. No tomar en cuenta lo que hay en la terraza para decidir cambios en otras plantas.
 - **Luz: por ahora solo mediodía** (pedido del usuario, 27 dic 2026: calcular las cuatro horas tarda demasiado). Hornear con `?horno=auto&horas=mediodia`. La constante `HORAS` de `index.html` dice qué horas se ofrecen; los `.bin` de las demás están atrasados. No calcular las otras hasta que las pida.
+
+## Versión ligera para celulares (2026-12-27)
+
+- `CALIDAD` (en `index.html`) decide al abrir: navegador de celular, pantalla táctil sin ratón, o tarjeta gráfica de celular con pantalla táctil. El botón `#calidad` guarda la elección (`ce-calidad`) y solo sale en celulares o si ya se eligió antes. Por dirección: `?calidad=ligera|completa`. `?medir` muestra el medidor. `MOBILE` = versión ligera; `?horno` siempre usa la completa.
+- `ligera/ligera.js`: `aligera()` cambia los materiales por código por imágenes («estampas») con un solo programa; `recorta()` dibuja solo los muebles a la vista, y desde la calle omite la mitad de atrás (`fondo`). Sin espejos, sombra de 4 lecturas, un reflejo por pixel, menos matas en el campo.
+- Si se agrega o cambia un material por código, rehacer las estampas con `tools/estampas.js` (servidor de `tools/servidor_luz.py`) y copiarlas a `ligera/`. Mover muebles no lo requiere.
+- Todo cambio visual se revisa en las dos calidades.
