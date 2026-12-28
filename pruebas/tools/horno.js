@@ -9,7 +9,7 @@
    Lo guardado NO trae el sol directo (sigue en tiempo real): trae su rebote, el cielo y las lamparas con sus rebotes.
 
    Uso:  python tools/servidor_luz.py     y abrir  http://localhost:8766/_luz.html?horno=auto
-   Opciones de la URL: horas=dorada,noche   muestras=512   solo=stats                                                    */
+   Opciones de la URL: horas=dorada,noche   horas=capas (estudio solar)   muestras=512   solo=stats                                                    */
 
 const RAPIDO = new URLSearchParams(location.search);
 
@@ -43,8 +43,17 @@ const tibia = (e, k = .62) => { const l = lum(...e); return e.map(v => v * (1 - 
 /* Una foto de interiores se expone para el cuarto y se compensa la ventana. Aqui la compensacion va en la luz guardada: lo que
    esta bajo techo se guarda GANA veces mas claro que afuera, y la ventana no se quema. */
 const BAL = E => E.hora.K.balance ?? BALANCE;
-const GANA = 2.8, BALANCE = .34, ABIERTO = /patio|pasillo lateral|andador|cochera|balc[oó]n|jard[ií]n|exterior|asador|[aá]rea de/i;
-const gana = q => q.dentro && !ABIERTO.test(q.n) ? GANA : 1;
+const GANA = 2.8, BALANCE = .34, ABIERTO = /patio|pasillo lateral|andador|balc[oó]n|jard[ií]n|exterior|azotea|asador|[aá]rea de/i;
+// la cochera ya no es abierta: aquí lleva portón, siempre cerrado; solo le entra luz por el patio frontal
+const abierto = q => !q.dentro || ABIERTO.test(q.n);
+/* Capas del estudio solar (horas=capas): cada fuente por separado y en su proporción real, sin aclarar lo de adentro. sol/vista.js las suma
+   según la fecha, la hora y si las luces están encendidas. */
+let CAPA = null; const NADA = [0, 0, 0], NEGRO = { cenit: NADA, horiz: NADA, halo: NADA, haloN: 5, lamp: 0, balance: 0 };
+export const CAPAS = {
+  sol_cielo: { K: { ...NEGRO, cenit: [.275, .335, .43], horiz: [.41, .43, .455] }, luces: 0 },   // cielo despejado: un piso horizontal al aire libre recibe 1
+  sol_luces: { K: { ...NEGRO, lamp: 1.5, blanco: .25, balance: .15, tinte: [1.05, .985, .87] }, luces: 3 }
+};
+const gana = q => !CAPA && !abierto(q) ? GANA : 1;
 
 const lum = (r, g, b) => .2126 * r + .7152 * g + .0722 * b;
 const pausa = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); });
@@ -181,6 +190,7 @@ function cuartos(E) {
   ZONES.forEach((z, zi) => z.rects.forEach(r => {
     const y0 = z.y0 || 0, y1 = r[4] === undefined ? y0 + 2.6 : r[4] < 0 ? y0 + 2.76 : r[4];
     const q = { z: zi, n: z.name.split(' · ')[0], a: [r[0] - CX, y0, r[1] - CZ], b: [r[2] - CX, y1, r[3] - CZ] };
+    if (/^cochera/i.test(z.name)) q.b[2] = Math.min(q.b[2], 19.76 - CZ);   // termina en la cara de adentro del portón: la de la calle lee la luz de afuera
     let up = 0, t = 0; for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) { const x = q.a[0] + (i + .5) / 6 * (q.b[0] - q.a[0]), zz = q.a[2] + (j + .5) / 6 * (q.b[2] - q.a[2]); t++; const h = rayo(E, x, y0 + 1.9, zz, 1e-5, 1, 1e-5, 9); if (h[1] >= 0) up++; }
     q.dentro = up / t > .7;
     L.push(q);
@@ -509,8 +519,8 @@ async function lee(b, n) { const r = dev.createBuffer({ size: n, usage: GPUBuffe
 
 /* materiales y lamparas de una hora */
 function luces(E, hora) {
-  const L = C.LOOKS[hora], K = CIELOS[hora], m = new Float32Array(E.mats.length * 8), mu = new Uint32Array(m.buffer);
-  const LK = [C.mat.glow, C.mat.led, C.mat.edison], esc = q => q.lampara ? (LK.includes(q.m) ? L.lamps : Math.max(.35, L.lamps) ) * K.lamp : q.fuego ? .5 : 1;
+  const L = CAPA ? { lamps: CAPA.luces, sun: 0, sunCol: 0xffffff, az: 0, el: 60 } : C.LOOKS[hora], K = CAPA ? CAPA.K : CIELOS[hora], m = new Float32Array(E.mats.length * 8), mu = new Uint32Array(m.buffer);
+  const LK = [C.mat.glow, C.mat.led, C.mat.edison], esc = q => q.lampara ? (LK.includes(q.m) ? L.lamps : Math.max(.35, L.lamps) ) * K.lamp : CAPA && !CAPA.luces ? 0 : q.fuego ? .5 : 1;
   E.mats.forEach((q, i) => { const e = q.emi.map(v => v * esc(q)), en = q.lampara || lum(...e) > .3; q.enLista = en; m.set(q.alb, i * 8); mu[i * 8 + 3] = (q.doble ? 1 : 0) | (en ? 2 : 0); m.set(e, i * 8 + 4); m[i * 8 + 7] = q.cub; });
   const T0 = [], V = E.V; let pot = 0;
   for (let i = 0; i < E.n; i++) { const q = E.mats[E.M[i]]; if (!q.enLista) continue; const k = i * 9, a = [V[k + 3] - V[k], V[k + 4] - V[k + 1], V[k + 5] - V[k + 2]], b = [V[k + 6] - V[k], V[k + 7] - V[k + 1], V[k + 8] - V[k + 2]], n = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], l = Math.hypot(...n); if (l < 1e-9) continue;
@@ -525,7 +535,7 @@ function luces(E, hora) {
   let nt = 0; LA.forEach((l, c) => { const k = (oL + c) * 4; ou[k] = nt; ou[k + 1] = l.t.length; const [pb, al] = alias(l.t.map(t => t.p)); l.t.forEach((t, i) => { const k = (oT + nt * 5) * 4; o[k] = pb[i]; ou[k + 1] = al[i]; o.set(t.v, k + 4); o[k + 7] = t.n[2]; o.set(t.a, k + 8); o[k + 11] = t.n[0]; o.set(t.b, k + 12); o[k + 15] = t.n[1]; o.set(t.e, k + 16); o[k + 19] = t.d ? 1 : 0; nt++; }); });
   const N = T0.length;
   const col = new T.Color(L.sunCol), az = L.az * Math.PI / 180, el = L.el * Math.PI / 180;
-  E.hora = { bMat: E.buf(m), bLuz: E.buf(o), nluz: N, tb: [nR, nC, oR, oL, oT], pot, sol: [Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az)], solc: [col.r * L.sun, col.g * L.sun, col.b * L.sun, 1], K };
+  E.hora = { bMat: E.buf(m), bLuz: E.buf(o), nluz: N, tb: [nR, nC, oR, oL, oT], pot, sol: [Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az)], solc: [col.r * L.sun, col.g * L.sun, col.b * L.sun, CAPA ? 0 : 1], K };
 }
 /* corre un trazado sobre n puntos en lotes cortos: cada envio se mide y se ajusta a 30-90 ms para no trabar la pantalla */
 async function corre(E, tubo, pts, n, porP, muestras, lote, modo = 1) {
@@ -559,7 +569,7 @@ async function mapa(E) {
   E.cartas.forEach((c, ci) => { let s = [0, 0, 0], w = 0; for (let y = 0; y < c.h; y++) for (let x = 0; x < c.w; x++) { const i = ((c.y + y) * W + c.x + x) * 4; if (id[i >> 2] === ci && o[i + 3] >= 0) { s[0] += o[i]; s[1] += o[i + 1]; s[2] += o[i + 2]; w++; } } s = s.map(v => w ? v / w : 0); c.media = s; for (let y = 0; y < c.h; y++) for (let x = 0; x < c.w; x++) { const i = ((c.y + y) * W + c.x + x) * 4; if (id[i >> 2] !== ci || o[i + 3] < 0) { o[i] = s[0]; o[i + 1] = s[1]; o[i + 2] = s[2]; o[i + 3] = -2; } } });
   return o;
 }
-async function volumen(E) {
+async function volumen(E, muestras = AJ.muestrasVol, modo = 1) {
   const Q = E.cuartos, NY = AJ.NY; let n = 0; Q.forEach(q => { q.of = n; n += q.nx * q.nz * NY; });
   const pt = new Float32Array(n * 8), pu = new Uint32Array(pt.buffer); let k = 0;
   Q.forEach(q => { for (let y = 0; y < NY; y++) for (let z = 0; z < q.nz; z++) for (let x = 0; x < q.nx; x++) { pt[k * 8] = q.px + x * q.dx; pt[k * 8 + 1] = q.py + y * q.dy; pt[k * 8 + 2] = q.pz + z * q.dz; pu[k * 8 + 3] = k; k++; } });
@@ -570,7 +580,7 @@ async function volumen(E) {
       else { const bx = x === 0 ? 1 : x === q.nx - 1 ? -1 : 0, bz = z === 0 ? 1 : z === q.nz - 1 ? -1 : 0; if (bx || bz) { const f = [p[0] + bx * q.dx, p[1], p[2] + bz * q.dz], d = [-bx * q.dx + 1e-6, 1e-6, -bz * q.dz + 1e-6], l = Math.hypot(...d); if (rayo(E, ...f, ...d.map(t => t / l), l)[1] >= 0) v = 0; } }
       if (v) { let bf = 0; for (let j = 0; j < 24; j += 2) { const r = rayo(E, ...p, ...DIRS[j], 3); if (r[1] >= 0 && !r[2] && !E.mats[E.M[E.idx[r[1]]]].doble) bf++; } if (bf > 2) v = 0; } ok[i] = v; } });
   }
-  const r = await corre(E, 'volumen', pt, n, 4, AJ.muestrasVol, 65536), F = new Float32Array(n * 12), ok = E.volOK.slice();
+  const r = await corre(E, 'volumen', pt, n, 4, muestras, 65536, modo), F = new Float32Array(n * 12), ok = E.volOK.slice();
   for (let i = 0; i < n; i++) { const o = i * 16, N = r[o + 7]; for (let a = 0; a < 3; a++) for (let j = 0; j < 4; j++) F[i * 12 + j * 3 + a] = r[o + j * 4 + a] / N; }
   Q.forEach(q => { const f = gana(q); for (let i = q.of * 12, e = i + q.nx * q.nz * NY * 12; i < e; i += 3) { const l = lum(F[i], F[i + 1], F[i + 2]); for (let a = 0; a < 3; a++) F[i + a] = (F[i + a] + (f > 1 ? (l - F[i + a]) * BAL(E) : 0)) * f; } });
   // relleno dentro de cada cuarto: el punto tapado copia a sus vecinos buenos
@@ -611,7 +621,7 @@ async function guardaCasa(E) {
   const f = [], m = []; E.uv2.forEach(q => { m.push([q.h, q.I.length, q.dup.length, q.cam.length]); f.push(q); });
   const cat = (k, Tp) => { const n = f.reduce((a, q) => a + q[k].length, 0), o = new Tp(n); let p = 0; f.forEach(q => { o.set(q[k], p); p += q[k].length; }); return o; };
   const ca = new Uint16Array(E.cartas.length * 4); E.cartas.forEach((c, i) => ca.set([c.x, c.y, c.w, c.h], i * 4));
-  const Q = E.cuartos.map(q => ({ n: q.n, z: q.z, a: q.a, b: q.b, d: q.dentro ? 1 : 0, ab: gana(q) > 1 ? 0 : 1, e: q.ext ? 1 : 0, p: [q.px, q.py, q.pz], s: [q.dx, q.dy, q.dz], g: [q.nx, q.nz], o: [q.ox, q.oz], ojo: q.ojo }));
+  const Q = E.cuartos.map(q => ({ n: q.n, z: q.z, a: q.a, b: q.b, d: q.dentro ? 1 : 0, ab: abierto(q) ? 1 : 0, e: q.ext ? 1 : 0, p: [q.px, q.py, q.pz], s: [q.dx, q.dy, q.dz], g: [q.nx, q.nz], o: [q.ox, q.oz], ojo: q.ojo }));
   // el sello sale del contenido: la misma geometria da el mismo, y asi se puede rehornear una sola hora
   { let h = 2166136261; const mete = b => { for (let i = 0; i < b.length; i++) h = Math.imul(h ^ b[i], 16777619); }; mete(u8(ca)); mete(u8(E.plano)); mete(new TextEncoder().encode(JSON.stringify([m, E.W, E.H, E.volW, E.volH, AJ.NY, AJ.REF, AJ.REFN]))); E.sello = (h >>> 0).toString(36); }
   const rd = v => typeof v === 'number' ? Math.round(v * 1e5) / 1e5 : v;
@@ -654,9 +664,59 @@ export async function hornea(E, hora) {
   const t0 = performance.now(), tic = s => di(hora, s, ((performance.now() - t0) / 1000).toFixed(1) + ' s'); luces(E, hora); di(hora, 'lamparas (triangulos)', E.hora.nluz, 'potencia', E.hora.pot.toFixed(2), 'lamparas', E.hora.tb[1]); await pausa();
   const M = await mapa(E); tic('mapa'); const F = await volumen(E); tic('volumen'); const R = await reflejos(E); tic('reflejos'); const n = await guardaHora(E, hora, M, F, R); tic('listo'); E.ult = { M, F, R }; return n;
 }
-export async function todo(horas) { const t = performance.now(), E = window.HORNO_E || (window.HORNO_E = await prepara()); await guardaCasa(E); for (const h of horas) await hornea(E, h); di('HORNEADO en', ((performance.now() - t) / 1000).toFixed(0), 's'); window.HORNO_FIN = true; }
+/* rebote del sol: solo la rejilla de luz de cada cuarto, para 27 posiciones que cubren los recorridos de los dos solsticios y el equinoccio.
+   Cada una es una imagen: a la izquierda la luz media (logaritmo, PASOS diafragmas), a la derecha hacia dónde viene */
+function suaviza(E, F) {   // el rebote cambia despacio de un punto a otro: promediarlo con sus vecinos del mismo cuarto quita las manchas del ruido
+  const NY = AJ.NY; E.cuartos.forEach(q => { const D = [1, q.nx, q.nx * q.nz], L = [q.nx, q.nz, NY], n = L[0] * L[1] * L[2]; let A = F.slice(q.of * 12, (q.of + n) * 12);
+    for (let paso = 0; paso < 3; paso++) for (let e = 0; e < 3; e++) { const B = new Float32Array(A.length); for (let i = 0; i < n; i++) { const c = Math.floor(i / D[e]) % L[e], a = c ? i - D[e] : i, b = c < L[e] - 1 ? i + D[e] : i; for (let t = 0; t < 12; t++) B[i * 12 + t] = A[a * 12 + t] * .25 + A[i * 12 + t] * .5 + A[b * 12 + t] * .25; } A = B; }
+    F.set(A, q.of * 12); });
+}
+const PASOS = 17;   // diafragmas que caben en 8 bits: del patio con sol a un clóset sin ventana
+async function rebotes(E) {
+  const { mundo } = await import('../sol/analisis.js'), { SITIO } = await import('../sol/sitio.js'), R = Math.PI / 180, fi = SITIO.lat * R, dirs = [], meta = [], partes = [];
+  for (const de of [-23.44, 0, 23.44]) { const d = de * R, H = Math.acos((Math.sin(2 * R) - Math.sin(fi) * Math.sin(d)) / (Math.cos(fi) * Math.cos(d)));
+    for (let i = 0; i < 9; i++) { const h = -H + 2 * H * i / 8, el = Math.asin(Math.sin(fi) * Math.sin(d) + Math.cos(fi) * Math.cos(d) * Math.cos(h)), az = Math.atan2(-Math.cos(d) * Math.sin(h), Math.sin(d) * Math.cos(fi) - Math.cos(d) * Math.cos(h) * Math.sin(fi)); dirs.push(mundo((az / R + 360) % 360, el / R, SITIO.azJardin)); } }
+  const vw = E.volW, vh = E.volH, NY = AJ.NY, L2 = v => Math.log2(Math.max(v, 1e-6));
+  CAPA = { K: NEGRO, luces: 0 }; luces(E, ''); 
+  for (const [i, v] of dirs.entries()) {
+    E.hora.sol = v; E.hora.solc = [1, 1, 1, 1]; const F = await volumen(E, +(RAPIDO.get('rebote') || 2048), 0); suaviza(E, F); let hi = -30; for (let k = 0; k < F.length; k += 12) for (let a = 0; a < 3; a++) hi = Math.max(hi, L2(F[k + a])); hi = Math.min(hi, 1); const lo = hi - PASOS;
+    const X = new Uint8ClampedArray(vw * 2 * vh * NY * 4); for (let k = 0; k < X.length; k += 4) { const der = (k / 4) % (vw * 2) >= vw; X[k] = X[k + 1] = X[k + 2] = der ? 128 : 0; X[k + 3] = 255; }
+    const med = E.cuartos.map(q => { let sl = 0, n = q.nx * q.nz * NY; for (let y = 0; y < NY; y++) for (let z = 0; z < q.nz; z++) for (let x = 0; x < q.nx; x++) { const s = (q.of + (y * q.nz + z) * q.nx + x) * 12, d = ((y * vh + q.oz + z) * vw * 2 + q.ox + x) * 4, l0 = Math.max(lum(F[s], F[s + 1], F[s + 2]), 1e-6); sl += Math.log(l0 + 1e-6);
+      for (let a = 0; a < 3; a++) { X[d + a] = Math.round((L2(F[s + a]) - lo) / PASOS * 255); const j = s + 3 + a * 3; X[d + vw * 4 + a] = Math.round((lum(F[j], F[j + 1], F[j + 2]) / l0 / 2.05 * .5 + .5) * 255); } } return +Math.exp(sl / n).toPrecision(3); });
+    partes.push(['v' + i, 'webp', await webp(X, vw * 2, vh * NY, .95)]); meta.push({ d: v.map(k => +k.toFixed(5)), hi: +hi.toFixed(4), med }); di('rebote', i + 1, 'de', dirs.length, (partes[i][2].byteLength / 1024 | 0) + ' KB');
+  }
+  CAPA = null; return manda('sol_rebote.bin', empaca({ v: 1, sello: E.sello, pasos: PASOS, pos: meta }, partes));
+}
+/* puertas: cuanta luz indirecta pierde cada cuarto al cerrarlas. La casa con las hojas cerradas se traza sin mapa, con pocas muestras (solo
+   interesa el promedio del cuarto): todas abiertas, todas cerradas y cada una sola. Una hoja «abierta» son triangulos sin area. */
+export async function puertas(prueba) {   // prueba = { capa, puerta }: mide solo eso y lo devuelve por cuarto, sin guardar
+  const E = window.HORNO_E || (window.HORNO_E = await prepara()), PU = C.PUERTAS, N = PU.lista.length, ns = +(RAPIDO.get('ptas') || 256), t0 = performance.now(), mover0 = C.mover; if (!E.sello) await guardaCasa(E);
+  PU.fija(() => true); C.scene.updateMatrixWorld(true); C.mover = mover0.filter(g => !PU.lista.some(p => { for (let o = p.piv; o; o = o.parent) if (o === g) return true; return false; }));
+  const F = recolecta(); C.mover = mover0; mideMateriales(F); arbol(F); F.cuartos = E.cuartos.map(q => ({ ...q })); F.plano = E.plano; F.volW = E.volW; F.volH = E.volH; F.cartas = []; F.W = E.W; F.H = E.H; await gpu(F); PU.fija(() => false);
+  const inv = new Uint32Array(F.n); F.idx.forEach((t, i) => { inv[t] = i; }); const por = PU.lista.map(p => { const l = []; F.mallas.forEach(a => { for (let o = a.o; o; o = o.parent) if (o === p.piv) { for (let t = a.tri; t < a.tri + a.tris; t++) l.push(inv[t]); break; } }); return l; }), lleno = F.tr.slice();
+  const pon = f => { por.forEach((l, d) => l.forEach(i => { const o = i * 12; for (const k of [4, 5, 6, 8, 9, 10]) F.tr[o + k] = f(d) ? lleno[o + k] : 0; })); dev.queue.writeBuffer(F.bTri, 0, F.tr.buffer, F.tr.byteOffset, F.tr.byteLength); };
+  const { mundo } = await import('../sol/analisis.js'), { SITIO } = await import('../sol/sitio.js'), R = Math.PI / 180, fi = SITIO.lat * R, soles = [];
+  for (const de of [-23.44, 23.44]) for (const h of [-45, 45]) { const d = de * R, H = h * R, el = Math.asin(Math.sin(fi) * Math.sin(d) + Math.cos(fi) * Math.cos(d) * Math.cos(H)), az = Math.atan2(-Math.cos(d) * Math.sin(H), Math.sin(d) * Math.cos(fi) - Math.cos(d) * Math.cos(H) * Math.sin(fi)); soles.push(mundo((az / R + 360) % 360, el / R, SITIO.azJardin)); }
+  // un cuarto en diagonal o en L guarda en su rectangulo un pedazo del vecino: por eso cuenta la mediana de lo que pierde cada punto y no el promedio
+  const lumen = V => { suaviza(F, V); const o = new Float64Array(V.length / 12); for (let i = 0; i < o.length; i++) o[i] = lum(V[i * 12], V[i * 12 + 1], V[i * 12 + 2]); return o; }, capas_ = ['mediodia', 'sol_cielo', 'sol_luces', 'sol_rebote'], todas = [], una = [];
+  for (const k of prueba ? [prueba.capa] : capas_) {
+    pon(() => false); CAPA = k === 'mediodia' ? null : CAPAS[k] || { K: NEGRO, luces: 0 }; luces(F, k); const S = k === 'sol_rebote' ? soles : [null];
+    const mide = async f => { pon(f); let o = null; for (const s of S) { if (s) { F.hora.sol = s; F.hora.solc = [1, 1, 1, 1]; } const l = lumen(await volumen(F, ns, 0)); if (!o) o = l; else l.forEach((v, i) => { o[i] += v; }); } return o; };
+    const A = await mide(() => false), pierde = B => F.cuartos.map(q => { const l = []; for (let y = 0; y < AJ.NY; y++) for (let z = q.ext ? 0 : 1; z < q.nz - 1; z++) for (let x = q.ext ? 0 : 1; x < q.nx - 1; x++) { const i = q.of + (y * q.nz + z) * q.nx + x; if (A[i] > 1e-6) l.push(1 - B[i] / A[i]); } if (l.length < 8) return 0; l.sort((a, b) => a - b); const p = l[l.length >> 1]; return p < .025 ? 0 : +Math.min(1, p).toFixed(4); });
+    if (prueba) { const B = await mide(i => i === prueba.puerta), pr = X => F.cuartos.map(q => { let s = 0, n = q.nx * q.nz * AJ.NY; for (let i = q.of; i < q.of + n; i++) s += X[i]; return s / n; }), a = pr(A), b = pr(B), m = pierde(B); CAPA = null; return F.cuartos.map((q, i) => [q.n, a[i], b[i], m[i]]); }
+    todas.push(pierde(await mide(() => true))); const u = []; for (let d = 0; d < N; d++) u.push(pierde(await mide(i => i === d))); una.push(u); di('puertas', k, ((performance.now() - t0) / 1000).toFixed(0), 's');
+  }
+  CAPA = null; return manda('puertas.json', new TextEncoder().encode(JSON.stringify({ sello: E.sello, ids: PU.lista.map(p => p.id), capas: capas_, cuartos: E.cuartos.map(q => q.n), todas, una })));
+}
+export async function capas() {
+  const t = performance.now(), E = window.HORNO_E || (window.HORNO_E = await prepara()), cu = (RAPIDO.get('capa') || 'sol_rebote,sol_cielo,sol_luces').split(','); await guardaCasa(E); di('sello', E.sello);
+  for (const k of cu) { if (k === 'sol_rebote') await rebotes(E); else { CAPA = CAPAS[k]; await hornea(E, k); CAPA = null; } di(k, 'a los', ((performance.now() - t) / 1000).toFixed(0), 's'); }
+  di('HORNEADO en', ((performance.now() - t) / 1000).toFixed(0), 's'); window.HORNO_FIN = true;
+}
+export async function todo(horas) {
+  if (horas[0] === 'capas') return capas(); const t = performance.now(), E = window.HORNO_E || (window.HORNO_E = await prepara()); await guardaCasa(E); for (const h of horas) await hornea(E, h); di('HORNEADO en', ((performance.now() - t) / 1000).toFixed(0), 's'); window.HORNO_FIN = true; }
 export function abrir(ctx) {
-  C = ctx; T = ctx.THREE; window.HORNO = { AJ, CIELOS, FLUJO, prepara, hornea, todo, guardaCasa, log: () => LOG.join('\n'), C };
+  C = ctx; T = ctx.THREE; window.HORNO = { AJ, CIELOS, FLUJO, prepara, hornea, todo, puertas, guardaCasa, log: () => LOG.join('\n'), C };
   const d = document.createElement('pre'); d.id = 'hornoLog'; d.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:9999;background:#111d;color:#fff;font:12px/1.5 monospace;padding:12px;margin:0;max-width:70vw;white-space:pre-wrap'; document.body.appendChild(d);
   C.renderer.setAnimationLoop(null);   // la GPU es toda del horno
   di('horno listo'); if (RAPIDO.get('horno') === 'auto') todo((RAPIDO.get('horas') || Object.keys(C.LOOKS).join()).split(',')).catch(e => { di('ERROR', e.message); console.error(e); });

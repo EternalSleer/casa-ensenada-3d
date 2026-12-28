@@ -10,7 +10,7 @@
      lv      planta en la que está la cámara, si no es la de la estación · pa: desde aquí se ve el interior de la planta alta
      directo se llega caminando desde la toma anterior en lugar de con un fundido
 
-   ESTACIONES son las 18 paradas del scroll: la primera toma es la vista completa y el recorrido lento; la segunda, el lado opuesto.
+   ESTACIONES son las 16 paradas del scroll: la primera toma es la vista completa y el recorrido lento; la segunda, el lado opuesto.
    SUELTAS es la vista de cada cuarto que no está en el scroll: se abre desde el índice «Espacios» o desde la maqueta. */
 
 export const ESTACIONES = [
@@ -57,15 +57,9 @@ export const ESTACIONES = [
   { id: 'recamara3', z: 20, lv: 1, tomas: [
     { a: { e: [12.1, 1.6, 4.4], t: [8.4, 0.65, 1.2], f: 80 }, b: { e: [11.6, 1.6, 4.42], t: [8.4, 0.65, 1.2], f: 80 } },
     { a: { e: [7.95, 1.6, 4.3], t: [10.9, 0.75, 1.7], f: 78 }, b: { e: [8.2, 1.6, 4.35], t: [10.9, 0.75, 1.7], f: 78 } }] },
-  { id: 'asador', z: 35, lv: 2, n: 'Asador, bar y comedor', area: '27.29', plafon: 'pérgola y cielo abierto', frase: 'Piedra, sombra de pérgola y una mesa para cuatro al aire libre.', tomas: [
-    { a: { e: [5.1, 1.6, 13.5], t: [3.4, 1.0, 7.2], f: 68 }, b: { e: [3.9, 1.6, 13.6], t: [3.6, 1.0, 7.2], f: 68 } },
-    { a: { e: [4.5, 1.6, 2.4], t: [3.5, .9, 8.0], f: 72 }, b: { e: [4.1, 1.6, 2.4], t: [3.5, .9, 8.0], f: 72 }, corte: ['y', 3.74] }] },
-  { id: 'jacuzzi', z: 38, lv: 2, tomas: [
-    { a: { e: [11.5, 1.7, 9.5], t: [9.8, .6, 5.0], f: 72 }, b: { e: [10.5, 1.7, 9.7], t: [9.8, .6, 5.0], f: 72 }, corte: ['y', 7.95] },
-    { a: { e: [6.9, 1.75, 4.5], t: [11.0, .5, 5.4], f: 70 }, b: { e: [6.9, 1.75, 5.1], t: [11.0, .5, 5.0], f: 70 }, corte: ['x', 7.5] }] },
-  { id: 'salaext', z: 39, lv: 2, tomas: [
-    { a: { e: [5.5, 1.6, 12.1], t: [3.1, .7, 16.3], f: 68 }, b: { e: [4.3, 1.6, 11.9], t: [3.2, .7, 16.3], f: 68 } },
-    { a: { e: [5.7, 1.6, 15.5], t: [2.5, .7, 16.6], f: 68 }, b: { e: [5.6, 1.6, 15.9], t: [2.5, .7, 16.6], f: 68 } }] },
+  { id: 'azotea', z: 30, lv: 2, tomas: [
+    { a: { e: [3.0, 2.4, 18.0], t: [8.2, .1, 10.2], f: 74 }, b: { e: [2.4, 2.4, 16.6], t: [8.2, .1, 10.2], f: 74 } },
+    { a: { e: [11.6, 2.2, 5.2], t: [5.6, .1, 12.0], f: 74 }, b: { e: [10.9, 2.2, 5.0], t: [5.6, .1, 12.0], f: 74 } }] },
   { id: 'noche', z: null, lv: 0, noche: true, tomas: [
     { a: { e: [11.3, 1.9, 32.4], t: [6.4, 3.5, 18.8], f: 58 }, b: { e: [10.2, 1.8, 32.2], t: [6.4, 3.5, 18.8], f: 58 } },
     { a: { e: [3.4, 1.6, 27.0], t: [6.8, 2.9, 19.4], f: 68 }, b: { e: [3.8, 1.6, 26.8], t: [6.8, 2.9, 19.4], f: 68 } }] }
@@ -89,14 +83,7 @@ export const SUELTAS = {
   26: { a: { e: [10.75, 1.6, 8.0], t: [11.9, 0.85, 5.6], f: 82 }, b: { e: [10.95, 1.6, 7.95], t: [11.8, 0.85, 5.6], f: 82 } },
   27: { a: { e: [8.25, 1.6, 10.9], t: [7.8, 0.9, 5.5], f: 80 }, b: { e: [8.2, 1.6, 10.0], t: [7.85, 0.9, 5.4], f: 80 } },
   28: { a: { e: [9.0, 1.55, 15.9], t: [10.6, 1.0, 11.9], f: 68 }, b: { e: [9.3, 1.55, 15.9], t: [10.6, 1.0, 11.9], f: 68 } },
-  29: { a: { e: [8.2, 1.55, 1.6], t: [10.6, 1.0, 5.2], f: 74 }, b: { e: [8.6, 1.55, 1.5], t: [10.6, 1.0, 5.2], f: 74 } },
-  30: { a: { e: [6.7, 1.5, 6.9], t: [7.5, 1.1, 11.6], f: 70 }, b: { e: [7.6, 1.5, 6.9], t: [7.4, 1.1, 11.6], f: 70 }, corte: ['y', 8.5] },
-  31: { a: { e: [10.8, 1.5, 15.4], t: [10.45, 1.05, 12.1], f: 72 }, b: { e: [10.1, 1.5, 15.4], t: [10.45, 1.05, 12.1], f: 72 }, corte: ['y', 13.72] },
-  32: { a: { e: [4.4, 1.5, 14.2], t: [7.1, 1.1, 14.25], f: 46 }, b: { e: [4.6, 1.5, 14.3], t: [7.1, 1.1, 14.25], f: 46 }, corte: ['x', 6.05] },
-  33: { a: { e: [9.7, 1.5, 17.9], t: [10.9, 1.0, 14.6], f: 72 }, b: { e: [10.6, 1.5, 17.9], t: [10.8, 1.0, 14.6], f: 72 }, corte: ['y', 16.3] },
-  34: { a: { e: [10.8, 1.5, 15.75], t: [7.9, 1.1, 15.7], f: 38 }, b: { e: [10.8, 1.5, 15.85], t: [7.9, 1.1, 15.7], f: 38 }, corte: ['x', 8.92] },
-  36: { a: { e: [5.1, 1.55, 8.1], t: [2.2, .9, 5.4], f: 68 }, b: { e: [4.4, 1.55, 8.6], t: [2.2, .9, 5.4], f: 68 } },
-  37: { a: { e: [2.5, 1.55, 7.3], t: [6.0, .95, 4.7], f: 68 }, b: { e: [3.3, 1.55, 7.9], t: [6.0, .95, 4.7], f: 68 } }
+  29: { a: { e: [8.2, 1.55, 1.6], t: [10.6, 1.0, 5.2], f: 74 }, b: { e: [8.6, 1.55, 1.5], t: [10.6, 1.0, 5.2], f: 74 } }
 };
 
 /* Maquetas: la planta en 3/4, sin techo, girando despacio. az: hacia dónde queda la cámara (grados: 90 = calle, 180 = poniente) · el: altura · r: distancia */
@@ -107,7 +94,7 @@ export const MAQUETAS = [
 ];
 
 /* A qué estación pertenece cada espacio (para volver de «Caminar libre» al lugar correcto) */
-const CERCA = { 0: 'fachada', 1: 'fachada', 2: 'fachada', 3: 'llegada', 5: 'estudio', 6: 'fachada', 7: 'estudio', 8: 'estudio', 9: 'escalera', 12: 'sala', 14: 'cocina', 15: 'cocina', 17: 'salatv', 21: 'recamara3', 23: 'recamara1', 26: 'recamara3', 27: 'salatv', 28: 'recamara1', 29: 'recamara3', 30: 'asador', 31: 'asador', 32: 'asador', 33: 'salaext', 34: 'salaext', 36: 'asador', 37: 'asador' };
+const CERCA = { 0: 'fachada', 1: 'fachada', 2: 'fachada', 3: 'llegada', 5: 'estudio', 6: 'fachada', 7: 'estudio', 8: 'estudio', 9: 'escalera', 12: 'sala', 14: 'cocina', 15: 'cocina', 17: 'salatv', 21: 'recamara3', 23: 'recamara1', 26: 'recamara3', 27: 'salatv', 28: 'recamara1', 29: 'recamara3' };
 
 /* ---------- del guion a la línea de tiempo ---------- */
 const FUND = .36, FUND2 = .24;   // fundido entre espacios y entre las dos tomas de un mismo espacio
@@ -147,7 +134,7 @@ export function crearGuion(NIV) {
   pon({ tipo: 'portada', ext: true, lv: 0 }, 2);
   const f0 = toma(ESTACIONES[0].tomas[0], { lv: 0 });
   pon({ tipo: 'vuelo', ext: true, lv: 0, pts: [{ w: 1 }, { e: [13.2, 11.2, 37.5], t: [6.2, 3.2, 15.5], f: 54 }, { ...f0.A }], ptm: [{ w: 1 }, { e: [13.2, 11.2, 37.5], t: [6.2, 3.2, 15.5], f: 58 }, { ...f0.Am }] }, 1.5);
-  const antesDe = { llegada: 0, salatv: 1, asador: 2 };   // la maqueta de cada planta va justo antes de su primera estación
+  const antesDe = { llegada: 0, salatv: 1, azotea: 2 };   // la maqueta de cada planta va justo antes de su primera estación
   ESTACIONES.forEach((E, est) => {
     const l = antesDe[E.id];
     if (l !== undefined) { const M = MAQUETAS[l]; pon({ tipo: 'maqueta', lv: l, M, techo: NIV[l] + M.techo, fund: FUND, perf: perfil(0, .8, .5) }, FUND + MAQ); }

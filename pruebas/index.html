@@ -101,7 +101,7 @@ html.libre .ruler{opacity:0}html.libre body{cursor:grab;user-select:none;-webkit
 html.libre #mini{opacity:1;visibility:visible}
 #mini div{position:relative}#mini canvas{display:block;width:100%;height:auto;mix-blend-mode:multiply}
 #mini span{display:block;font:500 8px/1 "Geist Mono",monospace;letter-spacing:.16em;color:var(--ink);padding:2px 2px 5px}
-#vista{display:flex;flex-direction:column;gap:3px;margin-top:6px}#vista button{pointer-events:auto;font:500 9px/1 "Geist Mono",monospace;letter-spacing:.08em;color:var(--ink);background:none;border:1px solid var(--ink);border-radius:3px;min-height:30px;padding:0 4px;cursor:pointer}#vista button[aria-pressed=true]{background:var(--ink);color:#fff}
+#vista,#ptas{display:flex;flex-direction:column;gap:3px;margin-top:6px}#ptas #bPta{background:#f0500f;border-color:#f0500f;color:#fff}#ptas button[hidden]{display:none}#ptas::before{content:"PUERTAS";font:500 8px/1 "Geist Mono",monospace;letter-spacing:.16em;color:var(--ink);padding:2px}#vista button,#ptas button{pointer-events:auto;font:500 9px/1 "Geist Mono",monospace;letter-spacing:.08em;color:var(--ink);background:none;border:1px solid var(--ink);border-radius:3px;min-height:30px;padding:0 4px;cursor:pointer}#vista button[aria-pressed=true]{background:var(--ink);color:#fff}
 #miniP{position:absolute;width:0;height:0}
 #miniP::before{content:"";position:absolute;left:-13px;top:-22px;width:26px;height:22px;background:linear-gradient(0deg,rgba(240,80,15,.55),rgba(240,80,15,0));clip-path:polygon(50% 100%,0 0,100% 0)}
 #miniP::after{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#f0500f;box-shadow:0 0 0 1.5px #fff}
@@ -186,22 +186,22 @@ html.desk #endpage h2{color:#efebe2}html.desk #endpage p,html.desk #endpage .et 
   <svg viewBox="0 0 220 220" style="left:27vw;top:4vh;width:min(17vw,230px);transform:rotate(11deg);opacity:.9"><path d="M4 4 L216 216 L4 216 Z" fill="rgba(198,214,214,.18)" stroke="rgba(230,240,240,.55)" stroke-width="2"/><path d="M44 96 L124 176 L44 176 Z" fill="none" stroke="rgba(230,240,240,.4)" stroke-width="1.5"/><g stroke="rgba(230,240,240,.6)"><line x1="8" y1="216" x2="8" y2="204"/><line x1="18" y1="216" x2="18" y2="210"/><line x1="28" y1="216" x2="28" y2="210"/><line x1="38" y1="216" x2="38" y2="210"/><line x1="48" y1="216" x2="48" y2="210"/><line x1="58" y1="216" x2="58" y2="204"/><line x1="68" y1="216" x2="68" y2="210"/><line x1="78" y1="216" x2="78" y2="210"/><line x1="88" y1="216" x2="88" y2="210"/><line x1="98" y1="216" x2="98" y2="210"/><line x1="108" y1="216" x2="108" y2="204"/><line x1="118" y1="216" x2="118" y2="210"/><line x1="128" y1="216" x2="128" y2="210"/><line x1="138" y1="216" x2="138" y2="210"/><line x1="148" y1="216" x2="148" y2="210"/><line x1="158" y1="216" x2="158" y2="204"/><line x1="168" y1="216" x2="168" y2="210"/><line x1="178" y1="216" x2="178" y2="210"/><line x1="188" y1="216" x2="188" y2="210"/><line x1="198" y1="216" x2="198" y2="210"/></g></svg>
 </div>
 <div id="sheet"><canvas id="c"></canvas><span id="roll"></span></div>
-<div class="brand">CASA ENSENADA<small>Planta baja, alta y terraza</small><nav id="version" aria-label="Versión de la casa"><a href="../">ORIGINAL</a><a class="pru" href="./" aria-current="page">PRUEBAS</a></nav><button type="button" id="calidad" hidden></button></div>
+<div class="brand">CASA ENSENADA<small>Planta baja y planta alta</small><nav id="version" aria-label="Versión de la casa"><a href="../">ORIGINAL</a><a class="pru" href="./" aria-current="page">PRUEBAS</a></nav><button type="button" id="calidad" hidden></button></div>
 <div class="prog"><i id="bar"></i></div>
 <div class="hint" id="hint">DESLIZA PARA ENTRAR ↓</div>
 <div id="top"><a id="obraTop" href="../obra.html">VER LA OBRA →</a><div id="tod" role="group" aria-label="Hora del día"><button type="button" data-tod="manana">MAÑANA</button><button type="button" data-tod="mediodia">MEDIODÍA</button><button type="button" data-tod="dorada">DORADA</button><button type="button" data-tod="noche">NOCHE</button></div><button class="pill" id="restart" type="button" aria-label="Reiniciar el recorrido">↺<span> REINICIAR</span></button></div>
-<div id="dock"><button type="button" id="bSolo" aria-pressed="false">▶ <span>RECORRIDO SOLO</span></button><button type="button" id="bLibre" aria-pressed="false"><span>CAMINAR LIBRE</span></button><button type="button" id="bIndice" aria-expanded="false" aria-controls="indice">ESPACIOS</button></div>
+<div id="dock"><button type="button" id="bSolo" aria-pressed="false">▶ <span>RECORRIDO SOLO</span></button><button type="button" id="bLibre" aria-pressed="false"><span>CAMINAR LIBRE</span></button><button type="button" id="bIndice" aria-expanded="false" aria-controls="indice">ESPACIOS</button><button type="button" id="bSol" aria-pressed="false" aria-label="Estudio solar">SOL</button></div>
 <div id="rotulos"><svg aria-hidden="true"><g id="rotulosL"></g></svg></div>
 <aside id="indice" aria-label="Espacios de la casa"><header><span>ESPACIOS</span><button type="button" id="indiceX" aria-label="Cerrar">×</button></header><div id="indiceL"></div></aside>
-<div id="mini"><span id="miniT" aria-hidden="true"></span><div aria-hidden="true"><canvas id="miniC"></canvas><i id="miniP"></i></div><nav id="vista" aria-label="Vista al caminar"><button type="button" data-v="amplia">AMPLIA</button><button type="button" data-v="real">REAL</button><button type="button" data-v="tercera">3ª PERSONA</button></nav></div>
+<div id="mini"><span id="miniT" aria-hidden="true"></span><div aria-hidden="true"><canvas id="miniC"></canvas><i id="miniP"></i></div><nav id="vista" aria-label="Vista al caminar"><button type="button" data-v="amplia">AMPLIA</button><button type="button" data-v="real">REAL</button><button type="button" data-v="tercera">3ª PERSONA</button></nav><nav id="ptas" aria-label="Puertas"><button type="button" id="bPta" hidden></button><button type="button" class="bPtas">CERRAR TODAS</button></nav></div>
 <div class="ruler" id="ruler"><b id="rmark"></b></div>
-<nav class="navb" id="navb" aria-label="Plantas"><button type="button" data-l="0"><b>PLANTA BAJA</b></button> · <button type="button" data-l="1">PLANTA ALTA</button> · <button type="button" data-l="2">TERRAZA</button></nav>
+<nav class="navb" id="navb" aria-label="Plantas"><button type="button" data-l="0"><b>PLANTA BAJA</b></button> · <button type="button" data-l="1">PLANTA ALTA</button> · <button type="button" data-l="2">AZOTEA</button></nav>
 <div class="count" id="count"><button type="button" id="zPrev" aria-label="Espacio anterior">‹</button><span id="countT"></span><button type="button" id="zNext" aria-label="Espacio siguiente">›</button></div>
 <div class="card" id="card"><small id="cardK"></small><h2 id="cardT"></h2><p><span id="cardS"></span><button id="cardBtn" type="button">ABRIR FICHA +</button></p><em id="cardL"></em></div>
-<section id="hero"><div class="k">CASA ENSENADA · ENSENADA, B.C. · 2026</div><h1>Toda casa empieza como un <em>plano.</em></h1><p>Casa de tres niveles en un terreno de 12.49 × 19.93 m. Desliza y entra caminando al dibujo.</p></section>
+<section id="hero"><div class="k">CASA ENSENADA · ENSENADA, B.C. · 2026</div><h1>Toda casa empieza como un <em>plano.</em></h1><p>Casa de dos niveles en un terreno de 12.49 × 19.93 m. Desliza y entra caminando al dibujo.</p></section>
 <div id="tblock"><div><span>PROYECTO</span>CASA ENSENADA</div><div><span>LÁMINA</span>ARQ-01 · PLANTA BAJA</div><div><span>ESCALA</span>1 : 100</div><div><span>NIVELES</span>N.P.T. 0.00 · 2.80 · 5.60</div></div>
 <aside id="ficha" aria-live="polite"><header><span id="fichaK"></span><button id="fichaX" type="button" aria-label="Cerrar">×</button></header><h3 id="fichaT"></h3><dl id="fichaD"></dl><p id="fichaP"></p></aside>
-<div id="endpage"><div class="pg"><div class="mini"><canvas id="endplan"></canvas><canvas id="endplan2"></canvas><canvas id="endplan3"></canvas></div><div class="et"><small>FIN DEL RECORRIDO · TRES NIVELES</small><h2>Y todo empezó como un <em>plano.</em></h2><p>40 espacios recorridos en planta baja, planta alta y terraza. Siguiente lámina: la azotea.</p><button id="endBtn" type="button">↺ VOLVER A EMPEZAR</button><a id="obraLink" href="../obra.html">VER CÓMO SE CONSTRUYE →</a></div><div class="sh"></div></div></div>
+<div id="endpage"><div class="pg"><div class="mini"><canvas id="endplan"></canvas><canvas id="endplan2"></canvas><canvas id="endplan3"></canvas></div><div class="et"><small>FIN DEL RECORRIDO · DOS NIVELES</small><h2>Y todo empezó como un <em>plano.</em></h2><p>30 espacios en planta baja y planta alta, y una azotea libre para lo que siga.</p><button id="endBtn" type="button">↺ VOLVER A EMPEZAR</button><a id="obraLink" href="../obra.html">VER CÓMO SE CONSTRUYE →</a></div><div class="sh"></div></div></div>
 
 <div id="scroll"></div>
 <div id="err"></div>
@@ -224,8 +224,8 @@ import { crearKit } from './muebles/kit.js';
 import { crearAutos } from './muebles/autos.js';
 import { amueblarPB } from './muebles/pb.js';
 import { amueblarPA } from './muebles/pa.js';
-import { amueblarTerraza } from './muebles/terraza.js';
 import { crearGuion, MAQUETAS } from './recorrido/guion.js';
+import { crearPuertas } from './recorrido/puertas.js';
 import { crearPersona, ESTATURA } from './recorrido/persona.js';
 
 window.addEventListener('error', e => { document.getElementById('err').textContent = 'Error: ' + e.message; });
@@ -280,6 +280,12 @@ if (MOBILE) THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadow
       vec2 tx = 1.0 / shadowMapSize, uv = shadowCoord.xy * shadowMapSize - 0.5, f = fract(uv); uv = (floor(uv) + 0.5) * tx; float z = shadowCoord.z;
       shadow = mix(mix(texture2DCompare(shadowMap, uv, z), texture2DCompare(shadowMap, uv + vec2(tx.x, 0.0), z), f.x), mix(texture2DCompare(shadowMap, uv + vec2(0.0, tx.y), z), texture2DCompare(shadowMap, uv + tx, z), f.x), f.y);
     #elif defined( SHADOWMAP_TYPE_PCF_SOFT )`);   // versión ligera: 4 lecturas de sombra por pixel en vez de 17
+// sombra del estudio solar (radius > 3): orilla suave y redonda, como la penumbra real del sol; con la de siempre, el sol entre las hojas salía en cuadritos
+else THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fragment.replace(/#elif defined\( SHADOWMAP_TYPE_PCF_SOFT \)([\s\S]*?)#elif defined\( SHADOWMAP_TYPE_VSM \)/, (t, suave) => `#elif defined( SHADOWMAP_TYPE_PCF_SOFT )
+      if (shadowRadius > 3.0) { vec2 tx = 1.0 / shadowMapSize, uv = shadowCoord.xy * shadowMapSize - 0.5, f = fract(uv); uv = floor(uv) + 0.5; float s = 0.0, sw = 0.0;
+        for (int j = -2; j <= 3; j++) for (int i = -2; i <= 3; i++) { vec2 q = vec2(float(i), float(j)), d = q - f; float w = 1.0 - dot(d, d) / 7.5; if (w > 0.0) { w *= w; sw += w; s += w * texture2DCompare(shadowMap, (uv + q) * tx, shadowCoord.z); } }
+        shadow = s / sw; } else {${suave}}
+    #elif defined( SHADOWMAP_TYPE_VSM )`);
 renderer.shadowMap.autoUpdate = false;   // se pide en apply() solo cuando cambia algo que proyecta sombra
 /* Tono: la escena se revela con AgX (conserva el color de lo muy iluminado: maderas y blancos no se van al naranja) con un poco más de contraste y
    saturación; el dibujo sigue con la curva de siempre, para que el papel y la tinta no cambien. TONO.uTonoK pasa de una a otra (0 papel, 1 foto) */
@@ -336,6 +342,7 @@ const mkLook = L => { const o = {}; LOOK_KEYS.forEach(k => { o[k] = L[k]; }); LO
 // horas con la luz calculada al día. Mientras se diseña solo se calcula el mediodía; para regresar las otras: hornearlas y agregarlas aquí
 const HORAS = ['mediodia'];
 let lookName = HORAS.includes('dorada') ? 'dorada' : HORAS[0];
+let SOLAR = null;   // estudio solar (sol/vista.js): se carga al tocar SOL. Encendido, el sol es el de esa fecha y hora
 let RECORTE = null;   // versión ligera: dibuja solo los muebles a la vista (ligera/ligera.js)
 let LZ = null, LZ_A = null;   // luz calculada; la hora de la que viene el fundido
 try { const v = localStorage.getItem('ce-luz'); if (HORAS.includes(v)) lookName = v; } catch (e) {}
@@ -649,8 +656,8 @@ function uvM(g) {
    SECO son los cuartos de cada nivel (rect del plano) y MOJADO lo que se descuenta (baños con azulejo, cubo de la escalera, frentes de cocina) */
 const SECO = { 0: [[1.43, 4.25, 9.03, 10.92], [9.03, 2.55, 12.49, 9.5], [9.03, 0, 12.49, 2.55], [5.79, 10.92, 9.03, 13.86], [1.43, 10.92, 5.79, 15.71], [7.56, 8.26, 9.03, 11.82]],
   2.8: [[1.43, 8.26, 9.1, 11.8], [7.56, 0, 12.49, 5.23], [7.56, 5.23, 8.8, 8.26], [9.1, 8.23, 12.49, 9.5], [1.43, 11.8, 5.79, 15.6], [5.79, 11.8, 12.49, 19.93]],
-  5.6: [[5.79, 8.26, 9.03, 13.86], [9.03, 11.75, 11.91, 13.86], [7.56, 13.86, 12.49, 16.62]] };
-const MOJADO = { 0: [], 2.8: [], 5.6: [[5.79, 13.46, 7.56, 15.06]] };
+  5.6: [] };
+const MOJADO = { 0: [], 2.8: [], 5.6: [] };
 const seco = (y, x, z) => (SECO[y] || []).some(r => x > r[0] && x < r[2] && z > r[1] && z < r[3]) && !(MOJADO[y] || []).some(r => x > r[0] && x < r[2] && z > r[1] && z < r[3]);
 const remGeo = new THREE.BoxGeometry(1, 1, 1);
 const remBox = (grp, m, x0, x1, y0, y1, z0, z1) => { const g = remGeo.clone(); g.scale(x1 - x0, y1 - y0, z1 - z0); g.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); const me = new THREE.Mesh(uvM(g), m); me.receiveShadow = true; me.userData.noEdge = true; grp.add(me); return me; };
@@ -742,8 +749,14 @@ function door(grp, x0, x1, hd, t, type, swing, ang = 0, eje = [0, 0]) {
   const w = x1 - x0, main = type === 'main' || type === 'mainI', hr = type === 'main' || type === 'doorR', lib = hr ? -1 : 1, piv = new THREE.Group(); piv.position.set((hr ? x1 : x0) + eje[0], 0, eje[1]);
   const wood = main || type === 'ext';
   const leaf = new THREE.Mesh(new THREE.BoxGeometry(w - .02, hd - .01, main ? .06 : .045), wood ? mat.woodClad : mat.doorW);
-  leaf.geometry.translate(hr ? -w / 2 : w / 2, hd / 2, 0); leaf.castShadow = leaf.receiveShadow = true; piv.add(leaf);
-  leaf.userData.leaf = { w, hr, main };
+  leaf.geometry.translate(hr ? -w / 2 : w / 2, hd / 2, 0);
+  if (eje[2]) {   // hoja de vidrio con marco delgado (cocina al patio)
+    const W = w - .02, Hh = hd - .01, c = (hr ? -1 : 1) * w / 2, q = (a, b, x, y) => new THREE.BoxGeometry(a, b, .045).translate(c + x, y, 0);
+    leaf.geometry = mergeGeometries([q(.08, Hh, -W / 2 + .04, hd / 2), q(.08, Hh, W / 2 - .04, hd / 2), q(W - .16, .08, 0, .045), q(W - .16, .08, 0, hd - .045)]); leaf.material = mat.frame;
+    const v = new THREE.Mesh(new THREE.BoxGeometry(W - .16, Hh - .16, .01), glassMat); v.position.set(c, hd / 2, 0); piv.add(v);
+  }
+  leaf.castShadow = leaf.receiveShadow = true; piv.add(leaf);
+  leaf.userData.leaf = { w, hr, main, ang, eje };
   if (main) {   // cerradura inteligente y jaladera
     const lock = new THREE.Mesh(new THREE.BoxGeometry(.06, .16, .1), mat.dark); lock.position.set(lib * (w - .12), 1.05, 0); piv.add(lock);
     const pull = new THREE.Mesh(new THREE.BoxGeometry(.03, 1.2, .14), mat.frame); pull.position.set(lib * (w - .1), 1.05, 0); piv.add(pull);
@@ -775,15 +788,15 @@ const H1 = 2.55, F1 = 2.80, H2 = 2.55, F2 = 5.60, F3 = 8.20, LOSA = .25;
 const EXT = .2, PB = { h: H1 };
 // envolvente
 wall([1.43, 3.65], [1.43, 8.26], { h: F2 - LOSA, t: EXT });
-wall([1.43, 8.26], [1.43, 17.31], { h: H1, t: EXT, open: [[.69, 1.59, 'window', .9, 2.2], [3.32, 5.23, 'window', .9, 2.2]] });   // puerta comedor-jardín, ventana oficina
+wall([1.43, 8.26], [1.43, 17.31], { h: H1, t: EXT, open: [[.69, 1.59, 'window', .9, 2.2], [3.32, 5.23, 'window', .9, 2.2], [7.79, 8.685, 'window', 1.7, 2.2, , , , [-1, 9]]] });   // comedor, estudio y, alta, la regadera del baño del estudio
 // fachada de la sala al jardín: el ventanal llega solo hasta la altura libre de planta baja (H1) y arriba, en la doble altura, es muro con cuatro ventanas chicas de .90 × .90 (de 3.60 a 4.50 m) centradas en los cuatro claros de la carpintería de abajo
 wall([1.43, 4.25], [7.56, 4.25], { h: H1, t: EXT, cap: false, open: [[0.07, 6.06, 'glass', 0]] });                              // ventanal de planta baja
 wall([1.43, 3.65], [7.56, 3.65], { h: F2 - LOSA - H1, base: H1, t: EXT, open: [.82, 2.31, 3.81, 5.31].map(c => [c - .45, c + .45, 'window', 1.05, 1.95]) });   // muro con ventanas chicas
-wall([7.56, 4.25], [9.03, 4.25], { h: H1, t: EXT });   // muro liso: aquí hubo un vidrio fijo que parecía puerta
+wall([7.56, 4.25], [9.03, 4.25], { h: H1, t: EXT, open: [[.2, 1.27, 'window', 1.55, 2.2]] });   // ventana alta y horizontal de la cocina: nunca hasta el piso (aquí hubo un vidrio fijo que parecía puerta)
 // el ventanal de planta baja se remete .60 para alargar el patio; el muro alto se queda en su eje sobre esta losa, que por fuera es alero y por dentro repisa
 box(6.23, LOSA, .7, 4.445, 4.0, H1, mat.wall, scene);
 wall([9.03, 0], [9.03, 2.63], { h: H1, t: EXT, open: [[0.15, 1.0, 'ext', 0, 2.2, -1, 1.45]] });                                  // puerta jardín-lavado
-wall([9.03, 4.25], [9.03, 2.63], { h: H1, t: EXT, open: [[0.67, 1.59, 'ext', 0, 2.2, 1, Math.PI / 2, [.09, -.13]]] });   // puerta cocina-jardín: abre al jardín, bisagra en y 3.58, y la hoja abierta descansa junto al muro ciego (herraje de proyección: el eje sale del muro)
+wall([9.03, 4.25], [9.03, 2.63], { h: H1, t: EXT, open: [[0.67, 1.59, 'ext', 0, 2.2, 1, Math.PI / 2, [.09, -.13, 1]]] });   // puerta cocina-jardín: abre al jardín, bisagra en y 3.58, y la hoja abierta descansa junto al muro ciego (herraje de proyección: el eje sale del muro)
 wall([9.03, 0], [12.49, 0], { h: H1, t: EXT });
 wall([12.49, 0], [12.49, 13.86], { h: H1, t: EXT });
 wall([12.49, 13.86], [12.49, 19.93], { h: H1, t: EXT, m: mat.fence });
@@ -803,7 +816,7 @@ wall([9.03, 9.5], [12.49, 9.5], { ...PB, t: .12 });   // cubo de la escalera
   wall([10.85, 9.5], [10.85, 8.75], AL); wall([11.7, 7.9], [12.49, 7.9], AL);
   wall([10.85, 8.75], [11.7, 7.9], { ...AL, open: [[.226, .976, 'doorR', 0, 2.2, 1, -2.3]] });
   [[10.85, 8.75], [11.7, 7.9]].forEach(([x, y]) => cyl(.05, H1, x, y, 0, mat.wall, scene, 20)); }
-wall([9.03, 11.82], [12.49, 11.82], PB);
+wall([9.03, 11.82], [12.49, 11.82], { ...PB, open: [[.35, 1.35, 'window', 1.9, 2.35]] });   // vidrio alto: el medio baño toma luz del cubo de la escalera, que tiene tragaluz
 wall([9.03, 11.82], [9.03, 13.86], { ...PB, open: [[0.03, 0.86, 'door', 0, 2.2, -1, 1.45]] });
 wall([10.82, 11.82], [10.82, 13.86], PB);
 // bardas de colindancia
@@ -839,8 +852,8 @@ wall([7.56, 8.11], [7.56, 8.26], { ...UP, t: .15 });
 wall([7.56, 0], [12.49, 0], UP); wall([12.49, 0], [12.49, 19.93], UP);
 wall([12.49, 19.93], [5.79, 19.93], { ...UP, m: mat.plasterW, open: [[.3, 6.55, 'glass', .06, 2.35]] });   // frente de cristal
 wall([5.79, 19.93], [5.79, 18.21], { ...UP, m: mat.plasterW, open: [[.15, 1.45, 'glass', .06, 2.35]] });
-wall([5.79, 18.21], [1.43, 18.21], { ...UP, open: [[1.4, 4.14, 'window', 1.0, 2.2]] });
-wall([1.43, 18.21], [1.43, 8.26], { ...UP, open: [[4.2, 6.2, 'window', .9, 2.2], [7.3, 9.1, 'window', 1.1, 2.2]] });
+wall([5.79, 18.21], [1.43, 18.21], { ...UP, open: [[1.4, 4.14, 'window', 1.0, 2.2]] });   // ventana del baño máster
+wall([1.43, 18.21], [1.43, 8.26], { ...UP, });   // colindancia: en planta alta no se abren ventanas a los costados
 wall([1.43, 8.26], [7.56, 8.26], { ...UP, h: 1.0, t: .04, open: [[0, 6.13, 'glass', 0, 1.0]] });   // barandal al vacío
 
 /* ---------- planta alta: muros interiores, puertas, pisos y escalera a la terraza (ARQ-02) ---------- */
@@ -856,86 +869,34 @@ wall([7.56, 5.23], [12.49, 5.23], { ...PAI, open: [[.18, 1.08, 'door', 0, 2.2, 1
 wall([8.80, 5.23], [8.80, 8.23], { ...PAI, open: [[1.97, 2.77, 'doorR', 0, 2.2, 1, -1.45]] });
 wall([10.50, 5.23], [10.50, 8.23], { ...PAI, open: [[1.97, 2.77, 'doorR', 0, 2.2, 1, -1.45]] });
 wall([8.80, 8.23], [12.49, 8.23], PAI);
-wall([9.1, 9.5], [12.49, 9.5], PAI);   // cubo de la escalera; entre los dos muros queda el rincón de lectura
+wall([9.1, 9.5], [12.49, 9.5], { ...PAI, h: 1.0 });   // murete entre la escalera y el rincón de lectura: los dos comparten el tragaluz
+box(3.33, .03, .16, 10.76, 9.5, F1 + 1.0, mat.frame, paIn);
+wall([9.1, 10.66], [9.1, 11.74], { ...PAI, h: 1.0, t: .04, open: [[0, 1.08, 'glass', 0, 1.0]] });   // barandal: la escalera termina en esta planta
 {
   const pf = (pts, m) => floor(pts, m, F1 + .006, paIn);
   pf([[1.43, 8.26], [12.49, 8.26], [12.49, 9.56], [9.1, 9.56], [9.1, 11.8], [1.43, 11.8]], mat.tile); pf(rect(7.56, 0, 12.49, 8.26), mat.tile); pf(rect(1.43, 11.8, 5.79, 18.21), mat.tile); pf(rect(5.79, 11.8, 12.49, 19.93), mat.tile);
-  // escalera a la terraza: mismo trazo en U, una planta más arriba
-  escalera(F1, F2 - F1, paIn);
-  box(.17, .06, .99, 9.185, 11.22, F1 - .056, mat.dark, paIn);   // umbral de acero entre el canto de la losa y el primer peldaño
 }
 
 await LDstep('build', 0.15, 'LEVANTANDO PLANTA ALTA');
-/* ---------- losa N.P.T. 5.60: terraza (ARQ-03) y azotea N.P.T. 8.20 ---------- */
-// huecos: escalera y vaso del jacuzzi (la losa peraltada lo recibe sin bajar el plafón de la recámara 3)
-const JAC = rect(8.12, 4.34, 9.62, 5.81);
+/* ---------- losa N.P.T. 5.60: azotea libre con tragaluces ----------
+   Sin tercer nivel (pedido del usuario): aquí irán después paneles solares, tinaco e instalaciones. Los tragaluces se quedan pegados a lo que
+   alumbran para dejar libre la losa. [x0, y0, x1, y1] del hueco; todos con vidrio doble de control solar, y abren los de baños y recámara */
+const TRAGALUZ = { escalera: [9.7, 9.15, 12.0, 10.55], recamara2: [2.25, 12.75, 3.75, 13.65], salaTV: [4.2, 8.75, 5.3, 9.55], vestidor: [6.72, 12.5, 7.12, 15.1], banoCompartido: [9.25, 6.2, 9.95, 7.2], regadera: [11.1, 6.6, 11.8, 7.3], recamara3: [8.5, .5, 10.1, 1.3] };
+const HUECOS = Object.values(TRAGALUZ);
 slab([[1.33, 3.55], [7.485, 3.55], [7.485, -0.10], [12.59, -0.10], [12.59, 20.69], [4.79, 20.69], [4.79, 18.31], [1.33, 18.31]],
-  [rect(9.1, 9.56, 12.39, 11.72), JAC, DUCTO, rect(8.5, .5, 10.1, 1.3)], F2 - LOSA, LOSA, mat.wall, up2);
-box(1.5, .05, 1.47, 8.87, 5.075, F2 - LOSA, mat.wall, up2);   // fondo del vaso del jacuzzi, a paño del plafón de la recámara 3
-const up3 = new THREE.Group(); up2.add(up3);   // losa de azotea: se oculta cuando la cámara pasa por encima
-const perg = new THREE.Group(); up2.add(perg);  // vigas y listones de la pérgola: fuera de la lámina 03 (su sombra pintaría el piso)
-const HT = F3 - LOSA - F2;                     // 2.35 m libres bajo la azotea
-// pretiles: barandal de vidrio al jardín, al poniente y a la calle; muros de privacidad junto al jacuzzi
-const PAR = { base: F2, h: 1.0, t: .15, parent: up2, cap: false }, RAIL = { ...PAR, t: .04 };
-wall([1.43, 3.65], [8.68, 3.65], { ...RAIL, open: [[0, 7.25, 'glass', 0, 1.0]] });
-wall([8.68, 3.65], [12.49, 3.65], { ...PAR, h: 1.2 });
-wall([12.49, 3.65], [12.49, 8.26], { ...PAR, h: 1.2 });
-wall([1.43, 3.65], [1.43, 14.6], { ...RAIL, open: [[0, 10.95, 'glass', 0, 1.0]] });
-wall([1.43, 14.6], [1.43, 18.21], PAR);
-wall([1.43, 18.21], [4.79, 18.21], PAR);
-wall([4.79, 18.21], [4.79, 20.69], { ...RAIL, open: [[0, 2.48, 'glass', 0, 1.0]] });
-wall([4.79, 20.69], [12.49, 20.69], { ...RAIL, open: [[0, 7.7, 'glass', 0, 1.0]] });
-wall([12.49, 16.62], [12.49, 20.69], PAR);
-wall([7.56, 0], [12.49, 0], { ...PAR, h: .45 });
-wall([7.56, 0], [7.56, 3.65], { ...PAR, h: .45 });
-wall([12.49, 0], [12.49, 3.65], { ...PAR, h: .45 });
-// volumen bajo la azotea: vestíbulo, lavandería, baño, oficina y archivo
-const VOL = { base: F2, h: HT, t: EXT, parent: up2, cap: false };
-wall([5.79, 8.26], [12.49, 8.26], VOL);
-wall([12.49, 8.26], [12.49, 16.62], VOL);
-wall([12.49, 16.62], [7.56, 16.62], { ...VOL, open: [[0.16, 2.29, 'glass', 0, 2.1]] });   // cancel corredizo de la oficina a la terraza del frente
-wall([7.56, 16.62], [7.56, 15.06], VOL);
-wall([7.56, 15.06], [5.79, 15.06], { ...VOL, open: [[1.37, 1.68, 'window', 1.6, 2.2]] });   // ventila del baño
-wall([5.79, 15.06], [5.79, 8.26], { ...VOL, open: [[3.98, 5.3, 'open', 0, 2.1], [5.3, 6.71, 'glass', 0, 2.1]] });     // cancel corredizo del vestíbulo a la terraza poniente
-const TI = { base: F2, h: HT, t: .12, parent: up2, cap: false };
-wall([9.03, 9.5], [12.49, 9.5], TI);
-wall([9.03, 10.6], [9.03, 13.86], { ...TI, open: [[2.07, 2.95, 'doorR', 0, 2.1, 1, -1.45]] });   // cubo de la escalera; lavandería
-wall([9.03, 11.75], [12.49, 11.75], TI);
-wall([11.91, 11.81], [11.91, 13.80], TI);                                                       // muro del ducto (eje F')
-wall([7.56, 13.86], [12.49, 13.86], { ...TI, open: [[0.13, 0.99, 'door', 0, 2.1, 1, -1.45]] });   // oficina, desde el vestíbulo
-wall([5.79, 13.46], [7.56, 13.46], { ...TI, open: [[0.08, 0.85, 'door', 0, 2.1, 1, -1.45]] });  // baño
-wall([7.56, 13.46], [7.56, 15.06], TI);
-wall([7.56, 15.06], [9.07, 15.06], TI);                                                       // archivo
-wall([9.07, 15.06], [9.07, 16.62], { ...TI, open: [[0.58, 1.22, 'doorR', 0, 2.1, 1, 1.45]] });
-slab([[5.69, 8.16], [12.59, 8.16], [12.59, 16.72], [7.46, 16.72], [7.46, 15.16], [5.69, 15.16]], [DUCTO], F3 - LOSA, LOSA, mat.wall, up3);
-// azotea (ARQ-04): pretil de block de 15 y 50 cm con su dala en todo el contorno, y murete del ducto (la rejilla va más abajo, con la cubierta)
-const PRE = { base: F3, h: .5, t: .15, parent: up3, cap: false };
-wall([5.79, 8.26], [12.49, 8.26], PRE);
-wall([12.49, 8.26], [12.49, 16.62], PRE);
-wall([12.49, 16.62], [7.56, 16.62], PRE);
-wall([7.56, 16.62], [7.56, 15.06], PRE);
-wall([7.56, 15.06], [5.79, 15.06], PRE);
-wall([5.79, 15.06], [5.79, 8.26], PRE);
-{
-  const MU = { base: F3, h: .5, t: .08, parent: up3, cap: false };
-  wall([11.89, 11.86], [12.41, 11.86], MU); wall([11.89, 13.84], [12.41, 13.84], MU); wall([11.93, 11.90], [11.93, 13.80], MU);
-}
-// pérgola sobre asador y bar (ARQ-04): marco de 6.00 × 3.95, travesaño y dos divisiones, seis paneles de listones alternados (arriba V-H-V, abajo H-V-H); celosía hacia el jacuzzi
-{
-  const top = F2 + 2.55, X = [1.51, 3.6, 5.5, 7.51], Y = [3.79, 5.8, 7.73];
-  [[1.57, 3.85], [7.45, 3.85], [1.57, 7.67], [7.45, 7.67]].forEach(([x, y]) => box(.12, 2.414, .12, x, y, F2, mat.frame, up2));
-  // marco: .14 de peralte; travesaño y divisiones 6 mm más bajos para que ninguna cara comparta plano
-  for (const y of [Y[0] + .05, Y[2] - .05]) box(6.0, .14, .1, 4.51, y, top - .14, mat.frame, perg);
-  for (const x of [X[0] + .05, X[3] - .05]) box(.1, .134, 3.74, x, 5.76, top - .137, mat.frame, perg);
-  box(5.8, .128, .08, 4.51, Y[1], top - .134, mat.frame, perg);
-  for (const x of [X[1], X[2]]) box(.08, .122, 3.74, x, 5.76, top - .131, mat.frame, perg);
-  for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
-    const x0 = X[c] + (c ? .06 : .12), x1 = X[c + 1] - (c < 2 ? .06 : .12), y0 = Y[r] + (r ? .06 : .12), y1 = Y[r + 1] - (r ? .12 : .06);
-    if ((r + c) % 2 === 0) { const n = 9, p = (x1 - x0) / n; for (let i = 0; i < n; i++) box(.05, .09, y1 - y0, x0 + p * (i + .5), (y0 + y1) / 2, top - .11, mat.wood, perg); }
-    else { const n = 9, p = (y1 - y0) / n; for (let i = 0; i < n; i++) box(x1 - x0, .09, .05, (x0 + x1) / 2, y0 + p * (i + .5), top - .11, mat.wood, perg); }
-  }
-  for (let y = 3.98; y < 5.4; y += .1) box(.06, 2.41, .04, 7.34, y, F2, mat.wood, up2);
-}
+  [...HUECOS.map(q => rect(...q)), DUCTO], F2 - LOSA, LOSA, mat.wall, up2);
+const up3 = new THREE.Group(); up2.add(up3); const perg = new THREE.Group(); up2.add(perg);   // vacíos: aquí iban la azotea y la pérgola del tercer nivel
+const PAR = { base: F2, h: .5, t: .15, parent: up2, cap: false, m: mat.plasterW };   // pretil de 50 cm en todo el contorno
+[[[1.43, 3.65], [7.56, 3.65]], [[7.56, 3.65], [7.56, 0]], [[7.56, 0], [12.49, 0]], [[12.49, 0], [12.49, 20.63]], [[12.49, 20.63], [4.79, 20.63]], [[4.79, 20.63], [4.79, 18.21]], [[4.79, 18.21], [1.43, 18.21]], [[1.43, 18.21], [1.43, 3.65]]].forEach(([a, b]) => wall(a, b, PAR));
+{ const MU = { base: F2, h: .5, t: .08, parent: up2, cap: false };   // murete del ducto
+  wall([11.89, 11.86], [12.41, 11.86], MU); wall([11.89, 13.84], [12.41, 13.84], MU); wall([11.93, 11.90], [11.93, 13.80], MU); }
+// tragaluz: brocal de 30 cm con marco negro y vidrio encima
+HUECOS.forEach(([x0, y0, x1, y1]) => { const xm = (x0 + x1) / 2, ym = (y0 + y1) / 2, w = x1 - x0, d = y1 - y0, g = .1;
+  for (const y of [y0 - g / 2, y1 + g / 2]) { box(w + 2 * g, .28, g, xm, y, F2 - .02, mat.wall, up2); box(w + 2 * g + .02, .05, g + .02, xm, y, F2 + .26, mat.frame, up2); }
+  for (const x of [x0 - g / 2, x1 + g / 2]) { box(g, .28, d, x, ym, F2 - .02, mat.wall, up2); box(g + .02, .05, d - .02, x, ym, F2 + .26, mat.frame, up2); }
+  const v = new THREE.Mesh(new THREE.BoxGeometry(w - .01, .02, d - .01), glassMat), p = P(xm, ym); v.position.set(p.x, F2 + .285, p.z); up2.add(v); });
+// escotilla de mantenimiento con escalera plegable, sobre la llegada
+box(.9, .3, .9, 7.7, 11.1, F2, mat.wall, up2); box(.96, .05, .96, 7.7, 11.1, F2 + .3, mat.frame, up2);
 
 /* ---------- esquinas: los muros terminan en los ejes, así que en cada esquina saliente faltaba el cuadro exterior (medio espesor × medio espesor) ---------- */
 {
@@ -949,10 +910,7 @@ wall([5.79, 15.06], [5.79, 8.26], PRE);
   esq(UP, [7.56, 0, -1, -1, .075, .1], [12.49, 0, 1, -1], [1.43, 18.21, -1, 1]);
   esq({ ...UP, m: mat.plasterW }, [12.49, 19.93, 1, 1], [5.79, 19.93, -1, 1]);
   esq(PAI, [8.80, 8.23, -1, 1], [8.05, 16.70, 1, 1], [11.94, 16.20, -1, 1]);
-  esq(VOL, [5.79, 8.26, -1, -1], [12.49, 8.26, 1, -1], [12.49, 16.62, 1, 1], [7.56, 16.62, -1, 1], [5.79, 15.06, -1, 1]);
-  esq(TI, [7.56, 13.46, 1, -1], [9.07, 15.06, 1, -1]);
-  esq(PRE, [5.79, 8.26, -1, -1], [12.49, 8.26, 1, -1], [12.49, 16.62, 1, 1], [7.56, 16.62, -1, 1], [5.79, 15.06, -1, 1], [7.56, 15.06, 1, -1]);
-  esq({ ...PAR, h: .45 }, [7.56, 0, -1, -1], [12.49, 0, 1, -1]); esq(PAR, [1.43, 18.21, -1, 1]);
+  esq(PAR, [7.56, 0, -1, -1], [12.49, 0, 1, -1], [1.43, 3.65, -1, -1], [1.43, 18.21, -1, 1], [12.49, 20.63, 1, 1], [4.79, 20.63, -1, 1]);
 }
 
 /* ---------- cubiertas (ARQ-04): impermeabilizante con pendiente y chaflán al pie de los pretiles, traslapes, coladeras y rejilla del ducto ---------- */
@@ -986,17 +944,11 @@ wall([5.79, 15.06], [5.79, 8.26], PRE);
     }
     for (const [x, y] of drains) cyl(.085, .014, x, y, H(x, y) + .004, mat.steel, parent, 20);
   };
-  cubierta([[5.865, 12.415, 8.335, 14.985], [7.635, 12.415, 14.985, 16.545]], [[11.89, 12.415, 11.82, 13.88]], [[12.15, 8.6], [6.1, 14.6], [12.15, 16.3]], F3, .01,
-    [[[5.865, 8.335], [12.415, 8.335], 0, 1], [[12.415, 8.335], [12.415, 11.82], -1, 0], [[11.89, 11.82], [11.89, 13.88], -1, 0], [[11.89, 11.82], [12.415, 11.82], 0, -1], [[11.89, 13.88], [12.415, 13.88], 0, 1],
-      [[12.415, 13.88], [12.415, 16.545], -1, 0], [[7.635, 16.545], [12.415, 16.545], 0, -1], [[7.635, 14.985], [7.635, 16.545], 1, 0], [[5.865, 14.985], [7.635, 14.985], 0, -1], [[5.865, 8.335], [5.865, 14.985], 1, 0]], up3);
-  // cubierta baja sobre el baño y el vestidor de la recámara 3
-  { for (const [w, d, x, y] of [[1.8, .1, 9.3, .45], [1.8, .1, 9.3, 1.35], [.1, .8, 8.45, .9], [.1, .8, 10.15, .9]]) box(w, .16, d, x, y, F2, mat.frame, up2); const v = new THREE.Mesh(new THREE.BoxGeometry(1.62, .02, .82), glassMat), p = P(9.3, .9); v.position.set(p.x, F2 + .15, p.z); up2.add(v); }
-  cubierta([[7.635, 12.415, .075, 3.575]], [[8.4, 10.2, .4, 1.4]], [[12.1, .4]], F2, .005,
-    [[[7.635, .075], [12.415, .075], 0, 1], [[12.415, .075], [12.415, 3.575], -1, 0], [[7.635, .075], [7.635, 3.575], 1, 0], [[8.68, 3.575], [12.415, 3.575], 0, -1]], up2);
-  // coladeras de la terraza y rejilla del ducto
-  [[1.8, 4.0], [1.8, 17.8], [12.1, 4.0], [11.9, 20.3]].forEach(([x, y]) => cyl(.075, .008, x, y, F2 + .008, mat.steel, up2, 20));
-  for (let y = 11.92; y < 13.8; y += .12) box(.5, .018, .035, 12.15, y + .0175, F3 + .502, mat.steel, up3);
-  for (const x of [11.965, 12.345]) box(.03, .01, 1.92, x, 12.86, F3 + .522, mat.steel, up3);
+  cubierta([[1.505, 12.415, 3.725, 18.135], [7.635, 12.415, .075, 3.725], [4.865, 12.415, 18.135, 20.555]],
+    [...HUECOS.map(([a, b, c, d]) => [a - .1, c + .1, b - .1, d + .1]), [11.89, 12.415, 11.82, 13.88]], [[1.8, 4.0], [1.8, 17.8], [12.1, 4.4], [12.1, .4], [11.9, 20.2]], F2, .01,
+    [[[1.505, 3.725], [7.635, 3.725], 0, 1], [[7.635, .075], [7.635, 3.725], 1, 0], [[7.635, .075], [12.415, .075], 0, 1], [[12.415, .075], [12.415, 11.82], -1, 0], [[12.415, 13.88], [12.415, 20.555], -1, 0], [[4.865, 20.555], [12.415, 20.555], 0, -1], [[4.865, 18.135], [4.865, 20.555], 1, 0], [[1.505, 18.135], [4.865, 18.135], 0, -1], [[1.505, 3.725], [1.505, 18.135], 1, 0]], up2);
+  for (let y = 11.92; y < 13.8; y += .12) box(.5, .018, .035, 12.15, y + .0175, F2 + .502, mat.steel, up2);   // rejilla del ducto
+  for (const x of [11.965, 12.345]) box(.03, .01, 1.92, x, 12.86, F2 + .522, mat.steel, up2);
 }
 
 await LDstep('build', 0.19, 'LEVANTANDO TERRAZA');
@@ -1022,7 +974,7 @@ const fachT = new THREE.Group(); up2.add(fachT);
   // persiana de la basura, del lado de la calle, y nicho del medidor de CFE
   [[1.14, 2.22, 1.35, 2]].forEach(([a, b, h, n]) => { const u = (b - a) / n; for (let k = 0; k < n; k++) { const x = a + u * (k + .5); [-1, 1].forEach(s => box(.035, h - .1, .05, x + s * (u / 2 - .022), 19.99, .09, mat.frame, fachPB)); [.09, h - .045].forEach(z => box(u - .08, .035, .05, x, 19.99, z, mat.frame, fachPB)); for (let z = .14; z < h - .07; z += .068) box(u - .078, .05, .02, x, 19.99, z, mat.fluted, fachPB); } });
   box(.30, .46, .02, .62, 20.035, 1.42, mat.frame, fachPB); box(.24, .40, .07, .62, 20.07, 1.45, mat.conc, fachPB);
-  { const v = cyl(.075, .07, .62, 20.13, 1.67, mat.glassG, fachPB, 28); v.rotation.x = Math.PI / 2; const c = cyl(.066, .02, .62, 20.112, 1.70, mat.plasterW, fachPB, 28); c.rotation.x = Math.PI / 2; box(.07, .02, .004, .62, 20.124, 1.72, mat.dark, fachPB); }
+  { const v = cyl(.075, .07, .62, 20.13, 1.67, mat.glassG, fachPB, 28); v.rotation.x = Math.PI / 2; v.material = new THREE.MeshBasicMaterial({ visible: false }); const c = cyl(.066, .02, .62, 20.112, 1.70, mat.plasterW, fachPB, 28); c.rotation.x = Math.PI / 2; box(.07, .02, .004, .62, 20.124, 1.72, mat.dark, fachPB); }
   box(4.34, .02, .87, 3.51, 17.87, 2.53, mat.woodSoffit, fachPB);   // la planta alta vuela 90 cm sobre el patio frontal: plafón de madera
   [2.0, 3.5, 5.0].forEach(x => box(.07, .008, .07, x, 17.9, 2.522, mat.led, fachPB));
 
@@ -1045,7 +997,7 @@ const fachT = new THREE.Group(); up2.add(fachT);
   // ---- planta alta (fachPA)
   box(.32, 2.80, D, 1.49, YF, 2.55, mat.plasterW, fachPA);          // 1.33–1.65
   box(.40, 2.80, D, 4.59, YF, 2.55, mat.plasterW, fachPA);          // 4.39–4.79
-  box(2.74, 1.25, D, 3.02, YF, 2.55, mat.plasterW, fachPA);         // bajo la ventana del vestidor 2
+  box(2.74, 1.25, D, 3.02, YF, 2.55, mat.plasterW, fachPA);         // bajo la ventana del baño máster
   box(2.74, .35, D, 3.02, YF, 5.00, mat.plasterW, fachPA);
   box(.90, 2.77, D, 5.24, YF, 2.55, mat.grayPanel, fachPA);
   box(.07, 2.80, .004, 1.49, 18.352, 2.55, mat.frame, fachPA); box(.035, 2.80, .01, 1.49, 18.355, 2.55, mat.led, fachPA);
@@ -1058,20 +1010,10 @@ const fachT = new THREE.Group(); up2.add(fachT);
   box(2.73, .03, .44, 11.225, 20.26, 5.32, mat.woodSoffit, fachPA); //   x 9.86–12.59, y 20.04–20.48
   [[5.25, 20.2], [6.45, 20.2], [7.65, 20.2], [8.85, 20.2], [10.35, 20.26], [11.55, 20.26], [5.25, 18.9]]
     .forEach(([x, y]) => box(.07, .008, .07, x, y, 5.312, mat.led, fachPA));   // spots empotrados
-  // ---- terraza (fachT)
-  box(3.46, 1.25, D, 3.06, YF, 5.35, mat.plasterW, fachT);          // canto de losa y pretil
-  box(3.46, .60, .215, 3.06, 18.2425, 6.60, mat.plasterW, fachT);   // pretil alto hasta 7.20
-  box(.07, 1.55, .004, 1.49, 18.352, 5.35, mat.frame, fachT); box(.035, 1.55, .01, 1.49, 18.355, 5.35, mat.led, fachT);
+  // ---- pretil de la azotea (fachT)
+  box(3.46, .75, D, 3.06, YF, 5.35, mat.plasterW, fachT);
+  box(.07, .75, .004, 1.49, 18.352, 5.35, mat.frame, fachT); box(.035, .75, .01, 1.49, 18.355, 5.35, mat.led, fachT);
   box(7.82, .32, .22, 8.69, 20.60, 5.28, mat.plasterW, fachT);      // faldón del volado (x 4.78–12.60), delgado para que se vea el plafón de madera
-  box(7.70, .04, .06, 8.64, 20.69, 6.60, mat.frame, fachT);         // tapa del barandal de vidrio
-  box(2.74, 2.60, D, 8.83, 16.74, 5.60, mat.grayPanel, fachT);      // volumen gris: x 7.46–10.20
-  box(.26, 2.60, D, 12.46, 16.74, 5.60, mat.grayPanel, fachT);      //   x 12.33–12.59
-  box(2.13, .50, D, 11.265, 16.74, 7.70, mat.grayPanel, fachT);     //   sobre el cancel
-  box(.19, 2.60, D, 5.785, 15.18, 5.60, mat.grayPanel, fachT);      //   frente remetido x 5.69–7.46, alrededor de la ventila
-  box(1.27, 2.60, D, 6.825, 15.18, 5.60, mat.grayPanel, fachT);
-  box(.31, 1.60, D, 6.035, 15.18, 5.60, mat.grayPanel, fachT);
-  box(.31, .40, D, 6.035, 15.18, 7.80, mat.grayPanel, fachT);
-  box(D, 2.60, 1.50, 7.44, 15.95, 5.60, mat.grayPanel, fachT);      //   costado x 7.46
 }
 
 /* ---------- puerta del acceso ---------- */
@@ -1084,8 +1026,8 @@ riseGrp.add(pedGate);
 box(.08, .16, .02, 3.66, 20.04, 1.50, mat.dark); cyl(.018, .008, 3.66, 20.055, 1.55, mat.ledBlue, riseGrp, 12).rotation.x = Math.PI / 2;   // videoportero junto a la puerta
 // portón eléctrico de la cochera, de lado a lado (6.48): puerta seccional de cuatro paneles al ras que suben por un riel, doblan bajo el techo y se guardan acostados. k 0 = cerrado, 1 = abierto. Se queda siempre cerrado (pedido del usuario)
 const porton = new THREE.Group(), PORTON = { k: 0, n: 4, h: .525 }; { const p = P(9.14, 19.80); porton.position.set(p.x, 0, p.z); }
-{ const W = 6.48, h = PORTON.h, grafito = M({ color: 0x2b2d30, roughness: .5, metalness: .35 });   // grafito liso, sin vidrio (elegido por el usuario)
-  for (let i = 0; i < PORTON.n; i++) { const s = new THREE.Group(); [[mat.frame, _gb(W, h, .02, 0, h / 2, -.03)], [grafito, _gb(W, h - .016, .04, 0, h / 2, 0)]].forEach(([m, g]) => { const q = new THREE.Mesh(g, m); q.castShadow = q.receiveShadow = true; s.add(q); }); porton.add(s); } }   // el alma oscura es lo que se ve en las juntas
+{ const W = 6.48, h = PORTON.h, grafito = M({ color: 0x43464b, roughness: .55, metalness: 0 }), adentro = M({ color: 0xd6d5d1, roughness: .6, metalness: 0 });   // grafito liso, sin vidrio (elegido por el usuario). Claridad de una pintura gris grafito de verdad (refleja 6 %): con 2.5 % y metálico, en sombra salía negro
+  for (let i = 0; i < PORTON.n; i++) { const s = new THREE.Group(); [[mat.frame, _gb(W, h, .012, 0, h / 2, -.026)], [grafito, _gb(W, h - .016, .04, 0, h / 2, 0)], [adentro, _gb(W, h - .008, .008, 0, h / 2, -.036)]].forEach(([m, g]) => { const q = new THREE.Mesh(g, m); q.castShadow = q.receiveShadow = true; s.add(q); }); porton.add(s); } }   // el alma oscura es lo que se ve en las juntas; por dentro, lámina gris clara como en las puertas de verdad (negra, media cochera se veía como un hoyo)
 const abrePorton = k => { PORTON.k = k; const R = .3, Y = 2.12, L = R * Math.PI / 2, riel = d => d < Y ? [d, 0] : d < Y + L ? [Y + R * Math.sin((d - Y) / R), -R * (1 - Math.cos((d - Y) / R))] : [Y + R, -R - (d - Y - L)];
   porton.children.forEach((s, i) => { const d = i * PORTON.h + k * 2.12, a = riel(d), b = riel(d + PORTON.h); s.position.set(0, a[0] + .004, a[1]); s.rotation.x = Math.atan2(b[1] - a[1], b[0] - a[0]); }); }; abrePorton(0);
 riseGrp.add(porton);
@@ -2621,8 +2563,8 @@ K.nivel(0, null); amueblarPB(K);
 hojas.forEach(o => {
   const { w: dw, hr, main } = o.userData.leaf; if (main) return; if (o.material === mat.woodClad) o.material = KM('roble');   // las puertas al jardín, en el roble de la casa; la principal es fachada
   const x = hr ? -dw + .08 : dw - .08;
-  [1, -1].forEach(s => { const r = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, .012, 14), mat.black); r.rotation.x = PI / 2; r.position.set(x, 1.02, s * .03); o.parent.add(r);
-    const l = new THREE.Mesh(new THREE.BoxGeometry(.13, .016, .016), mat.black); l.position.set(x + (hr ? .055 : -.055), 1.02, s * .045); o.parent.add(l); });
+  [1, -1].forEach(s => { const r = new THREE.Mesh(new THREE.CylinderGeometry(.021, .025, .06, 14), mat.black); r.rotation.x = PI / 2; r.position.set(x, 1.02, s * .048); o.parent.add(r);
+    const l = new THREE.Mesh(new THREE.BoxGeometry(.13, .016, .016), mat.black); l.position.set(x + (hr ? .055 : -.055), 1.02, s * .078); o.parent.add(l); });
 }); }
 
 await LDstep('build', 0.46, 'AMUEBLANDO');
@@ -2703,8 +2645,6 @@ GY = F1; GP = paFurn;
   [rect(8.8, 5.23, 12.49, 8.23), rect(1.43, 15.6, 5.79, 18.21)].forEach(r => fl(r, KM('caliza')));   // baños
 
   const gPas = room();
-  // escalera a la terraza: el mismo barandal un piso más arriba
-  kBarandal(F2 - F1);
 
   // ===== MUEBLES VIEJOS PA: inicio =====
   // ===== MUEBLES VIEJOS PA: fin =====
@@ -2719,21 +2659,6 @@ _sd = -2098222884;
 
 /* ================== TERRAZA: PISOS Y MOBILIARIO (ARQ-03) ================== */
 const tFurn = new THREE.Group(); up2.add(tFurn);
-GY = F2; GP = tFurn;
-{
-  // pisos: losa de piedra clara, deck de madera clara alrededor del jacuzzi, roble adentro y caliza en el baño (los muebles, en muebles/terraza.js)
-  const tf = (pts, m) => floor(pts, m, F2 + .006, up2);
-  tf([[1.43, 3.65], [7.4, 3.65], [7.4, 8.26], [5.79, 8.26], [5.79, 15.06], [7.56, 15.06], [7.56, 16.62], [12.49, 16.62], [12.49, 20.69], [4.79, 20.69], [4.79, 18.21], [1.43, 18.21]], mat.paver);
-  { const sh = new THREE.Shape(rect(7.4, 3.65, 12.49, 8.26).map(v2)); sh.holes.push(new THREE.Path(JAC.map(v2)));
-    const g = new THREE.ShapeGeometry(sh); g.rotateX(-PI / 2); const me = new THREE.Mesh(g, mat.deck); me.position.y = F2 + .006; me.receiveShadow = true; up2.add(me); }
-  [rect(5.79, 8.26, 9.03, 13.46), rect(9.03, 8.26, 9.1, 10.6), rect(9.1, 8.26, 12.49, 9.5), rect(7.56, 13.46, 9.03, 13.86), rect(9.03, 11.75, 11.91, 13.86), rect(7.56, 13.86, 12.49, 15.06), rect(9.07, 15.06, 12.49, 16.62), rect(7.56, 15.06, 9.07, 16.62)].forEach(r => tf(r, mat.tile));
-  tf(rect(5.79, 13.46, 7.56, 15.06), KM('caliza'));
-}
-K.nivel(F2, tFurn); amueblarTerraza(K);
-GY = 0; GP = null;
-await LDstep('build', .57, 'AMUEBLANDO');
-bake(tFurn, F2 + MAQUETAS[2].techo);
-
 texStoneWall.repeat.set(1.5, 2.1);
 // pantalla domótica, videoportero, arbotantes y luces lineales de cochera
 box(.015, .26, .17, 5.905, 13.3, 1.3, mat.screen);
@@ -2831,15 +2756,15 @@ const backdrop = new THREE.Group(); scene.add(backdrop); backdrop.visible = fals
 // cielo en código: degradado del horizonte (el mismo aire que se come los cerros) al cenit, resplandor del sol y pocas estrellas de noche. Sin foto ni nubes
 const CIELO = { sol: new THREE.Color(0xffd9a8), oro: new THREE.Color(0xffa552), luna: new THREE.Color(0x4a5a8c) };
 const skyDome = new THREE.Mesh(new THREE.SphereGeometry(900, 48, 32), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, transparent: true, fog: false,
-  uniforms: { uSun: { value: new THREE.Vector3(0, 1, 0) }, uZen: { value: new THREE.Color() }, uGlow: { value: new THREE.Color() }, uNight: { value: 0 }, uOp: { value: 0 }, ...AIRE },
+  uniforms: { uSun: { value: new THREE.Vector3(0, 1, 0) }, uZen: { value: new THREE.Color() }, uGlow: { value: new THREE.Color() }, uNight: { value: 0 }, uOp: { value: 0 }, uEst: { value: 1 }, ...AIRE },
   vertexShader: 'varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); gl_Position.z = gl_Position.w * .9999995; }',   // siempre detrás del último cerro
-  fragmentShader: AIRE_GLSL + `uniform vec3 uSun, uZen, uGlow; uniform float uNight, uOp; varying vec3 vD;
+  fragmentShader: AIRE_GLSL + `uniform vec3 uSun, uZen, uGlow; uniform float uNight, uOp, uEst; varying vec3 vD;
     float h13(vec3 p) { p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
     void main(){ vec3 d = normalize(vD); float h = d.y, s = max(dot(d, uSun), 0.);
       vec3 c = mix(mix(aireEn(d), uAirL, smoothstep(.03, .42, h) * uNight), uZen, pow(smoothstep(-.005, .75, h), .62));
       c += uGlow * (pow(s, 6.) * .20 + pow(s, 48.) * .35 + smoothstep(.9999, .99996, s) * 6. * (1. - uNight)) * smoothstep(-.1, .12, h);
       if (uNight > .4) { vec3 g = d * 120., id = floor(g); float r = h13(id + 400.);
-        if (r > .972) c += vec3(.80, .88, 1.) * smoothstep(.24, .05, length(fract(g) - .5)) * smoothstep(.4, 1., uNight) * smoothstep(.10, .42, h) * (.10 + 14. * (r - .972)); }
+        if (r > .972) c += uEst * vec3(.80, .88, 1.) * smoothstep(.24, .05, length(fract(g) - .5)) * smoothstep(.4, 1., uNight) * smoothstep(.10, .42, h) * (.10 + 14. * (r - .972)); }
       gl_FragColor = vec4(c * uAf, uOp);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
@@ -2949,7 +2874,7 @@ pline([[-1.6, 0], [-1.6, 19.93]], solid); label('19.93', null, -2.05, 9.97, 1.4,
 ].forEach(([a, b, x, y, w]) => label(a, b ? (b.includes('m²') ? b : b + ' m²') + '  ' + ({"PATIO":"9.03 × 4.25","CTO. LAVADO":"3.46 × 2.55","COCINA":"3.46 × 6.95","SALA":"5.97 × 4.01","ALACENA":"1.64 × 1.60","COMEDOR":"4.39 × 3.56","ESTUDIO":"4.39 × 4.79","BAÑO":"4.36 × 1.60","1/2 BAÑO":"1.79 × 2.04","HERR.":"1.67 × 2.04","COCHERA":"6.70 × 6.07"}[a] || '') : null, x, y, w || 2.4));
 label('01 — PLANTA BAJA', 'PLANO ARQUITECTÓNICO · ESC 1:100', 3.2, 21.6, 5.2);
 label('CALLE', null, 9.5, 23.8, 2.2);
-label('N ↑', 'NORTE', 14.45, -3.6, 1.3, 0, 90);
+label('N →', 'NORTE', 14.45, -3.6, 1.3, 0, 90);   // el norte cae hacia la cochera (azimut 350.5°); el jardín da al poniente. Ver sol/sitio.js
 // cadenas de cotas entre ejes, con marcas a 45° en cada eje
 {
   const tickM = new THREE.LineBasicMaterial({ color: 0x1d1d1f, transparent: true });
@@ -3052,9 +2977,12 @@ function mergeStatic(root, items, skip = []) {
     root.add(me);
   });
 }
+// las hojas de las puertas salen antes de unir: se abren y se cierran (recorrido/puertas.js)
+const HOJ0 = new THREE.Group(), HOJ1 = new THREE.Group(); scene.add(HOJ0); paIn.add(HOJ1);
+const PUERTAS = crearPuertas({ THREE, une: mergeStatic, CX, CZ, grupos: [{ raiz: HOJ0, de: walls.filter(w => w.parent === scene).map(w => w.grp) }, { raiz: HOJ1, de: [up1] }] });
 mergeStatic(scene, [...walls.filter(w => w.parent === scene).map(w => w.grp), ...scene.children.filter(c => c.isMesh && c !== skyDome), fachPB]);
 mergeStatic(riseGrp, riseGrp.children, [furn, pedGate, porton, flames]);
-mergeStatic(paIn, paIn.children, [paFurn]);
+mergeStatic(paIn, paIn.children, [paFurn, HOJ1]);
 mergeStatic(up1, up1.children, [paIn]);
 mergeStatic(up3, up3.children);
 mergeStatic(perg, perg.children);
@@ -3204,44 +3132,23 @@ const PA0 = ZONES.length;
 // cada suite se recorre completa: recámara y luego, caminando por sus puertas (via), vestidor, baño y salita; entre suites se salta por arriba.
 // una parada puede llevar via propia (cuarto elemento) para rodear camas y bancas en lugar de cruzarlas
 ZONES.push(
-  { name: 'Llegada', y0: F1, desc: 'La escalera llega a un pasillo abierto: a un lado la sala TV, enfrente la <em>galería junto a la doble altura</em> y, del lado de la calle, la puerta de la máster. Junto a la escalera, un <em>rincón de lectura</em> con librero y banca.', rects: [[6.6, 8.26, 9.21, 11.8], [9.21, 8.26, 12.49, 9.5]], c: [7.91, 10.03] },
-  { name: 'Sala TV · 17.50 m²', y0: F1, desc: 'Sofá en L asomado a la doble altura, tele en muro de roble, mesa redonda para tareas o juegos y una <em>ventana nueva al poniente</em>.', rects: [[1.43, 8.26, 6.6, 11.8]], c: [4.01, 10.03] },
-  { name: 'Recámara 2 · 15.50 m²', y0: F1, desc: 'Cama con cabecera de roble y luz, escritorio con repisas y clóset de 2.64 m. Usa el <em>baño compartido</em>.', rects: [[1.43, 11.8, 5.79, 15.6]], c: [3.61, 13.70] },
+  { name: 'Llegada', y0: F1, desc: 'La escalera llega a un pasillo abierto: a un lado la sala TV, enfrente la <em>galería junto a la doble altura</em> y, del lado de la calle, la puerta de la máster. Junto a la escalera, un <em>rincón de lectura</em> con librero y banca, bajo el mismo tragaluz grande que alumbra la escalera.', rects: [[6.6, 8.26, 9.21, 11.8], [9.21, 8.26, 12.49, 9.5]], c: [7.91, 10.03] },
+  { name: 'Sala TV · 17.50 m²', y0: F1, desc: 'Sofá en L asomado a la doble altura, tele en muro de roble y mesa redonda para tareas o juegos bajo un <em>tragaluz</em>.', rects: [[1.43, 8.26, 6.6, 11.8]], c: [4.01, 10.03] },
+  { name: 'Recámara 2 · 15.50 m²', y0: F1, desc: 'Cama con cabecera de roble, escritorio con repisas y clóset de 2.64 m, con un <em>tragaluz que abre</em> al centro. Usa el baño compartido.', rects: [[1.43, 11.8, 5.79, 15.6]], c: [3.61, 13.70] },
   { name: 'Recámara 3 · 24.10 m²', y0: F1, desc: 'La recámara del jardín: <em>ventana con asiento</em>, escritorio bajo un domo y cama queen con cabecera de lino.', rects: [[7.56, 0, 12.49, 3.9]], c: [10.03, 1.95] },
-  { name: 'Baño compartido · 9.80 m²', y0: F1, desc: 'El baño de las dos recámaras, en <em>dos zonas</em>: aquí el lavabo doble y las toallas; la regadera queda tras otra puerta.', rects: [[8.8, 5.23, 10.5, 8.23]], c: [9.65, 6.73] },
+  { name: 'Baño compartido · 9.80 m²', y0: F1, desc: 'El baño de las dos recámaras, en <em>dos zonas</em>: aquí el lavabo doble y las toallas, bajo un tragaluz; la regadera queda tras otra puerta.', rects: [[8.8, 5.23, 10.5, 8.23]], c: [9.65, 6.73] },
   { name: 'Dormitorio máster · 18.50 m²', y0: F1, desc: '<em>Muro de listones de nogal</em> de lado a lado, cabecera tapizada, plafón de madera con luz escondida y tele sobre travertino. Al fondo, la estancia y la calle.', rects: [[8.05, 13.0, 11.94, 16.7]], c: [10.00, 14.85] },
-  { name: 'Vestidor máster · 10.20 m²', y0: F1, desc: 'Dos clósets de 3.70 m frente a frente, con módulos abiertos con luz, y <em>espejo de cuerpo completo</em> al fondo. De aquí se pasa al baño.', rects: [[5.79, 11.8, 8.05, 16.7]], c: [6.92, 14.25] },
+  { name: 'Vestidor máster · 10.20 m²', y0: F1, desc: 'Dos clósets de 3.70 m frente a frente, un <em>tragaluz largo y angosto</em> sobre el paso y espejo de cuerpo completo al fondo. De aquí se pasa al baño.', rects: [[5.79, 11.8, 8.05, 16.7]], c: [6.92, 14.25] },
   { name: 'Baño máster · 10.30 m²', y0: F1, desc: '<em>Tina bajo la ventana</em>, regadera abierta de travertino, lavabo doble de 1.95 m e inodoro detrás de un medio muro.', rects: [[1.43, 15.6, 5.79, 18.21]], c: [3.61, 16.91] },
   { name: 'Estancia máster · 20.00 m²', y0: F1, desc: 'La sala privada de la máster: <em>chimenea lineal</em>, sofá, dos sillones de cuero y barra de café frente a 6.25 m de vidrio que da vuelta en la esquina.', rects: [[5.79, 16.7, 12.49, 19.93]], c: [9.14, 18.31] },
-  { name: 'Regadera compartida', y0: F1, desc: 'La segunda zona del baño compartido: regadera de travertino e inodoro, con su propia puerta.', rects: [[10.5, 5.23, 12.49, 8.23]], c: [11.50, 6.73] },
+  { name: 'Regadera compartida', y0: F1, desc: 'La segunda zona del baño compartido: regadera de travertino e inodoro, con su propia puerta y un <em>tragaluz que abre</em> para sacar el vapor.', rects: [[10.5, 5.23, 12.49, 8.23]], c: [11.50, 6.73] },
   { name: 'Galería · 3.30 m²', y0: F1, desc: 'Un paso de 1.10 m con <em>barandal de vidrio</em> sobre la doble altura; lleva a la recámara 3 y al baño compartido.', rects: [[7.56, 5.23, 8.8, 8.26]], c: [8.18, 6.75] },
   { name: 'Tocador', y0: F1, desc: 'A la entrada de la máster, una mesa de tocador con espejo de luz.', rects: [[8.05, 11.8, 11.94, 13.0]], c: [10.00, 12.40] },
   { name: 'Clóset de la recámara 3', y0: F1, desc: 'Clóset de 3.50 m de muro a muro, junto a la puerta.', rects: [[7.56, 3.9, 12.49, 5.23]], c: [10.03, 4.57] }
 );
-// terraza (ARQ-03): ojo a 7.20; primero el volumen bajo la azotea (a pie por sus puertas) y luego el exterior
+// azotea: un solo espacio, sin cuartos
 const T0 = ZONES.length;
-ZONES.push(
-  { name: 'Vestíbulo · 16.07 m²', y0: F2, plafon: '2.35 m', desc: 'La escalera en U llega a un vestíbulo con <em>cancel corredizo</em> a la terraza poniente; enfrente, una consola volada de roble y un solo cuadro. De aquí se entra a la lavandería, al baño y a la oficina.',
-    rects: [[5.79, 8.26, 9.03, 13.46], [7.56, 13.46, 9.03, 13.86], [9.03, 8.26, 9.1, 10.6]], c: [7.2, 10.8] },
-  { name: 'Lavandería · 5.23 m²', y0: F2, plafon: '2.35 m', desc: 'Tarja, lavadora y secadora en una sola línea bajo cubierta de caliza, con salpicadero de la misma piedra y gabinetes lisos con luz; el resto del cuarto queda libre.',
-    rects: [[9.03, 11.75, 12.49, 13.86]], c: [10.6, 12.8] },
-  { name: 'Baño · 2.37 m²', y0: F2, plafon: '2.35 m', desc: 'Medio baño junto al vestíbulo: muro de travertino, lavabo volado de la misma piedra, espejo liso con luz perimetral, inodoro suspendido y ventila alta.',
-    rects: [[5.79, 13.46, 7.56, 15.06]], c: [6.7, 14.25] },
-  { name: 'Oficina · 9.99 m²', y0: F2, plafon: '2.35 m', desc: 'Escritorio de roble con monitor, laptop y lámpara, dos sillones de visita, libros y plantas sobre el <em>mueble bajo corrido</em>; cancel corredizo a la terraza del frente y archivo a un lado.',
-    rects: [[7.56, 13.86, 12.49, 15.06], [9.07, 15.06, 12.49, 16.62]], c: [10.4, 14.75] },
-  { name: 'Archivo · 1.83 m²', y0: F2, plafon: '2.35 m', desc: 'Un armario liso de roble, de piso a techo y de muro a muro, para guardar todo a puerta cerrada.',
-    rects: [[7.56, 15.06, 9.07, 16.62]], c: [8.4, 15.85] },
-  { name: 'Comedor exterior · 9.75 m²', y0: F2, plafon: 'cielo abierto', desc: '<em>Mesa cuadrada de travertino</em> con cuatro sillas ligeras, frente al cancel del vestíbulo y a unos pasos del asador, con la vista abierta al poniente.',
-    rects: [[1.43, 7.73, 5.79, 12.6]], c: [3.2, 10.2] },
-  { name: 'Área de asador · 9.67 m²', y0: F2, plafon: 'pérgola de madera', desc: 'Barra monolítica de travertino a lo largo del barandal, con <em>parrilla, plancha y tarja al ras</em> y refrigerador integrado, bajo la pérgola de madera clara con luz lineal en las vigas.',
-    rects: [[1.43, 3.65, 4.9, 7.73, 8.4]], c: [3.0, 5.6] },
-  { name: 'Área de bar · 7.87 m²', y0: F2, plafon: 'pérgola de madera', desc: 'Barra alta de travertino con costados en cascada, gabinete de roble por detrás y tres bancos de lino; una celosía de madera clara la separa del jacuzzi.',
-    rects: [[4.9, 3.65, 7.4, 7.73, 8.4]], c: [5.9, 5.6] },
-  { name: 'Área de jacuzzi · 19.77 m²', y0: F2, yMin: F2 - .24, plafon: 'cielo abierto', desc: '<em>Jacuzzi en un solo bloque de travertino</em> con luz bajo el borde, escalón y jardinera de agaves en L de la misma piedra; dos camastros bajos sobre deck de madera clara, al resguardo del pretil.',
-    rects: [[7.4, 3.65, 12.49, 8.26], [7.4, -.2, 12.7, 3.65]], c: [9.9, 5.9] },
-  { name: 'Sala exterior · 17.96 m²', y0: F2, plafon: 'cielo abierto', desc: '<em>Sofá en L</em> de lino sobre una tarima baja de madera clara, dos sillones, mesa de travertino, un olivo y guirnaldas de focos de lado a lado; al frente, la terraza queda abierta hacia la calle.',
-    rects: [[1.43, 12.6, 5.79, 18.21], [4.79, 16.62, 12.49, 20.69], [5.79, 15.06, 7.56, 16.62]], c: [3.2, 16.0] }
-);
+ZONES.push({ name: 'Azotea', y0: F2, plafon: 'cielo abierto', desc: 'Losa libre con pretil de 50 cm. Por ahora solo tiene los <em>siete tragaluces</em> que alumbran la planta alta y la escotilla de mantenimiento; el resto queda para paneles solares, tinaco e instalaciones.', rects: [[1.43, 3.65, 12.49, 20.63], [7.56, 0, 12.49, 3.65]], c: [5.2, 15.2] });
 ZONES.forEach(z => { z.y0 = z.y0 ?? 0; });
 
 await LDstep('build', 0.94, 'MATERIALES');
@@ -3257,10 +3164,10 @@ const FACH = GUION.primera(0), NOCHE = GUION.primera(ESTS.length - 1), enP = u =
 const P0 = TRAMO.portada.p1, P_AER = enP(TRAMO.vuelo.u0 + .75), P_ST = FACH.p0, P_STH = enP(FACH.u0 + .95), P_IN = MAQ[0].p0, P_PUERTA = enP(GUION.T[FACH.i + 1].u0 + GUION.T[FACH.i + 1].fund);   // la lámina, el dron, la calle (ahí corre la ola de afuera), el fin de la fachada y cuándo se abre la puerta
 const P_PA = MAQ[1].p0, P_T = MAQ[2].p0, P_FIN = enP(NOCHE.u0 + NOCHE.fund), P_NOCHE = enP(NOCHE.u0 + NOCHE.fund + .9);   // desde dónde manda cada planta; anochece entre P_FIN y P_NOCHE
 const P_BACK = TRAMO.regreso.p1, P_ROLL0 = TRAMO.rollo.p0, P_ROLL1 = TRAMO.rollo.p1;
-const P_NIVEL = ['llegada', 'salatv', 'asador'].map(id => GUION.pEst(ESTS.findIndex(E => E.id === id)));   // el momento del recorrido que presta su visibilidad y su luz a «Caminar libre» y a las vistas sueltas de cada planta
+const P_NIVEL = ['llegada', 'salatv', 'azotea'].map(id => GUION.pEst(ESTS.findIndex(E => E.id === id)));   // el momento del recorrido que presta su visibilidad y su luz a «Caminar libre» y a las vistas sueltas de cada planta
 { const mete = (u, type, o = {}) => KEYS.push({ u, p: enP(u), type, ...o });
   GUION.T.forEach(t => {
-    if (t.tipo === 'toma') { const o = { z: t.z ?? (t.est ? 39 : 0), lv: t.lv, est: t.est, j: t.j }; mete(t.u0, 'eye', o); if (t === FACH) mete(P_STH * UU, 'calle'); mete(t.j ? t.u1 - .05 : t.u0 + t.fund + .35, 'hold', o); }
+    if (t.tipo === 'toma') { const o = { z: t.z ?? (t.est ? T0 : 0), lv: t.lv, est: t.est, j: t.j }; mete(t.u0, 'eye', o); if (t === FACH) mete(P_STH * UU, 'calle'); mete(t.j ? t.u1 - .05 : t.u0 + t.fund + .35, 'hold', o); }
     else if (t.tipo === 'maqueta') { mete(t.u0, 'maqueta', { lv: t.lv }); mete(t.u0 + t.fund + .15, 'ola', { lv: t.lv }); mete(t.u0 + t.fund + 1.2, 'real', { lv: t.lv }); }
     else mete(t.u0, t.tipo);
   }); mete(UU, 'fin'); }
@@ -3293,7 +3200,7 @@ label('02 — PLANTA ALTA', 'PLANO ARQUITECTÓNICO · ESC 1:100', 3.2, 21.0, 5.2
 plan2.children.forEach(m => { m.position.y = F1 + .06; }); plan2.visible = false;
 // lámina 03: rótulos de la terraza
 ZONES.slice(T0).forEach(z => { const [n, a] = z.name.split(' · '); label(n.toUpperCase(), a || null, z.c[0], z.c[1], 2.0, 0, 56, plan3); });
-label('03 — TERRAZA', 'PLANO ARQUITECTÓNICO · ESC 1:100', 3.2, 21.6, 5.2, 0, 64, plan3);
+label('03 — AZOTEA', 'PLANO ARQUITECTÓNICO · ESC 1:100', 3.2, 21.6, 5.2, 0, 64, plan3);
 plan3.children.forEach(m => { m.position.y = F2 + .06; }); plan3.visible = false;
 
 
@@ -3318,7 +3225,7 @@ plan3.children.forEach(m => { m.position.y = F2 + .06; }); plan3.visible = false
   ['Un olivo, una banca larga y el cielo.', 'Adoquín y pasto'],
   ['Diecisiete peraltes arriba, todo se abre a la doble altura.', 'Madera vinílica gris cálida'],
   ['Una sala para la tele, asomada a cinco metros de vacío.', 'Madera vinílica gris cálida'],
-  ['Roble, dos láminas de color y su propio escritorio.', 'Madera vinílica gris cálida'],
+  ['Un tragaluz al centro y su propio escritorio.', 'Madera vinílica gris cálida'],
   ['Una ventana para sentarse a ver el jardín.', 'Madera vinílica gris cálida'],
   ['Uno se baña mientras otro usa el lavabo.', 'Caliza clara'],
   ['Desde la cama, todo el frente de la casa.', 'Madera vinílica gris cálida'],
@@ -3329,16 +3236,7 @@ plan3.children.forEach(m => { m.position.y = F2 + .06; }); plan3.visible = false
   ['Se camina junto al vacío, con la sala abajo.', 'Madera vinílica gris cálida'],
   ['Lo primero al entrar a la máster.', 'Madera vinílica gris cálida'],
   ['Un clóset de muro a muro.', 'Madera vinílica gris cálida'],
-  ['Arriba de todo, un vestíbulo con la terraza de un lado.', 'Madera vinílica gris cálida'],
-  ['Lavar y tender junto al sol de la terraza.', 'Madera vinílica gris cálida'],
-  ['Un medio baño para no bajar dos pisos.', 'Caliza clara'],
-  ['Una oficina con salida a la terraza del frente.', 'Madera vinílica gris cálida'],
-  ['Papeles y cajas, a puerta cerrada.', 'Madera vinílica gris cálida'],
-  ['Una mesa para cuatro al aire libre.', 'Losa de piedra clara'],
-  ['Asador, tarja y refrigerador bajo la pérgola.', 'Losa de piedra clara'],
-  ['Tres bancos, una barra y la pérgola encima.', 'Losa de piedra clara'],
-  ['Agua, piedra y dos camastros al sol.', 'Deck de madera clara'],
-  ['Una sala para la tarde y la calle al frente.', 'Losa de piedra clara']
+  ['Solo luz que baja, y lugar para lo que siga.', 'Impermeabilizante']
 ].forEach(([line, piso], i) => Object.assign(ZONES[i], { line, piso }));
 const EXTZ = new Set([0, 1, 6, 16]);
 ZONES.forEach((z, i) => {
@@ -3401,14 +3299,14 @@ $('endBtn').addEventListener('click', () => $('restart').click());
 /* Índice de espacios: los cuartos de la casa por planta, también los de servicio. Un punto lleno: tiene estación en el recorrido */
 const indice = $('indice'), bIndice = $('bIndice');
 function cierraIndice() { indice.classList.remove('on'); bIndice.setAttribute('aria-expanded', 'false'); }
-$('indiceL').innerHTML = [['PLANTA BAJA', 0, PA0], ['PLANTA ALTA', PA0, T0], ['TERRAZA', T0, ZONES.length]].map(([t, a, b]) => `<section><h4>${t}</h4>${ZONES.slice(a, b).map((z, i) => `<button type="button" data-z="${a + i}"${z.enScroll ? ' class="e"' : ''}><span>${z.title}</span><i>${/\d$/.test(z.area) ? z.area + ' m²' : ''}</i></button>`).join('')}</section>`).join('');
+$('indiceL').innerHTML = [['PLANTA BAJA', 0, PA0], ['PLANTA ALTA', PA0, T0], ['AZOTEA', T0, ZONES.length]].map(([t, a, b]) => `<section><h4>${t}</h4>${ZONES.slice(a, b).map((z, i) => `<button type="button" data-z="${a + i}"${z.enScroll ? ' class="e"' : ''}><span>${z.title}</span><i>${/\d$/.test(z.area) ? z.area + ' m²' : ''}</i></button>`).join('')}</section>`).join('');
 bIndice.addEventListener('click', () => { if (indice.classList.contains('on')) { cierraIndice(); return; } soloPara(); closeFicha(); indice.classList.add('on'); bIndice.setAttribute('aria-expanded', 'true'); });
 $('indiceX').addEventListener('click', cierraIndice);
 indice.addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (b) vaA(+b.dataset.z); });
 
 /* Nombres de la maqueta: columnas a los lados de la casa con una línea fina hasta cada espacio, para que nunca se encimen aunque la maqueta
    gire. En pantallas angostas van sobre su lugar, solo los que caben; los demás quedan como un punto que también se toca. */
-const ABIERTOS = /jard|patio|comedor ext|asador|bar |jacuzzi|sala ext|balc/i;   // bajo techo el punto va casi a la altura del corte: en el piso quedaba detrás del muro de enfrente y parecía de otro cuarto
+const ABIERTOS = /jard|patio|comedor ext|asador|bar |azotea|jacuzzi|sala ext|balc/i;   // bajo techo el punto va casi a la altura del corte: en el piso quedaba detrás del muro de enfrente y parecía de otro cuarto
 const rotulos = $('rotulos'), rotL = $('rotulosL'), ROT = [0, 1, 2].map(l => ZONES.map((z, k) => ({ z, k })).filter(q => q.z.lv === l).map(q => {
   const b = document.createElement('button'), svg = n => document.createElementNS('http://www.w3.org/2000/svg', n), s = svg('g'); s.append(svg('path'), svg('circle')); s.lastChild.setAttribute('r', 2.6); b.type = 'button'; b.textContent = q.z.title; b.title = q.z.title; b.className = q.z.enScroll ? 'e' : ''; b.addEventListener('click', () => vaA(q.k)); rotulos.appendChild(b); rotL.appendChild(s);
   return { ...q, b, s, c: new THREE.Vector3(q.z.c[0] - CX, [0, F1, F2][l] + (ABIERTOS.test(q.z.name) ? .3 : 1.9), q.z.c[1] - CZ), v: new THREE.Vector3() }; }));
@@ -3416,7 +3314,7 @@ let rotSig = '', rotLv = -1;
 function rotula(t, k) {   // t: el tramo de la maqueta; k: su avance
   const lv = t ? t.lv : -1, W = innerWidth, H = innerHeight;
   if (lv !== rotLv) { rotLv = lv; ROT.forEach((R, l) => R.forEach(q => { q.b.style.display = q.s.style.display = l === lv ? '' : 'none'; })); rotulos.classList.toggle('on', lv >= 0); }
-  if (lv < 0) return; const R = ROT[lv], angosta = W < 900, o = OLAS.find(q => q.lv === lv), r = U.uRad.value[R[4].z.rIdx[0]].z, sale = 1 - ramp(k, .9, .98);
+  if (lv < 0) return; const R = ROT[lv], angosta = W < 900, o = OLAS.find(q => q.lv === lv), r = U.uRad.value[R[Math.min(4, R.length - 1)].z.rIdx[0]].z, sale = 1 - ramp(k, .9, .98);
   const px = q => { q.v.copy(q.c).project(camera); q.x = (q.v.x * .5 + .5) * W; q.y = (-q.v.y * .5 + .5) * H; };
   const sig = [lv, W, H].join();
   if (sig !== rotSig) {   // el acomodo se hace una vez, con la maqueta a media vuelta, y ya no se mueve
@@ -3469,7 +3367,7 @@ function drawPlan(cv, list = PLAN2D, zones = ZONES.slice(0, PA0), title = '01 �
 }
 { const cv = $('endplan'); cv.width = 900; cv.height = 1320; drawPlan(cv); }
 { const cv = $('endplan2'); cv.width = 900; cv.height = 1320; drawPlan(cv, PA2D, ZONES.slice(PA0, T0), '02 — PLANTA ALTA · ESC 1:100'); }
-{ const cv = $('endplan3'); cv.width = 900; cv.height = 1320; drawPlan(cv, T2D, ZONES.slice(T0), '03 — TERRAZA · ESC 1:100'); }
+{ const cv = $('endplan3'); cv.width = 900; cv.height = 1320; drawPlan(cv, T2D, ZONES.slice(T0), '03 — AZOTEA · ESC 1:100'); }
 
 /* ---------- polvo: motas que flotan alrededor de la cámara cuando se camina ---------- */
 const dust = (() => {
@@ -3558,12 +3456,12 @@ function hud(p) {
 const CAPS = [
   { id: 'plan', t: 'Planta baja', d: 'Esc. 1:100 · terreno de 12.49 × 19.93 m. El plano no es una imagen: es el modelo 3D visto desde arriba con un lente muy largo.' },
   { id: 'walls', t: 'Los muros se levantan', d: 'Altura libre de 2.55 m en planta baja; la sala sube a doble altura hasta 5.35 m.' },
-  { id: 'levels', t: 'Tres niveles y terraza', d: 'Planta alta a N.P.T. 2.80 con tres recámaras; terraza a 5.60 con asador, bar y jacuzzi; azotea a 8.20.' },
+  { id: 'levels', t: 'Dos niveles', d: 'Planta alta a N.P.T. 2.80 con tres recámaras; azotea a 5.60, libre y con tragaluces.' },
   { id: 'street', t: 'Fachada a la calle', d: 'Volumen blanco de aplanado fino con ranura de luz, <em>lambrín grafito</em>, losa volada con <em>plafón de madera</em> y luces empotradas, puerta peatonal de madera y cochera de muro a muro con portón bajo una caja blanca.' },
   { id: 'maq0', t: 'Planta baja', d: 'Sala de doble altura, comedor, cocina y estudio, abiertos al jardín. Toca un nombre para ir a ese lugar.' },
   { id: 'maq1', t: 'Planta alta', d: 'N.P.T. 2.80 · máster a todo el frente, dos recámaras que comparten baño y sala TV sobre la doble altura. Toca un nombre para ir a ese lugar.' },
-  { id: 'maq2', t: 'Terraza', d: 'N.P.T. 5.60 · asador y bar bajo la pérgola, comedor, sala y jacuzzi; bajo la azotea, oficina, baño y lavandería. Toca un nombre para ir a ese lugar.' },
-  { id: 'final', t: 'La casa de noche', d: 'Tres niveles vistos desde la calle, con las luces encendidas.' }
+  { id: 'maq2', t: 'Azotea', d: 'N.P.T. 5.60 · losa libre con siete tragaluces; aquí irán los paneles solares y el tinaco.' },
+  { id: 'final', t: 'La casa de noche', d: 'Vista desde la calle, con las luces encendidas.' }
 ].map(c => { const el = document.createElement('div'); el.className = 'cap' + (c.nar ? ' nar' : ''); el.innerHTML = `<b>${c.t}</b><span>${c.d}</span>`; document.body.appendChild(el); return { ...c, el }; });
 
 /* ---------- cámara ---------- */
@@ -3598,6 +3496,7 @@ const fovDe = P => { const f = P.v ? P.f : lenteV(P.f); return P.w > 0 ? lerp(f,
 const poseDe = (t, k) => GUION.pose(t, k, camera.aspect < .9, { dolly: DOLLY1, aspecto: camera.aspect });
 function recorta(c) { if (!c) { muroPlane.constant = 1e5; return; } const x = c.eje === 'x'; muroPlane.normal.set(x ? c.s : 0, 0, x ? 0 : c.s); muroPlane.constant = -c.s * (c.v - (x ? CX : CZ)); }
 function setCamera(p) {
+  if (enSol()) { AQUI.t = SOLAR.T; AQUI.k = AQUI.u = 0; recorta(null); if (PERSONA) PERSONA.raiz.visible = false; DENTRO.copy(SOLAR.camara()); FOCUS = 30; LENTE.y = 0; return; }
   const ahora = performance.now(), u = p * UU; let t = GUION.enU(u), k = (u - t.u0) / (t.u1 - t.u0);
   if (LIBRE) { t = T_LIBRE; t.lv = nivelDe(LIBRE); k = 0; } else if (SUELTA) { t = SUELTA.t; k = clamp((ahora - SUELTA.t0) / SUELTA.dura); }
   AQUI.t = t; AQUI.k = clamp(k); AQUI.u = k * (t.u1 - t.u0 || 0);
@@ -3636,7 +3535,7 @@ function apply(p, foto) {   // foto: solo se prepara la escena para congelar una
   U.uPoche.value = maq ? 2 : cutPlane.constant < 1e4 ? 1 : muroPlane.constant < 1e4 ? 2 : 0; uCut.value = cutPlane.constant;
   // en la lámina: luz pareja y sin sombras, como papel; el sol entra conforme se levanta la casa
   const lit = ramp(p, P0 * .45, P_AER), streetK = p < P_IN ? ramp(p, P_AER, P_ST) : 0;
-  stepLook();
+  stepLook(); const SA = SOLAR && SOLAR.on; if (SA) SOLAR.mira(LOOK); const SL = SA ? SOLAR.luz : null;
   // la maqueta llega en papel, con los rótulos de su lámina, y la ola la vuelve real
   const olaM = maq ? clamp((p - KEYS[kIdx('ola', maq.lv)].p) / (KEYS[kIdx('real', maq.lv)].p - KEYS[kIdx('ola', maq.lv)].p)) : 1, hoja = 1 - ease(olaM), rot = maq ? 1 - ramp(olaM, 0, .3) : 0;
   const walkK = maq ? 0 : lit * (1 - clamp((camera.position.y - NIVEL[t.lv] - 2.6) / 1.8));
@@ -3647,7 +3546,7 @@ function apply(p, foto) {   // foto: solo se prepara la escena para congelar una
     const u = finish.uniforms, dt = gtao && gtao.enabled && gtao.normalRenderTarget ? gtao.normalRenderTarget.depthTexture : null;
     u.tDepth.value = dt; u.uDof.value = dt ? .13 * walkK * (1 - OLA.k) : 0; u.uFocus.value = FOCUS; u.uNear.value = camera.near; u.uFar.value = camera.far;
     u.uVig.value = (LZ ? .14 : .26) * walkK; u.uGrain.value = .02 * walkK; u.uTime.value = performance.now() / 1000;
-    u.uWarm.value = maq ? 0 : LOOK.warm * lit * (1 - .7 * hoja) * (1 - .6 * streetK); u.uContrast.value = lerp(1, 1.07, lit); u.uSat.value = lerp(1, 1.05, lit);
+    u.uWarm.value = maq ? 0 : LOOK.warm * lit * (1 - .7 * hoja) * (1 - .6 * streetK); u.uContrast.value = lerp(1, 1.07, lit); u.uSat.value = lerp(1, 1.05, lit) * (SA && LZ ? lerp(.45, 1, LZ.claro) : 1);   // con muy poca luz el ojo casi no ve color
   }
   mirrors.forEach(m => { tmpV.copy(camera.position).sub(m.position); m.visible = walkK > .5 && DENTRO.distanceTo(m.position) < 3.2 && tmpV.dot(m.userData.n) > .15 && mismoCuarto(m); });
   // el agua del jacuzzi se mueve: el mapa de normales se desliza y los reflejos ondulan
@@ -3655,17 +3554,18 @@ function apply(p, foto) {   // foto: solo se prepara la escena para congelar una
   WALK = maq ? 1 : walkK;
   TW.value = performance.now() / 1000;
   dust.material.uniforms.uCam.value.copy(camera.position); dust.material.uniforms.uTime.value = performance.now() / 1000;
-  dust.material.uniforms.uOn.value = walkK * lerp(1, .35, clamp(LOOK.el / 60)); dust.material.uniforms.uPx.value = renderer.getPixelRatio() * innerHeight / 900; dust.visible = walkK > .01; if (LZ) dust.material.uniforms.uOn.value *= LZ.brillo * .35;
+  dust.material.uniforms.uOn.value = walkK * lerp(1, .35, clamp(LOOK.el / 60)); dust.material.uniforms.uPx.value = renderer.getPixelRatio() * innerHeight / 900; dust.visible = walkK > .01 && !SL;   // en el estudio solar no hay polvo: en la sombra se veían puntos blancos
+  if (LZ) dust.material.uniforms.uOn.value *= SL ? LZ.U.uLzEm.value : LZ.brillo * .35;
   const aboveK = Math.max(1 - ramp(p, P_ST, P_STH), maq ? 1 : 0, ramp(p, P_NOCHE, P_BACK));
-  const sEl = Math.round(lerp(LOOK.el, Math.max(LOOK.el, 58), aboveK) * 2) / 2;   // de medio en medio grado: la sombra no se rehace en cada cuadro
+  const sEl = SA ? LOOK.el : Math.round(lerp(LOOK.el, Math.max(LOOK.el, 58), aboveK) * 2) / 2;   // de medio en medio grado: la sombra no se rehace en cada cuadro
   // de frente a la fachada: si el sol de la hora queda detrás de la casa (sin(az) < 0), se refleja hacia la calle mientras se ve desde afuera
-  const AZ0 = Math.sin(LOOK.az * Math.PI / 180) < 0 ? lerp(LOOK.az, 360 - LOOK.az, streetK) : LOOK.az, AZ = AZ0 === LOOK.az ? AZ0 : Math.round(AZ0 / 2) * 2;   // redondeado a 2° mientras se refleja: la firma de la sombra no cambia cada cuadro
+  const AZ0 = SA ? LOOK.az : Math.sin(LOOK.az * Math.PI / 180) < 0 ? lerp(LOOK.az, 360 - LOOK.az, streetK) : LOOK.az, AZ = AZ0 === LOOK.az ? AZ0 : Math.round(AZ0 / 2) * 2;   // redondeado a 2° mientras se refleja: la firma de la sombra no cambia cada cuadro
   sun.position.copy(sunDirOf(AZ, sEl)).multiplyScalar(34);
   hemi.intensity = lerp(2.1, LOOK.hemi, lit); hemi.color.copy(HEMI_PAPER).lerp(LOOK.hemiCol, lit).lerp(HEMI_DUSK, streetK * lit * clamp(LOOK.warm) * .6); hemi.groundColor.set(0xb9ad96).lerp(LOOK.ground, lit);
-  sun.intensity = lerp(1.1, LOOK.sun, lit); sun.color.copy(SUN_PAPER).lerp(LOOK.sunCol, lit).lerp(SUN_DUSK, streetK * lit * clamp(LOOK.warm) * .55); sun.shadow.intensity = lit;
+  sun.intensity = lerp(1.1, LOOK.sun, lit); sun.color.copy(SUN_PAPER).lerp(LOOK.sunCol, lit).lerp(SUN_DUSK, streetK * lit * clamp(LOOK.warm) * .55); sun.shadow.intensity = SA && !SOLAR.sombras ? 0 : lit; sun.shadow.radius = SA ? 4 : 2;
   renderer.toneMappingExposure = lerp(1.12, LOOK.exp, lit); scene.environmentIntensity = lerp(.55, LOOK.env, lit);
   scene.environmentRotation.y = (35 - AZ) * Math.PI / 180;
-  { const u = skyDome.material.uniforms, nk = clamp((.38 - LOOK.hemi) / .18); u.uNight.value = nk; if (KMAT['sheerLinen~2']) KMAT['sheerLinen~2'].emissiveIntensity = .55 * (1 - nk) * lit; u.uSun.value.copy(sunDirOf(AZ, LOOK.el)); u.uZen.value.copy(LOOK.zen); u.uGlow.value.copy(CIELO.sol).lerp(CIELO.oro, clamp(1 - (LOOK.el - 19) / 14)).lerp(CIELO.luna, nk);
+  { const u = skyDome.material.uniforms, nk = SL ? SL.noche : clamp((.38 - LOOK.hemi) / .18); u.uNight.value = nk; u.uEst.value = SL && LZ ? 1 / LZ.y : 1; if (KMAT['sheerLinen~2']) KMAT['sheerLinen~2'].emissiveIntensity = SL ? (.3 * SL.cielo + .05 * SL.sol * Math.max(0, SL.dir[1])) * (LZ ? .25 + .75 * Math.min(1, LZ.U.uLzEm.value * 20) : 1) : .55 * (1 - nk) * lit; u.uSun.value.copy(sunDirOf(AZ, LOOK.el)); u.uZen.value.copy(LOOK.zen); u.uGlow.value.copy(CIELO.sol).lerp(CIELO.oro, clamp(1 - (LOOK.el - 19) / 14)).lerp(CIELO.luna, nk); if (SL) u.uGlow.value.multiplyScalar(SL.nivel * (1 - nk));
     AIRE.uAirL.value.copy(LOOK.fog); AIRE.uAirS.value.copy(LOOK.fogS); AIRE.uSolV.value.copy(u.uSun.value); AIRE.uAirD.value.set(lerp(u.uSun.value.x, .55, nk), lerp(u.uSun.value.z, -.84, nk)).normalize(); }   // de noche, lo último del ocaso queda detrás de la casa
   scene.fog.color.copy(LOOK.fog);
   TONO.uTonoK.value = ramp(p, lerp(P_ST, P_STH, .1), lerp(P_ST, P_STH, .8)) * (1 - hoja);
@@ -3673,7 +3573,7 @@ function apply(p, foto) {   // foto: solo se prepara la escena para congelar una
   /* la maqueta ya en color se expone como un modelo en estudio: luz fija por hora (no la del cuarto donde cae la cámara), sol más suave,
      base lisa sin matorral ni palmeras y corte claro */
   const mk = maq ? 1 - hoja : 0, kL = ease(clamp((performance.now() - lookT0) / 1400)), mq = MAQ_LUZ[lookName], mq0 = MAQ_LUZ[LZ_A] || mq; if (mk > 0) { sun.intensity *= lerp(1, lerp(mq0[1], mq[1], kL), mk); if (lookName !== 'noche') sun.color.lerp(SOL_MAQ, .75 * mk); }
-  if (LZ) LZ.cuadro({ lit, de: LZ_A, a: lookName, k: kL, fija: maq ? lerp(mq0[0], mq[0], kL) : 0 });
+  if (LZ && SL) LZ.cuadroSol({ ...SL, lit }); else if (LZ) LZ.cuadro({ lit, de: LZ_A, a: lookName, k: kL, fija: maq ? lerp(mq0[0], mq[0], kL) : 0 });
   TOPE_AGUA.value = 1.05 / renderer.toneMappingExposure;
   AIRE.uMq.value = maq ? 1 : 0; if (_palmM) Object.values(_palmM).forEach(m => { m.visible = !maq; });
   TAPA.forEach((m, l) => { if (m) m.visible = !!maq && maq.lv === l; });
@@ -3682,8 +3582,8 @@ function apply(p, foto) {   // foto: solo se prepara la escena para congelar una
   // al atardecer, frente a la fachada, las luces ya van encendidas (sin tocar LOOK)
   const lampsK = lerp(LOOK.lamps, Math.max(LOOK.lamps, 2.6), streetK * clamp((LOOK.lamps - .3) / 1.1));
   LAMPS.forEach(l => { if (l[3]) l[1] = l[2] * lerp(1, Math.min(lampsK, l[3]), lit) / lerp(1, lampsK, lit); });
-  LAMPS.forEach(([m, e]) => { m.emissiveIntensity = e * lerp(1, lampsK, lit); }); { const n = clamp((LOOK.lamps - 1.4) / 1.6) * lit; mat.led.emissive.setHex(0xfff1d6).lerp(LED_N, n); mat.glow.emissive.setHex(0xffe2b5).lerp(GLOW_N, n); } if (LZ) LAMPS.forEach(([m]) => { m.emissiveIntensity *= LZ.brillo; }); if (LZ && KMAT['sheerLinen~2']) KMAT['sheerLinen~2'].emissiveIntensity *= LZ.brillo;
-  if (!HORNO) { mat.mirror.emissive.setRGB(.30, .295, .28); mat.mirror.emissiveIntensity = (maq ? 1.6 : 1) * lerp(1, .5, clamp((LOOK.lamps - 1.4) / 1.6)) * (composer ? lit / renderer.toneMappingExposure : 0); }   // un espejo visto de lejos no refleja de verdad: que se lea gris claro, no como un hueco negro
+  LAMPS.forEach(([m, e]) => { m.emissiveIntensity = e * lerp(1, lampsK, lit); }); { const n = clamp((LOOK.lamps - 1.4) / 1.6) * lit; mat.led.emissive.setHex(0xfff1d6).lerp(LED_N, n); mat.glow.emissive.setHex(0xffe2b5).lerp(GLOW_N, n); } if (LZ) LAMPS.forEach(([m]) => { m.emissiveIntensity *= LZ.brillo * (SL && !SL.encendidas ? 0 : 1); }); if (LZ && KMAT['sheerLinen~2']) KMAT['sheerLinen~2'].emissiveIntensity *= SL ? LZ.afuera : LZ.brillo;
+  if (!HORNO) { mat.mirror.emissive.setRGB(.30, .295, .28); mat.mirror.emissiveIntensity = (maq ? 1.6 : 1) * lerp(1, .5, clamp((LOOK.lamps - 1.4) / 1.6)) * (composer ? lit / renderer.toneMappingExposure : 0) * (SL && LZ ? LZ.claro : 1); }   // un espejo visto de lejos no refleja de verdad: que se lea gris claro, no como un hueco negro
   { const n = clamp((LOOK.lamps - 1.4) / 1.6), g = (composer ? .62 / renderer.toneMappingExposure : .74) * lerp(1, .45, n); U.uPocheC.value.setRGB(g, g * .95, g * .89);
     if (maq) { const e = renderer.toneMappingExposure, c = TINTA.clone().lerp(CORTE, mk).multiplyScalar(1 / e), x = LZ ? 1 / LZ.U.uLzP.value : 1; U.uPocheC.value.copy(c); [tapaMat, lidMat, capMat].forEach(m => m.color.copy(c).multiplyScalar(x)); } else { lidMat.color.setHex(0x1d1d1f); capMat.color.setHex(0x1c1c1a); } }   // el canto del muro recortado: aplanado claro parejo, con la exposición ya puesta
   const capO = maq ? 1 : 1 - ramp(p, P0 * .95, P_AER); capMat.opacity = capO; capMeshes.forEach(c => { c.visible = capO > .01; });
@@ -3695,7 +3595,7 @@ function apply(p, foto) {   // foto: solo se prepara la escena para congelar una
   up1.visible = l1 > 0 && !(maq && maq.lv === 0); up2.visible = l2 > 0 && !(maq && maq.lv < 2); up3.visible = !maq;
   // interiores de planta alta: en ella, desde afuera, en las tomas que la alcanzan a ver (la doble altura, el jardín) y al subir por la escalera
   const z = LIBRE ? LIBRE.z : t.z, fuera_ = !suelto && t.ext, lvl = fuera_ ? 0 : t.lv;
-  paIn.visible = fuera_ || t.lv === 1 || !!t.pa || z === T0 || (!!LIBRE && (LIBRE.e >= 0 || (t.lv === 0 && ((z >= 10 && z <= 16) || camera.position.z > 19.9 - CZ))));
+  paIn.visible = fuera_ || t.lv === 1 || !!t.pa || t.lv === 2 || (!!LIBRE && (LIBRE.e >= 0 || (t.lv === 0 && ((z >= 10 && z <= 16) || camera.position.z > 19.9 - CZ))));
   furn.visible = fuera_ || t.lv < 2;   // en la terraza los muebles de planta baja ya no se dibujan
   if (!foto && lvl !== navPA) { navPA = lvl; navb.querySelectorAll('button').forEach((b, k) => { b.innerHTML = k === lvl ? '<b>' + b.textContent + '</b>' : b.textContent; }); }
   // zonas: color desde donde está parado el visitante
@@ -3717,7 +3617,9 @@ function apply(p, foto) {   // foto: solo se prepara la escena para congelar una
   const fogK = sky * (1 - clamp((camera.position.y - 60) / 40)); scene.fog.near = lerp(4000, 30, fogK); scene.fog.far = lerp(5000, 1700, fogK); AIRE.uAirK.value = fogK; AIRE.uAf.value = LZ ? LZ.afuera : 1; backdrop.visible = sky > .02; bushRing.visible = !maq && p > P_ST && p < P_BACK + .7 * (P_ROLL0 - P_BACK);   // cada mata sale cuando la ola de afuera pasa por su lugar
   const cy_ = camera.position.y; cesped.visible = cy_ < 9; if (cesped.visible) cesped.children.forEach(c => { const b = c.boundingSphere, d = b.center.distanceTo(camera.position) - b.radius; c.visible = d < 12; if (c.visible) c.count = Math.ceil(c.userData.n * lerp(1, .3, clamp((d - 3) / 9))); });
   skyDome.visible = sky > .01; skyDome.material.uniforms.uOp.value = sky; skyDome.position.copy(camera.position);
-  flames.children.forEach(f => { const t = performance.now() / 1000; f.scale.set(1, .75 + .35 * Math.abs(Math.sin(t * 6 + f.userData.ph)), 1); });
+  if (SL && LZ && !SOLAR.resto) { const ya = new Set([...LAMPS.map(l => l[0]), mat.mirror, KMAT['sheerLinen~2']]); SOLAR.resto = []; scene.traverse(o => { const m = o.material; if (m && m.emissive && !ya.has(m) && m.emissive.getHex() && m.emissiveIntensity) { ya.add(m); SOLAR.resto.push([m, m.emissiveIntensity]); } }); }
+  if (SOLAR && SOLAR.resto) SOLAR.resto.forEach(([m, e]) => { m.emissiveIntensity = SL ? e * LZ.U.uLzEm.value : e; });   // faros, cantos de vidrio y demás adornos que brillan sin ser lámparas
+  flames.visible = !SL || SL.encendidas; flames.children.forEach(f => { const t = performance.now() / 1000; f.scale.set(1, .75 + .35 * Math.abs(Math.sin(t * 6 + f.userData.ph)), 1); });
   // etiquetas de zona y leyenda activa
   if (!foto) {
     const cap = suelto ? '' : t.tipo === 'portada' ? (p < P0 * .3 ? '' : 'walls') : t.tipo === 'vuelo' ? 'levels' : t.tipo === 'maqueta' ? (AQUI.u > t.fund * .7 ? 'maq' + t.lv : '') : t.tipo === 'toma' && t.ext && (t.j || AQUI.u >= t.fund * .7) ? (t.noche ? 'final' : 'street') : '';
@@ -3725,7 +3627,7 @@ function apply(p, foto) {   // foto: solo se prepara la escena para congelar una
   }
   if (MOBILE) { U.uTodo.value = !maq && U.uOutR.value.z > 1500 ? 1 : 0; edgeMat.visible = !U.uTodo.value; if (RECORTE) RECORTE.fondo = !maq && camera.position.z > 20.5 - CZ && camera.position.y < 9 ? 10 - CZ : -1e9; }   // desde la calle, la mitad de atrás queda tapada
   // la sombra del sol solo se recalcula cuando algo que la proyecta se mueve o aparece (losas que suben, plantas, portones)
-  const sig = [sun.position.x.toFixed(2), sun.position.y.toFixed(2), up1.visible, up2.visible, up3.visible, perg.visible, paIn.visible, furn.visible, Math.round(up1.position.y * 4) / 4, Math.round(up2.position.y * 4) / 4, ...[pedGate.rotation.y, PORTON.k].map(v => MOBILE ? Math.round(v * 6) / 6 : v), lookName === 'noche', !!maq].map(v => typeof v === 'number' ? v.toFixed(3) : v).join();
+  const sig = [sun.position.x.toFixed(2), sun.position.y.toFixed(2), up1.visible, up2.visible, up3.visible, perg.visible, paIn.visible, furn.visible, Math.round(up1.position.y * 4) / 4, Math.round(up2.position.y * 4) / 4, ...[pedGate.rotation.y, PORTON.k, ...(PUERTAS.cerradas || PUERTAS.lista.some(q => q.k) ? PUERTAS.lista.map(q => q.k) : [])].map(v => MOBILE ? Math.round(v * 6) / 6 : v), lookName === 'noche', !!maq].map(v => typeof v === 'number' ? v.toFixed(3) : v).join();
   if (sig !== shSig) { shSig = sig; renderer.shadowMap.needsUpdate = true; if (!FRONDAS) { FRONDAS = []; scene.traverse(o => { if (_palmM && o.isMesh && Object.values(_palmM).includes(o.material)) FRONDAS.push(o); }); } FRONDAS.forEach(o => { o.castShadow = lookName !== 'noche'; }); }   // la luna no dibuja frondas en la barda: parecían vetas de mármol
   if (!foto) hud(p);
 }
@@ -3756,7 +3658,7 @@ function congelaAparte(f) {
 function encima(f, a) { fundM.uniforms.tFoto.value = f.tex; fundM.uniforms.uA.value = a; fundM.uniforms.uZ.value = 1 + .02 * (1 - a); renderer.autoClear = false; renderer.render(fundE, fundC); renderer.autoClear = true; }   // la toma que se va se acerca apenas mientras se desvanece
 function cuadro(p) {   // devuelve true si este cuadro no tocó la pantalla (preparó la toma que se va)
   let a = 0, foto = false;
-  if (!LIBRE && !SUELTA && !window.__cam) {
+  if (!LIBRE && !SUELTA && !window.__cam && !enSol()) {
     const t = GUION.enP(p), u = p * UU - t.u0;
     if (t.fund && u < t.fund) {
       renderer.getDrawingBufferSize(tam); const id = [t.i, tam.x, tam.y, lookName].join();
@@ -3764,14 +3666,15 @@ function cuadro(p) {   // devuelve true si este cuadro no tocó la pantalla (pre
       if (PASO.id !== id) { apply(enP(t.u0 - 1e-4), true); PASO.id = id; const mismo = !PASO.w || (PASO.w === tam.x && PASO.h === tam.y); PASO.w = tam.x; PASO.h = tam.y; if (mismo && composer && a < .8 && performance.now() - SALTO.t0 > 700) { congelaAparte(PASO); return true; } pinta(); congela(PASO); foto = true; }
     }
   }
-  apply(p); if (!foto || a < .8) { pinta(); if (a > .002) encima(PASO, a); }   // al empezar el fundido la toma que sale ya está en pantalla: ese cuadro no dibuja dos escenas
+  apply(p); if (!foto || a < .8) { pinta(); if (a > .002) encima(PASO, a); if (SOLAR && SOLAR.on) SOLAR.encima(); }   // al empezar el fundido la toma que sale ya está en pantalla: ese cuadro no dibuja dos escenas
   const q = (performance.now() - SALTO.t0) / (QUIETO ? 350 : 650); if (q < 1) encima(SALTO, 1 - ease(clamp(q)));
 }
 const funde = fn => { const g = SALTO.fn; SALTO.fn = g ? () => { g(); fn(); } : fn; };   // cambia de lugar en el siguiente cuadro, con un fundido
-const pVe = () => LIBRE || SUELTA ? P_NIVEL[LIBRE ? nivelDe(LIBRE) : SUELTA.t.lv] : pS;
+const enSol = () => SOLAR && SOLAR.on && !LIBRE && !SUELTA && !window.__cam;   // manda la cámara del estudio solar
+const pVe = () => enSol() ? P_STH + 1e-6 : LIBRE || SUELTA ? P_NIVEL[LIBRE ? nivelDe(LIBRE) : SUELTA.t.lv] : pS;
 
 /* ---------- lo que se ve al recorrer: recorrido solo y caminar libre ---------- */
-const UI = '#ficha,.card,#top,#endpage button,#endpage a,.navb,.count,#dock,#indice,#rotulos button,.brand,#vista';
+const UI = '#ficha,.card,#top,#endpage button,#endpage a,.navb,.count,#dock,#indice,#rotulos button,.brand,#vista,#ptas,#solar';
 const bSolo = $('bSolo'), bLibre = $('bLibre');
 const irA = p => { const m = document.documentElement.scrollHeight - innerHeight; pT = clamp(p); if (window.__lenis) window.__lenis.scrollTo(pT * m, { immediate: true, force: true }); else scrollTo(0, pT * m); };
 
@@ -3805,9 +3708,9 @@ addEventListener('pointerdown', e => { if (!(e.target.closest && e.target.closes
    la cabeza, y de ahí la distancia al estorbo más cercano. La cámara se empuja hacia afuera de lo que toca, así que resbala por los
    muros. La escalera se resuelve aparte: dos rampas y un descanso que unen una planta con la siguiente. */
 const REJ = { x0: -.6, y0: -.6, c: .05, nx: 272, ny: 512 }, NIVEL = [0, F1, F2], RADIO = .22, OJO = ESTATURA - .11, PIE0 = [[6.4, 12.4], [8.4, 9.6], [8.5, 9.5]];   // PIE0: un punto de paso seguro en el vestíbulo de cada planta. RADIO y OJO: el cuerpo de la persona (1.66 m, delgada: 44 cm de hombros, ojos a 1.55)
-const MAPAS = [null, null, null], HOJAS = new Set(['agave', 'agaveB', 'grass', 'grassGold', 'grassLt', 'grassTuft', 'lavanda', 'leaf', 'leaf2', 'oliveLeaf', 'treeLeaf', 'feltPurple'].map(k => mat[k]).concat(KMAT.figLeaf, KMAT.strelLeaf));   // las hojas no estorban el paso
+const MAPAS = [null, null, null], BASES = [null, null, null], HOJAS = new Set(['agave', 'agaveB', 'grass', 'grassGold', 'grassLt', 'grassTuft', 'lavanda', 'leaf', 'leaf2', 'oliveLeaf', 'treeLeaf', 'feltPurple'].map(k => mat[k]).concat(KMAT.figLeaf, KMAT.strelLeaf));   // las hojas no estorban el paso
 function mapa(l) {
-  if (MAPAS[l]) return MAPAS[l];
+  if (MAPAS[l]) return MAPAS[l]; if (BASES[l]) return cierraMapa(l);
   const { x0, y0, c, nx, ny } = REJ, occ = new Uint8Array(nx * ny), alto = new Uint8Array(nx * ny), piso = l ? new Uint8Array(nx * ny) : null, base = NIVEL[l], tr = new Float32Array(9), pol = [], v = new THREE.Vector3(), caja = new THREE.Box3();
   const pinta = (cuad, lo, hi) => {   // recorta el triángulo a la franja de alturas y marca su sombra en planta
     let P0_ = [[tr[0], tr[1], tr[2]], [tr[3], tr[4], tr[5]], [tr[6], tr[7], tr[8]]];
@@ -3819,7 +3722,7 @@ function mapa(l) {
   };
   const giro = pedGate.rotation.y, a1 = up1.position.y, a2 = up2.position.y; pedGate.rotation.y = 1.5; up1.position.y = up2.position.y = 0; scene.updateMatrixWorld(true);
   scene.traverse(o => {
-    const m = o.material; if (!o.isMesh || o.isInstancedMesh || o.userData.silueta || o.userData.persona || !m || !m.isMeshStandardMaterial || m.alphaTest > 0 || HOJAS.has(m) || !o.geometry.attributes.position) return;
+    const m = o.material; if (!o.isMesh || o.isInstancedMesh || o.userData.silueta || o.userData.persona || o.userData.puerta || !m || !m.isMeshStandardMaterial || m.alphaTest > 0 || HOJAS.has(m) || !o.geometry.attributes.position) return;
     const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); caja.copy(g.boundingBox).applyMatrix4(o.matrixWorld); if (caja.min.y > base + 2.1 || caja.max.y < base - .12) return;
     const p = g.attributes.position, ix = g.index, n = ix ? ix.count : p.count, e = o.matrixWorld.elements;
     for (let i = 0; i + 2 < n; i += 3) {
@@ -3832,14 +3735,20 @@ function mapa(l) {
   pedGate.rotation.y = giro; up1.position.y = a1; up2.position.y = a2; scene.updateMatrixWorld(true);
   const zona = (x1, y1, x2, y2, val) => { for (let j = Math.floor((y1 - y0) / c); j <= (y2 - y0) / c; j++) for (let i = Math.floor((x1 - x0) / c); i <= (x2 - x0) / c; i++) if (i >= 0 && j >= 0 && i < nx && j < ny) occ[j * nx + i] = val; };
   if (piso) for (let i = 0; i < occ.length; i++) if (!piso[i]) occ[i] = 1;   // sin piso (la doble altura, el jacuzzi, el borde) no se pisa
-  if (l === 2) zona(7.4, -.2, 12.6, 3.62, 1);   // el techo bajo sobre la recámara 3: es azotea técnica, sin acceso
-  if (l < 2) zona(9.02, 10.86, 12.3, 11.62, 0); if (l > 0) zona(8.8, 9.66, 12.3, 10.42, 0);   // arranque y llegada de la escalera
+  if (l === 0) zona(9.02, 10.86, 12.3, 11.62, 0); if (l === 1) zona(8.8, 9.66, 12.3, 10.42, 0);   // arranque y llegada de la escalera
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x = x0 + (i + .5) * c, y = y0 + (j + .5) * c; if (x < .1 || x > 12.42 || y < .1 || y > (l ? 19.9 : 24.6) || (l === 0 && y > 20.1 && (x < .4 || x > 12.1))) occ[j * nx + i] = 1; }
   // lo que se alcanza a pie desde el vestíbulo de la planta: ahí se camina; un hueco encerrado entre muebles no cuenta
-  const D = distancias(occ, nx, ny, c), red = new Uint8Array(nx * ny), [sx, sy] = PIE0[l], pila = [Math.floor((sy - y0) / c) * nx + Math.floor((sx - x0) / c)]; red[pila[0]] = 1;
+  const oc0 = occ.slice(); PUERTAS.lista.forEach(q => { if (q.nivel !== l) return; const [a, b] = q.abierta; for (let i = 0; i <= 50; i++) oc0[Math.floor((lerp(a[1], b[1], i / 50) - y0) / c) * nx + Math.floor((lerp(a[0], b[0], i / 50) - x0) / c)] = 1; });
+  const D = distancias(oc0, nx, ny, c), red = new Uint8Array(nx * ny), [sx, sy] = PIE0[l], pila = [Math.floor((sy - y0) / c) * nx + Math.floor((sx - x0) / c)]; red[pila[0]] = 1;
   while (pila.length) { const q = pila.pop(); for (const k of [q - 1, q + 1, q - nx, q + nx]) if (D[k] >= RADIO - .015 && !red[k]) { red[k] = 1; pila.push(k); } }
-  return MAPAS[l] = { D, red, A: distancias(sinSueltos(alto, nx, ny), nx, ny, c) };
+  BASES[l] = { occ, alto: sinSueltos(alto, nx, ny), red }; return cierraMapa(l);
 }
+function cierraMapa(l) {   // el mapa con las puertas como están ahora: abrir o cerrar una no vuelve a leer la casa entera
+  const { x0, y0, c, nx, ny } = REJ, B = BASES[l], occ = B.occ.slice(), alto = B.alto.slice(); PUERTAS.ocupa(l, (x, y) => { const q = Math.floor((y - y0) / c) * nx + Math.floor((x - x0) / c); occ[q] = alto[q] = 1; });
+  const D = distancias(occ, nx, ny, c), red = B.red.slice(); for (let i = 0; i < red.length; i++) if (D[i] < RADIO - .015) red[i] = 0;
+  return MAPAS[l] = { D, red, A: distancias(alto, nx, ny, c) };
+}
+PUERTAS.alCambiar = niveles => { niveles.forEach(l => { MAPAS[l] = null; }); if (LIBRE) LIBRE.ruta = null; pintaPuertas(); };
 function sinSueltos(g, nx, ny) {   // quita lo suelto de menos de .15 m² (campanas de lámpara, puntas de plantas): la cámara lo atraviesa en vez de meterse a los ojos
   const v = new Uint8Array(g.length); for (let i = 0; i < g.length; i++) { if (!g[i] || v[i]) continue; const l = [i]; v[i] = 1; for (let k = 0; k < l.length; k++) { const q = l[k], x = q % nx; for (const [r, ok] of [[q - 1, x > 0], [q + 1, x < nx - 1], [q - nx, q >= nx], [q + nx, q < g.length - nx]]) if (ok && g[r] && !v[r]) { v[r] = 1; l.push(r); } } if (l.length < 60) l.forEach(q => { g[q] = 0; }); } return g;
 }
@@ -3861,7 +3770,7 @@ const altoEsc = (e, x, y) => { const a = NIVEL[e + 1] - NIVEL[e], r = a / 17; re
 function anda(L, dx, dy) {
   const x0 = L.x, y0 = L.y; let nx = x0 + dx, ny = y0 + dy;
   if (L.e < 0) {
-    if (nx > TR.xi && L.l < 2 && ny > 10.78 && ny < 11.7) { L.e = L.l; } else if (nx > TR.xn && L.l > 0 && ny > 9.58 && ny < 10.5) { L.e = L.l - 1; }
+    if (nx > TR.xi && L.l === 0 && ny > 10.78 && ny < 11.7) { L.e = L.l; } else if (nx > TR.xn && L.l === 1 && ny > 9.58 && ny < 10.5) { L.e = L.l - 1; }
     else {
       for (let r = 0; r < 4; r++) { const d = holgura(L.l, nx, ny); if (d >= RADIO) break; const h = .04, gx = holgura(L.l, nx + h, ny) - holgura(L.l, nx - h, ny), gy = holgura(L.l, nx, ny + h) - holgura(L.l, nx, ny - h), g = Math.hypot(gx, gy); if (g < 1e-4) break; nx += gx / g * (RADIO - d + .002); ny += gy / g * (RADIO - d + .002); }
       const d1 = holgura(L.l, nx, ny); if (d1 < RADIO - .03 && d1 < holgura(L.l, x0, y0)) { nx = x0; ny = y0; }
@@ -3915,7 +3824,7 @@ function pieDe(t, P) {   // dónde se para uno para ver lo que enseña una toma:
 }
 function salir(seco) {
   if (!LIBRE) return; const p = ZONES[zonaDe(nivelDe(LIBRE), LIBRE.x, LIBRE.y)].pSit;   // a la estación de este espacio, o a la más cercana
-  const fin = () => { LIBRE = null; if (window.__lenis) window.__lenis.start(); irA(p); pS = pT; rotulo(); };
+  const fin = () => { LIBRE = null; if (window.__lenis && !(SOLAR && SOLAR.on)) window.__lenis.start(); irA(p); pS = pT; rotulo(); };
   if (seco) fin(); else funde(fin);
 }
 bLibre.addEventListener('click', () => LIBRE ? salir() : entrar());
@@ -3971,6 +3880,8 @@ function muevePersona(L, dt, vel) {   // la persona se voltea hacia donde camina
 function toca(cx, cy) {
   const L = LIBRE; if (!L) return; const o = camera.position, d = new THREE.Vector3(cx / innerWidth * 2 - 1, -(cy / innerHeight) * 2 + 1, .5).unproject(camera).sub(o).normalize();
   if (L.e >= 0) { const q = altoEsc(L.e, L.x, L.y); const sube = d.y > -.12 || (L.y > YM ? d.x > 0 : d.x < 0) === true; L.ruta = tramo(L.e, sube, L.x, L.y); return; }
+  const pta = PUERTAS.toca(o, d, L.l);   // tocar una puerta la abre o la cierra, si no hay un muro de por medio
+  if (pta) { let ve = true; for (let t = .3; t < pta.t - .15 && ve; t += .05) { const h = o.y + d.y * t - L.h; if (h > .1 && h < 2.1 && holgura(L.l, o.x + d.x * t + CX, o.z + d.z * t + CZ, 'A') < .02) ve = false; } if (ve) { muevePuerta(pta.i); return; } }
   for (let t = .3; t < 14; t += .04) {
     const x = o.x + d.x * t + CX, h = o.y + d.y * t, y = o.z + d.z * t + CZ;
     if (x > 9.2 && x < 12.35) for (const e of [L.l, L.l - 1]) { if (e < 0 || e > 1) continue; const s = y > 10.72 && y < 11.72, n = y > 9.56 && y < 10.56; if (!s && !n) continue; const H = altoEsc(e, x, y); if (Math.abs(h - H) < .14 && Math.abs(H - L.h) > .1) { const sube = e === L.l; const a = camino(L.l, L.x, L.y, sube ? 9.0 : 8.72, sube ? 11.22 : 10.06); if (a) L.ruta = a.concat(tramo(e, sube)); return; } }
@@ -3988,11 +3899,24 @@ addEventListener('keydown', e => {
   if (SOLO.on && !(e.target === bSolo && (e.code === 'Space' || e.code === 'Enter'))) soloPara();
 });
 addEventListener('keyup', e => TECLAS.delete(e.code)); addEventListener('blur', () => TECLAS.clear());
+function muevePuerta(i) { const q = PUERTAS.lista[i]; if (!q.meta && LIBRE && LIBRE.l === q.nivel && PUERTAS.estorba(i, LIBRE.x, LIBRE.y)) return; PUERTAS.alterna(i); }   // no se cierra sobre quien está en el paso
+let ptaCerca = -1;
+function pintaPuertas() {
+  const i = ptaCerca, b = $('bPta'), n = PUERTAS.cerradas === 0; b.hidden = i < 0; if (i >= 0) b.textContent = PUERTAS.lista[i].meta ? 'ABRIR ESTA' : 'CERRAR ESTA';
+  document.querySelectorAll('.bPtas').forEach(q => { q.textContent = q.dataset.largo ? (n ? 'PUERTAS DE LA CASA: ABIERTAS' : PUERTAS.cerradas === PUERTAS.lista.length ? 'PUERTAS DE LA CASA: CERRADAS' : `PUERTAS CERRADAS: ${PUERTAS.cerradas} DE ${PUERTAS.lista.length}`) : n ? 'CERRAR TODAS' : 'ABRIR TODAS'; q.setAttribute('aria-pressed', !n); });
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#bPta,.bPtas'); if (!b) return; if (b.id === 'bPta') { if (ptaCerca >= 0) muevePuerta(ptaCerca); } else PUERTAS.todas(PUERTAS.cerradas === 0); b.blur(); });
+addEventListener('keydown', e => { if (LIBRE && e.code === 'KeyP' && !e.repeat && !e.ctrlKey && !e.metaKey && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName || '') && ptaCerca >= 0) muevePuerta(ptaCerca); });
+pintaPuertas();
+function puertasCuadro(dt) {
+  PUERTAS.cuadro(dt); if (LZ) LZ.puertas(PUERTAS.lista); const i = LIBRE && LIBRE.e < 0 ? PUERTAS.cerca(LIBRE.l, LIBRE.x, LIBRE.y, LIBRE.yaw) : -1; if (i !== ptaCerca) { ptaCerca = i; pintaPuertas(); }
+}
+window.__puertas = Object.assign(PUERTAS, { cuadroTodo: puertasCuadro });
 let dedo = null;
 addEventListener('pointerdown', e => { if (!LIBRE || dedo || (e.target.closest && e.target.closest(UI)) || e.button > 0) return; dedo = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now() }; });
 addEventListener('pointermove', e => { if (!LIBRE || !dedo || e.pointerId !== dedo.id) return; const dx = e.clientX - dedo.x, dy = e.clientY - dedo.y; if (!dedo.mov && Math.hypot(e.clientX - dedo.x0, e.clientY - dedo.y0) < 7) return; dedo.mov = true; dedo.x = e.clientX; dedo.y = e.clientY; LIBRE.arrastra = LIBRE.mira = true; const k = 2 * Math.tan(camera.fov * Math.PI / 360) / innerHeight * 1.25; LIBRE.yaw -= dx * k; LIBRE.kf = clamp(LIBRE.kf + dy * k, -1.1, 1.1); });
 ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, e => { if (!dedo || e.pointerId !== dedo.id) return; const d = dedo; dedo = null; if (!LIBRE) return; LIBRE.arrastra = false; if (t === 'pointerup' && !d.mov && performance.now() - d.t < 500) toca(e.clientX, e.clientY); }));
-['wheel', 'touchmove'].forEach(t => addEventListener(t, e => { if (LIBRE && !(e.target.closest && e.target.closest('#ficha,#indice'))) e.preventDefault(); }, { passive: false }));
+['wheel', 'touchmove'].forEach(t => addEventListener(t, e => { if (LIBRE && !(e.target.closest && e.target.closest('#ficha,#indice,#solar'))) e.preventDefault(); }, { passive: false }));
 // mini-plano: la planta donde se está, con un punto y hacia dónde se mira
 const mini = $('mini'), miniC = $('miniC'), miniP = $('miniP'); let miniL = -1;
 const MINI = [[PLAN2D, 0], [PA2D, 1], [T2D, 2]].map(([l]) => { const cv = document.createElement('canvas'); cv.width = 252; cv.height = 392; drawPlan(cv, l, [], '', 1); return cv; });
@@ -4022,7 +3946,7 @@ const HORNO = new URLSearchParams(location.search).has('horno'), SINLUZ = new UR
 if (MOBILE) { try { await (await import('./ligera/ligera.js')).aligera({ THREE, scene, renderer, mat, KMAT, sw }); } catch (e) { console.warn('[ligera]', e.message); } }
 mat.tile.color.setRGB(1.55, 1.6, 1.65);   // el roble del piso media 0.25: con luz real se veia nogal
 mat.wall.color.setRGB(1.22, 1.25, 1.30);   // el aplanado de la biblioteca es beige (0.58): con luz calculada el muro blanco tiene que ser blanco (0.76)
-const LZ_CTX = { THREE, scene, renderer, camera, mat, KMAT, ZONES, LOOKS, U, sun, hemi, CX, CZ, MOBILE, mover: [pedGate, flames], fuera: [backdrop, skyDome, ...mirrors], up1, up2, up3, perg, paIn, furn, paFurn, tFurn, pedGate, flames };
+const LZ_CTX = { THREE, scene, renderer, camera, mat, KMAT, ZONES, LOOKS, U, sun, hemi, CX, CZ, MOBILE, mover: [pedGate, flames, HOJ0, HOJ1], PUERTAS, fuera: [backdrop, skyDome, ...mirrors], up1, up2, up3, perg, paIn, furn, paFurn, tFurn, pedGate, flames };
 LZ = HORNO || SINLUZ ? null : await montarLuz(LZ_CTX, lookName);
 if (LZ) LZ_CTX.camera = { position: DENTRO, getWorldDirection: v => camera.getWorldDirection(v) };   // la exposición se mide en el cuarto que se ve, no detrás del muro recortado
 RECORTE = MOBILE ? await import('./ligera/ligera.js').then(m => m.recorta({ THREE, renderer, raices: [furn, paFurn, tFurn] })).catch(e => { console.warn('[ligera]', e.message); return null; }) : null;
@@ -4161,7 +4085,7 @@ let lastNow = performance.now();
 renderer.setAnimationLoop(now => {
   governor(now);
   // suavizado por tiempo y no por cuadro: con pocos fps la cámara no se queda atrás del scroll
-  const dt = Math.min(100, now - lastNow), k = 1 - Math.pow(.905, dt / 16.67); lastNow = now; soloCuadro(dt / 1000); libreCuadro(dt / 1000);
+  const dt = Math.min(100, now - lastNow), k = 1 - Math.pow(.905, dt / 16.67); lastNow = now; soloCuadro(dt / 1000); libreCuadro(dt / 1000); puertasCuadro(dt / 1000); if (SOLAR) SOLAR.paso(dt / 1000);
   if (typeof window.__forceP === 'number') pS = window.__forceP; else pS += (pT - pS) * k;
   if (finish && !planOK && pS > P_BACK - .01 && !LIBRE && !SUELTA) {
     apply(0, true); congelaAparte(PLANO); finish.uniforms.tPlan.value = PLANO.tex; planOK = true; return;   // este cuadro solo prepara el plano que se enrolla: la pantalla conserva el anterior
@@ -4205,6 +4129,13 @@ window.__info = p => { renderer.info.autoReset = false; renderer.info.reset(); c
 if (new URLSearchParams(location.search).has('medir')) { const d = document.createElement('pre'); d.id = 'medidor'; document.body.append(d); const carga = Math.round(performance.now() / 1000); let T = [], u = 0, peor = 0;
   const f = t => { requestAnimationFrame(f); if (u) T.push(t - u); u = t; const s = T.reduce((a, v) => a + v, 0); if (s < 1000) return; peor = Math.max(...T); const c = renderer.getDrawingBufferSize(new THREE.Vector2());
     d.textContent = `${Math.round(T.length * 1000 / s)} cuadros/s · peor ${Math.round(peor)} ms\n${MOBILE ? 'LIGERA' : 'COMPLETA'} (${CALIDAD.porque || 'computadora'}) · bajó ${qLvl}\n${c.x}×${c.y}${RECORTE ? ' · ' + Math.round(RECORTE.tri / T.length / 1000) + ' mil tri.' : ''}\n${renderer.info.programs.length} programas · abrió en ${carga} s\n${CALIDAD.gpu.slice(0, 44)}`; if (RECORTE) RECORTE.tri = 0; T = []; }; requestAnimationFrame(f); }
+/* estudio solar: fechas, sombras reales y mapas de calor (sol/) */
+{ const b = $('bSol'); let pide = null; b.addEventListener('click', async () => {
+    if (SOLAR && SOLAR.on) { SOLAR.cierra(); return; } soloPara(); closeFicha(); cierraIndice();
+    try { b.disabled = true; pide = pide || import('./sol/vista.js'); const { crearSol } = await pide;
+      SOLAR = SOLAR || crearSol({ THREE, scene, renderer, camera, LOOKS, LK_KEYS: LOOK_KEYS, LK_COLS: LOOK_COLS, mkLook, MOBILE, LZ, ZONES, zonaDe, vidrio: glassMat, fondo: backdrop, persona: PERSONA && PERSONA.raiz, grupos: { up1, up2, up3, perg, paIn, furn, paFurn, tFurn }, hora: () => lookName, libre: () => LIBRE || SUELTA, alCerrar: () => { b.setAttribute('aria-pressed', false); if (window.__lenis && !LIBRE) window.__lenis.start(); } });
+      const abre = () => { sinSuelta(); if (window.__lenis) window.__lenis.stop(); SOLAR.abre(); b.setAttribute('aria-pressed', true); }; LIBRE ? abre() : funde(abre); window.__sol = SOLAR;
+    } catch (e) { pide = null; console.warn('[sol]', e); hint.textContent = 'NO SE PUDO ABRIR EL ESTUDIO SOLAR'; } finally { b.disabled = false; } }); }
 window.__ready = true;
 if (HORNO) import('./tools/horno.js').then(m => m.abrir(LZ_CTX));
 window.__TONO = TONO; window.__LZ = LZ; window.__LZCTX = LZ_CTX;

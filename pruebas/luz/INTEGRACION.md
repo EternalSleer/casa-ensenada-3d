@@ -35,7 +35,7 @@ La forma más segura de integrar es `python tools/montar_luz.py index.html index
    const HORNO = new URLSearchParams(location.search).has('horno'), SINLUZ = new URLSearchParams(location.search).has('sinluz');
    mat.tile.color.setRGB(1.55, 1.6, 1.65);
    mat.wall.color.setRGB(1.22, 1.25, 1.30);
-   const LZ_CTX = { THREE, scene, renderer, camera, mat, KMAT, ZONES, LOOKS, U, sun, hemi, CX, CZ, MOBILE, mover: [pedGate, flames], fuera: [backdrop, skyDome, ...mirrors], up1, up2, up3, perg, paIn, furn, paFurn, tFurn, pedGate, flames };
+   const LZ_CTX = { THREE, scene, renderer, camera, mat, KMAT, ZONES, LOOKS, U, sun, hemi, CX, CZ, MOBILE, mover: [pedGate, flames, HOJ0, HOJ1], PUERTAS, fuera: [backdrop, skyDome, ...mirrors], up1, up2, up3, perg, paIn, furn, paFurn, tFurn, pedGate, flames };
    LZ = HORNO || SINLUZ ? null : await montarLuz(LZ_CTX, lookName);
    ```
 
@@ -81,9 +81,14 @@ La forma más segura de integrar es `python tools/montar_luz.py index.html index
 - **Cambio de hora**: `LZ.carga` prepara la hora en ratos de 3 ms y de una en una.
 - Calidad del horno: 512 muestras previas, 2048 finales y un paso más de filtro. Prueba rápida: `&previas=128&muestras=256`.
 
+## Capas del estudio solar
+
+`horas=capas` hornea cielo, lámparas y rebote del sol por separado, sin la ganancia de interiores (`GANA`). `LZ.abreCapas` las carga en los dos lugares de la tarjeta, `LZ.cuadroSol` las suma en cada cuadro (`uLzG`, `uLzT`, `uLzRb`) y `LZ.cierraCapas` regresa la hora normal. Fuera del estudio solar nada de esto cambia la imagen.
+
 ## Reglas para no romperla
 
 - Geometría determinista (`_sd`, `inkR()`), como ya pide CLAUDE.md. Celular y escritorio deben dar las mismas mallas.
+- Las puertas (`HOJ0`, `HOJ1`) van en `mover`; después de las capas hay que correr `HORNO.puertas()`, que escribe `puertas.json` con lo que pierde cada cuarto al cerrarlas (unos 4 min). `HORNO.puertas({ capa, puerta })` mide una sola sin guardar.
 - Algo nuevo que se mueva u oculte va en `mover` y en las exclusiones de `mergeStatic()`.
 - Un material nuevo con `onBeforeCompile` propio no necesita nada si ya está en la escena al montar; si se crea después, `LZ.parche(material)`.
 - Un emisor nuevo entra solo al horno si tiene su fila en `EMITE`; lo que lleva `userData.transmite` deja pasar luz. `__huella().total` cambia cuando la luz está montada (se duplican algunos vértices en los cantos): comparar huellas con `?sinluz`.

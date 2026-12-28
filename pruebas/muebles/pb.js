@@ -100,11 +100,11 @@ export function amueblarPB(K) {
 
   /* ---------- baños ---------- */
   // baño del estudio, de muro a muro: al poniente la regadera con banca; al norte el lavabo doble; el inodoro bajo la ventana
-  floor(rect(1.53, 15.785, 5.69, 17.21), C.KM('caliza'), .0085); K.regadera({ x0: 1.53, y0: 15.785, x1: 2.85, y1: 17.21, muro: 'O', muros: 'NSO', vidrios: [[2.85, 16.62, 2.85, 17.198]] }); en(2.19, 17.198, PI, () => { caja('travertino', -.64, .002, .646, .34, .4, .45, .004); caja('travertino', -.64, .002, .646, .3, .017, .399, .003); decor(() => [0, 1].forEach(i => K.cojin('lino', -.4, .17, .451 + i * .058, .34, .24, .06, { r: .03, re: .028, copa: .002, hunde: 0, arruga: .001, costura: 0, panza: .002, ns: 3 }))); }); K.botes(1.95, 15.798, 0, 1.15);
+  floor(rect(1.53, 15.785, 5.69, 17.21), C.KM('caliza'), .0085); K.regadera({ x0: 1.53, y0: 15.785, x1: 2.85, y1: 17.21, muro: 'N', muros: 'NS', vidrios: [[2.85, 16.62, 2.85, 17.198]] }); [[-.7125, .7125, 0, 1.68], [-.7125, .7125, 2.22, H1 - .002], [-.7125, -.45, 1.68, 2.22], [.45, .7125, 1.68, 2.22]].forEach(q => K.revestir(1.53, 16.4975, O, ...q, { g: .012 })); en(2.19, 17.198, PI, () => { caja('travertino', -.64, .002, .646, .34, .4, .45, .004); caja('travertino', -.64, .002, .646, .3, .017, .399, .003); decor(() => [0, 1].forEach(i => K.cojin('lino', -.4, .17, .451 + i * .058, .34, .24, .06, { r: .03, re: .028, copa: .002, hunde: 0, arruga: .001, costura: 0, panza: .002, ns: 3 }))); }); K.botes(1.95, 15.798, 0, 1.15);
   K.revestir(3.86, 15.785, 0, -.98, .98, 0, H1 - .002, { nx: 2 }); K.lavabo(3.86, 15.799, 0, { w: 1.6, d: .46, n: 2 }); K.espejo(3.86, 15.799, 0, 1.54, 1.04, 2.04); en(3.86, 15.799, 0, () => { K.jabonera(0, .12, .8605, 'negro'); K.plantita(.7, .13, .8605, .8, 'helecho', 'terracotaC'); K.vela(-.7, .13, .8605, .09, .034); });
   K.wc(4.95, 17.21, PI); K.tapeteBano(3.86, 16.55, 1.1, .5, 'gris'); K.toallero(3.35, 17.21, PI, { w: .56, z: 1.25, m: 'gris', m2: 'turquesa' }); spots([[2.2, 16.5], [3.4, 16.55], [4.7, 16.55]]);
   floor(rect(9.105, 11.895, 10.745, 13.76), C.KM('caliza'), .0085); K.revestir(10.745, 12.8275, P, -.93, .93, 0, H1 - .002, { nx: 2, nz: 1 });
-  K.wc(9.95, 13.76, PI); K.lavabo(10.731, 12.5, P, { w: .9, d: .44 }); K.espejo(10.731, 12.5, P, .8, 1.02, 2.02); en(10.731, 12.5, P, () => { K.jabonera(-.38, .1, .8605); K.ramas(.36, .13, .8605, .7, { tipo: 'eucalipto', m: 'terracotaC' }); }); K.toallero(10.731, 13.35, P, { w: .4, z: 1.2 }); K.obra(9.105, 12.8, O, .5, .66, 1.5, 'ola'); spots([[9.9, 12.5], [9.9, 13.35]]);
+  K.wc(9.95, 13.76, PI); K.lavabo(10.731, 12.5, P, { w: .9, d: .44 }); K.espejo(10.731, 12.5, P, .8, 1.02, 2.02); en(10.731, 12.5, P, () => { K.jabonera(-.38, .1, .8605); K.ramas(.36, .13, .8605, .7, { tipo: 'eucalipto', m: 'terracotaC' }); }); K.toallero(10.731, 13.35, P, { w: .4, z: 1.2 }); K.obra(9.105, 13.1, O, .5, .66, 1.5, 'ola'); spots([[9.9, 12.5], [9.9, 13.35]]);
 
   /* ---------- cuarto de herramientas ---------- */
   K.bancoTrabajo(10.895, 12.83, O, { w: 1.8, d: .5 }); K.tablero(10.895, 12.83, O, { w: 1.78, z0: 1.06, z1: 2.12 }); K.anaquel(11.92, 11.895, 0, { w: .9, d: .36 });
@@ -137,7 +137,7 @@ export function amueblarPB(K) {
     ['verde', 'azulC', 'naranja'].forEach((l, i) => { const x = .35 - i * .35; K.contenedor(x, .32, .05, .33, .48, .88, 'grafito', l); [-.11, .11].forEach(q => disco('goma', x + q, .12, .024, .05, .05, .05, 16)); }); });
   K.planta(5.2, 19.45, .95, { r: .2, h: .44, sem: 11 });
   C.semilla(9101, () => { C.palm(.5, 19.5, 1.9); C.palm(15.0, 22.0, 1.12); });
-  [1.9, 5.2].forEach(x => K.aplique(x, 17.45, 0, 1.95, .3)); K.aplique(8.3, 4.148, PI, 1.75, .3); K.obra(8.32, 4.352, 0, .8, 1.06, 1.55, 'cerros', 'roble'); [15.2, 16.8].forEach(y => K.aplique(5.895, y, O, .32, .2));
+  [1.9, 5.2].forEach(x => K.aplique(x, 17.45, 0, 1.95, .3)); [15.2, 16.8].forEach(y => K.aplique(5.895, y, O, .32, .2));
 }
 
 const frutas = (K, x, y, z) => [[0, 0, 0], [.072, .02, .4], [-.045, .06, 1], [.01, -.07, 2]].forEach(([a, b, g], i) => K.torno('fruta', x + a, y + b, z - .004, [[0, .004], [.02, 0], [.036, .02], [.037, .042], [.02, .064], [0, .06]], 20));
