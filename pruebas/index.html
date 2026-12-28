@@ -680,7 +680,7 @@ function wall(a, b, o = {}) {
     if (hd < h) piece(o0, o1, hd, h);
     if (type === 'open') {}
     else if (type === 'window' || type === 'glass') glazing(grp, o0, o1, sill, hd, t, transom, rep);
-    if (type === 'door' || type === 'doorR' || type === 'main' || type === 'ext') door(grp, o0, o1, hd, t, type, swing, ang, eje);
+    if (type === 'door' || type === 'doorR' || type === 'main' || type === 'mainI' || type === 'ext') door(grp, o0, o1, hd, t, type, swing, ang, eje);
     cur = o1;
   }
   piece(cur, L, 0, h);
@@ -737,14 +737,14 @@ function glazing(grp, x0, x1, y0, y1, t, transom, rep) {   // rep [lado, desde]:
   if (y0 > .3) for (const s of [-1, 1]) { const z = s * (t / 2 + .008); remBox(grp, mat.casing, rep && rep[0] === s ? rep[1] : x0 - .03, x1 + .03, y0 - .03, y0 - .002, Math.min(z - s * (t / 2 - D / 2 + .008), z + s * .022), Math.max(z - s * (t / 2 - D / 2 + .008), z + s * .022)); }   // repisa con vuelo a cada lado
 }
 function door(grp, x0, x1, hd, t, type, swing, ang = 0, eje = [0, 0]) {
-  const w = x1 - x0, main = type === 'main', hr = main || type === 'doorR', piv = new THREE.Group(); piv.position.set((hr ? x1 : x0) + eje[0], 0, eje[1]);
+  const w = x1 - x0, main = type === 'main' || type === 'mainI', hr = type === 'main' || type === 'doorR', lib = hr ? -1 : 1, piv = new THREE.Group(); piv.position.set((hr ? x1 : x0) + eje[0], 0, eje[1]);
   const wood = main || type === 'ext';
   const leaf = new THREE.Mesh(new THREE.BoxGeometry(w - .02, hd - .01, main ? .06 : .045), wood ? mat.woodClad : mat.doorW);
   leaf.geometry.translate(hr ? -w / 2 : w / 2, hd / 2, 0); leaf.castShadow = leaf.receiveShadow = true; piv.add(leaf);
   leaf.userData.leaf = { w, hr, main };
   if (main) {   // cerradura inteligente y jaladera
-    const lock = new THREE.Mesh(new THREE.BoxGeometry(.06, .16, .1), mat.dark); lock.position.set(-w + .12, 1.05, 0); piv.add(lock);
-    const pull = new THREE.Mesh(new THREE.BoxGeometry(.03, 1.2, .14), mat.frame); pull.position.set(-w + .1, 1.05, 0); piv.add(pull);
+    const lock = new THREE.Mesh(new THREE.BoxGeometry(.06, .16, .1), mat.dark); lock.position.set(lib * (w - .12), 1.05, 0); piv.add(lock);
+    const pull = new THREE.Mesh(new THREE.BoxGeometry(.03, 1.2, .14), mat.frame); pull.position.set(lib * (w - .1), 1.05, 0); piv.add(pull);
   }
   piv.rotation.y = ang;
   grp.add(piv);
@@ -789,7 +789,7 @@ wall([6.97, 13.86], [12.49, 13.86], { h: H1, t: EXT, open: [[2.54, 2.85, 'window
 wall([1.43, 17.31], [5.79, 17.31], { h: H1, t: EXT, open: [[2.3, 3.3, 'window', 1.7, 2.2, , , , [-1, 2.66]]] });
 wall([5.79, 10.92], [5.79, 13.86], { h: H1, t: EXT, open: [[0.03, 1.04, 'door', 0, 2.2, 1, -1.45]] });                            // oficina desde vestíbulo
 wall([5.79, 13.86], [5.79, 17.31], { h: H1, t: EXT, m: mat.woodClad });            // acceso independiente oficina
-wall([5.79, 13.86], [6.97, 13.86], { h: H1, t: EXT, open: [[0.06, 1.12, 'main', 0, 2.35, 1, -1.45]] });                              // puerta principal: abre hacia el vestíbulo, para no estorbar en la cochera
+wall([5.79, 13.86], [6.97, 13.86], { h: H1, t: EXT, open: [[0.11, 1.15, 'mainI', 0, 2.35, 1, 1.38]] });                              // puerta principal: abre hacia el vestíbulo y a la izquierda (vista desde afuera); la hoja descansa junto al muro del estudio
 // interiores
 wall([1.43, 10.92], [5.79, 10.92], PB);
 wall([4.42, 10.92], [4.42, 11.59], PB);
@@ -807,10 +807,10 @@ wall([10.82, 11.82], [10.82, 13.86], PB);
 // bardas de colindancia
 wall([0, 0], [0, 19.93], { h: 2.4, t: .15, m: mat.fenceL });
 wall([0, 0], [9.03, 0], { h: 2.4, t: .15, m: mat.fence });
-// barda al pie del terreno (2.10, aplanado blanco liso): la puerta de la calle va en medio y da al patio frontal; a su derecha, la persiana de la basura. La cochera cierra de lado a lado con el portón
-wall([0, 19.93], [2.40, 19.93], { h: 2.1, t: .2, m: mat.plasterW });
-wall([3.46, 19.93], [5.85, 19.93], { h: 2.1, t: .2, m: mat.plasterW, open: [[.20, 1.28, 'persiana', .08, 1.35]] });
-PLAN2D.push({ a: [3.46, 19.93], b: [2.40, 19.93], t: .1, open: [[.02, 1.04, 'ped', 0, 2.1, 1, -1.45]] }, { a: [5.85, 19.93], b: [12.39, 19.93], t: .02, open: [] });   // en el plano: puerta de la calle y portón
+// barda al pie del terreno (2.10, aplanado blanco liso): la puerta de la calle va en medio y da al patio frontal; a su izquierda, la persiana de la basura. La cochera cierra de lado a lado con el portón
+wall([0, 19.93], [2.40, 19.93], { h: 2.1, t: .2, m: mat.plasterW, open: [[1.14, 2.22, 'persiana', .08, 1.35]] });
+wall([3.46, 19.93], [5.85, 19.93], { h: 2.1, t: .2, m: mat.plasterW });
+PLAN2D.push({ a: [2.40, 19.93], b: [3.46, 19.93], t: .1, open: [[.02, 1.04, 'ped', 0, 2.1, 1, 1.45]] }, { a: [5.85, 19.93], b: [12.39, 19.93], t: .02, open: [] });   // en el plano: puerta de la calle y portón
 wall([5.85, 19.93], [12.49, 19.93], { base: 2.1, h: H1 - 2.1, t: .2, m: mat.plasterW });
 
 /* escalera en U: rampas de 1.00 casi juntas (ojo de 17 cm; en ARQ-01 eran de 1.13 con ojo de 1.08), huella .28, descanso desde x 11.23; 17 peraltes (8 + 9). Sube por el sur y regresa por el norte */
@@ -1018,9 +1018,9 @@ const fachT = new THREE.Group(); up2.add(fachT);
   box(.10, 2.53, .30, 5.84, 19.72, 0, mat.fluted, fachPB);          // guía del portón
   [2.36, 3.50].forEach(x => box(.08, 2.42, .24, x, 19.93, 0, mat.fluted, fachPB)); box(1.22, .10, .60, 2.93, 19.93, 2.42, mat.fluted, fachPB); box(1.0, .008, .03, 2.93, 20.10, 2.411, mat.led, fachPB);   // marco y visera de la puerta de la calle
   // persiana de la basura, del lado de la calle, y nicho del medidor de CFE
-  [[3.66, 4.74, 1.35, 2]].forEach(([a, b, h, n]) => { const u = (b - a) / n; for (let k = 0; k < n; k++) { const x = a + u * (k + .5); [-1, 1].forEach(s => box(.035, h - .1, .05, x + s * (u / 2 - .022), 19.99, .09, mat.frame, fachPB)); [.09, h - .045].forEach(z => box(u - .08, .035, .05, x, 19.99, z, mat.frame, fachPB)); for (let z = .14; z < h - .07; z += .068) box(u - .078, .05, .02, x, 19.99, z, mat.fluted, fachPB); } });
-  box(.30, .46, .02, 1.80, 20.035, 1.42, mat.frame, fachPB); box(.24, .40, .07, 1.80, 20.07, 1.45, mat.conc, fachPB);
-  { const v = cyl(.075, .07, 1.80, 20.13, 1.67, mat.glassG, fachPB, 28); v.rotation.x = Math.PI / 2; const c = cyl(.066, .02, 1.80, 20.112, 1.70, mat.plasterW, fachPB, 28); c.rotation.x = Math.PI / 2; box(.07, .02, .004, 1.80, 20.124, 1.72, mat.dark, fachPB); }
+  [[1.14, 2.22, 1.35, 2]].forEach(([a, b, h, n]) => { const u = (b - a) / n; for (let k = 0; k < n; k++) { const x = a + u * (k + .5); [-1, 1].forEach(s => box(.035, h - .1, .05, x + s * (u / 2 - .022), 19.99, .09, mat.frame, fachPB)); [.09, h - .045].forEach(z => box(u - .08, .035, .05, x, 19.99, z, mat.frame, fachPB)); for (let z = .14; z < h - .07; z += .068) box(u - .078, .05, .02, x, 19.99, z, mat.fluted, fachPB); } });
+  box(.30, .46, .02, .62, 20.035, 1.42, mat.frame, fachPB); box(.24, .40, .07, .62, 20.07, 1.45, mat.conc, fachPB);
+  { const v = cyl(.075, .07, .62, 20.13, 1.67, mat.glassG, fachPB, 28); v.rotation.x = Math.PI / 2; const c = cyl(.066, .02, .62, 20.112, 1.70, mat.plasterW, fachPB, 28); c.rotation.x = Math.PI / 2; box(.07, .02, .004, .62, 20.124, 1.72, mat.dark, fachPB); }
   box(4.34, .02, .87, 3.51, 17.87, 2.53, mat.woodSoffit, fachPB);   // la planta alta vuela 90 cm sobre el patio frontal: plafón de madera
   [2.0, 3.5, 5.0].forEach(x => box(.07, .008, .07, x, 17.9, 2.522, mat.led, fachPB));
 
@@ -1074,16 +1074,18 @@ const fachT = new THREE.Group(); up2.add(fachT);
 
 /* ---------- puerta del acceso ---------- */
 const _gb = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
-// puerta de la calle: en medio de la barda, da al patio frontal. Bisagra en x 3.44; abre hacia adentro
-const pedGate = new THREE.Group(); { const p = P(3.44, 19.93); pedGate.position.set(p.x, 0, p.z); }
-{ const leaf = new THREE.Mesh(_gb(1.02, 2.06, .05, -.51, 1.065, 0), mat.woodClad); leaf.castShadow = leaf.receiveShadow = true; pedGate.add(leaf);
-  const pull = new THREE.Mesh(mergeGeometries([_gb(.025, 1.4, .03, -.92, 1.1, .045), _gb(.025, 1.4, .03, -.92, 1.1, -.045)]), mat.frame); pull.castShadow = true; pedGate.add(pull); }
+// puerta de la calle: en medio de la barda, da al patio frontal. Bisagra en x 2.42 (izquierda, vista desde la calle); abre hacia adentro
+const pedGate = new THREE.Group(); { const p = P(2.42, 19.93); pedGate.position.set(p.x, 0, p.z); }
+{ const leaf = new THREE.Mesh(_gb(1.02, 2.06, .05, .51, 1.065, 0), mat.woodClad); leaf.castShadow = leaf.receiveShadow = true; pedGate.add(leaf);
+  const pull = new THREE.Mesh(mergeGeometries([_gb(.025, 1.4, .03, .92, 1.1, .045), _gb(.025, 1.4, .03, .92, 1.1, -.045)]), mat.frame); pull.castShadow = true; pedGate.add(pull); }
 riseGrp.add(pedGate);
 box(.08, .16, .02, 3.66, 20.04, 1.50, mat.dark); cyl(.018, .008, 3.66, 20.055, 1.55, mat.ledBlue, riseGrp, 12).rotation.x = Math.PI / 2;   // videoportero junto a la puerta
-// portón eléctrico de la cochera, de lado a lado (6.48): cinco secciones de madera que suben y se guardan una tras otra detrás del dintel (z 2.11–2.53). k 0 = cerrado, 1 = abierto
-const porton = new THREE.Group(), PORTON = { k: 1 }; { const p = P(9.14, 19.80); porton.position.set(p.x, 0, p.z); }
-for (let i = 0; i < 5; i++) { const s = new THREE.Mesh(_gb(6.48, .436, .022, 0, .218, -.027 * i), mat.woodClad), j = new THREE.Mesh(_gb(6.48, .030, .004, 0, .405, .0128 - .027 * i), mat.frame); s.castShadow = s.receiveShadow = true; s.add(j); porton.add(s); }   // cada sección traslapa a la siguiente y lleva una entrecalle oscura
-const abrePorton = k => { PORTON.k = k; porton.children.forEach((s, i) => { s.position.y = .008 + (i * .42) + (2.105 - i * .42) * k; }); }; abrePorton(1);
+// portón eléctrico de la cochera, de lado a lado (6.48): puerta seccional de cuatro paneles al ras que suben por un riel, doblan bajo el techo y se guardan acostados. k 0 = cerrado, 1 = abierto. Se queda siempre cerrado (pedido del usuario)
+const porton = new THREE.Group(), PORTON = { k: 0, n: 4, h: .525 }; { const p = P(9.14, 19.80); porton.position.set(p.x, 0, p.z); }
+{ const W = 6.48, h = PORTON.h, grafito = M({ color: 0x2b2d30, roughness: .5, metalness: .35 });   // grafito liso, sin vidrio (elegido por el usuario)
+  for (let i = 0; i < PORTON.n; i++) { const s = new THREE.Group(); [[mat.frame, _gb(W, h, .02, 0, h / 2, -.03)], [grafito, _gb(W, h - .016, .04, 0, h / 2, 0)]].forEach(([m, g]) => { const q = new THREE.Mesh(g, m); q.castShadow = q.receiveShadow = true; s.add(q); }); porton.add(s); } }   // el alma oscura es lo que se ve en las juntas
+const abrePorton = k => { PORTON.k = k; const R = .3, Y = 2.12, L = R * Math.PI / 2, riel = d => d < Y ? [d, 0] : d < Y + L ? [Y + R * Math.sin((d - Y) / R), -R * (1 - Math.cos((d - Y) / R))] : [Y + R, -R - (d - Y - L)];
+  porton.children.forEach((s, i) => { const d = i * PORTON.h + k * 2.12, a = riel(d), b = riel(d + PORTON.h); s.position.set(0, a[0] + .004, a[1]); s.rotation.x = Math.atan2(b[1] - a[1], b[0] - a[0]); }); }; abrePorton(0);
 riseGrp.add(porton);
 
 
@@ -2967,7 +2969,7 @@ function swings(list, parent, y) {
   list.forEach(({ a, b, open }) => {
     const L = Math.hypot(b[0] - a[0], b[1] - a[1]), dx = (b[0] - a[0]) / L, dy = (b[1] - a[1]) / L, nzx = dy, nzy = -dx;
     open.forEach(([o0, o1, type, , , , ang = 0]) => {
-      if (!['door', 'doorR', 'main', 'ext', 'ped'].includes(type)) return;
+      if (!['door', 'doorR', 'main', 'mainI', 'ext', 'ped'].includes(type)) return;
       const hr = type === 'doorR' || type === 'main', w = o1 - o0, h = hr ? o1 : o0, hx = a[0] + dx * h, hy = a[1] + dy * h;
       if (!ang) return; const A = ang, N = 18;
       for (let k = 0; k < N; k++) {
@@ -3172,9 +3174,9 @@ const ZONES = [
     rects: [[1.43, 10.92, 5.82, 15.71]], c: [3.6, 13.3] },
   { name: 'Baño del estudio · 6.06 m²', desc: 'De muro a muro: <em>regadera de travertino de 1.32 × 1.42</em> con banca de piedra tras un vidrio fijo, lavabo volado de 1.60 con dos tarjas, espejo corrido con luz perimetral y ventana al patio.',
     rects: [[1.43, 15.71, 5.82, 17.31]], c: [3.3, 16.6] },
-  { name: 'Basura', desc: 'Tres botes escondidos tras la barda, con <em>puertas de persiana a la calle</em>, y el medidor de CFE del otro lado de la entrada, que se lee desde la banqueta. Nadie tiene que entrar a la casa.',
-    rects: [[3.55, 19.2, 4.85, 19.93, -1]], c: [4.45, 19.0] },
-  { name: 'Cochera · 40.67 m²', desc: 'De muro a muro, <em>6.50 m libres</em>: un Honda Accord y una Honda CR-V con espacio para abrir puertas entre los dos y a los lados. <em>Portón eléctrico de madera</em>, de lado a lado. Abajo está la <em>cisterna de 5,000 litros</em>, con su registro entre los autos. Cargador eléctrico, bicicleta colgada, repisa alta y la puerta principal al fondo.',
+  { name: 'Basura', desc: 'Tres botes escondidos tras la barda, con <em>puertas de persiana a la calle</em>, y a un lado el medidor de CFE, que se lee desde la banqueta. Nadie tiene que entrar a la casa.',
+    rects: [[1.03, 19.2, 2.33, 19.93, -1]], c: [1.75, 18.75] },
+  { name: 'Cochera · 40.67 m²', desc: 'De muro a muro, <em>6.50 m libres</em>: un Honda Accord y una Honda CR-V con espacio para abrir puertas entre los dos y a los lados. <em>Portón eléctrico grafito</em>, liso y de lado a lado, que sube y se guarda bajo el techo. Abajo está la <em>cisterna de 5,000 litros</em>, con su registro entre los autos. Cargador eléctrico, bicicleta colgada, repisa alta y la puerta principal al fondo.',
     rects: [[5.79, 13.86, 12.49, 19.93, -1]], c: [9.2, 16.9] },
   { name: 'Cuarto de herramientas · 2.69 m²', desc: 'Banco de trabajo con tornillo y cajonera roja, <em>tablero con cada herramienta en su lugar</em>, anaquel de acero con cajas, pinturas y compresor, y escalera de tijera.',
     rects: [[10.82, 11.82, 12.6, 13.86]], c: [11.7, 12.85] },
@@ -3707,9 +3709,7 @@ function apply(p, foto) {   // foto: solo se prepara la escena para congelar una
   OLA.k = 0; U.uOla.value.w = 0;
   OLAS.forEach(o => { if (o.lv === undefined || suelto) return; const t = (p - KEYS[o.a].p) / (KEYS[o.b].p - KEYS[o.a].p) * 1.12; if (t <= 0 || t >= 1.1) return; OLA.k = clamp(t * 12) * clamp((1.1 - t) * 12); U.uOla.value.set(o.org[0] - CX, o.org[1] - CZ, lerp(-1, o.R, clamp(t)), 1); U.uOlaY.value.set(o.y[0], o.y[1]); });
   if (gtao) { gtao.enabled = !SIN_AO && !maq; OLA.gt = OLA.gt ?? gtao.blendIntensity; gtao.blendIntensity = OLA.gt * (1 - .85 * OLA.k); }   // las piezas en el aire no coinciden con las siluetas que usa la oclusión
-  pedGate.rotation.y = ramp(p, P_PUERTA, lerp(P_PUERTA, P_IN, .85)) * -1.5;   // la puerta peatonal se abre en la segunda toma de la fachada
-  // el portón eléctrico: en esa toma empieza cerrado y se abre solo; también al abrir la vista de la cochera
-  { const k = SUELTA && SUELTA.z === 7 ? ramp(performance.now() - SUELTA.t0, 1800, 7500) : !suelto && t === GUION.T[FACH.i + 1] ? ramp(p, lerp(P_PUERTA, P_IN, .25), lerp(P_PUERTA, P_IN, .85)) : 1; if (k !== PORTON.k) abrePorton(k); }
+  pedGate.rotation.y = ramp(p, P_PUERTA, lerp(P_PUERTA, P_IN, .85)) * 1.5;   // la puerta peatonal se abre en la segunda toma de la fachada
   const sky = ramp(p, P0 * .8, P_AER); scene.background.copy(PAPER).lerp(LOOK.fog, sky);
   const fogK = sky * (1 - clamp((camera.position.y - 60) / 40)); scene.fog.near = lerp(4000, 30, fogK); scene.fog.far = lerp(5000, 1700, fogK); AIRE.uAirK.value = fogK; AIRE.uAf.value = LZ ? LZ.afuera : 1; backdrop.visible = sky > .02; bushRing.visible = !maq && p > P_ST && p < P_BACK + .7 * (P_ROLL0 - P_BACK);   // cada mata sale cuando la ola de afuera pasa por su lugar
   const cy_ = camera.position.y; cesped.visible = cy_ < 9; if (cesped.visible) cesped.children.forEach(c => { const b = c.boundingSphere, d = b.center.distanceTo(camera.position) - b.radius; c.visible = d < 12; if (c.visible) c.count = Math.ceil(c.userData.n * lerp(1, .3, clamp((d - 3) / 9))); });
@@ -3814,7 +3814,7 @@ function mapa(l) {
     const j0 = Math.max(0, Math.ceil(Math.min(...Y) - .5)), j1 = Math.min(ny - 1, Math.floor(Math.max(...Y) - .5));
     for (let j = j0; j <= j1; j++) { const y = j + .5; let a = 1e9, b = -1e9; for (let i = 0; i < X.length; i++) { const k = (i + 1) % X.length; if ((Y[i] <= y) !== (Y[k] <= y)) { const x = X[i] + (y - Y[i]) / (Y[k] - Y[i]) * (X[k] - X[i]); a = Math.min(a, x); b = Math.max(b, x); } } for (let i = Math.max(0, Math.ceil(a - .5)); i <= Math.min(nx - 1, Math.floor(b - .5)); i++) cuad[j * nx + i] = 1; }
   };
-  const giro = pedGate.rotation.y, pk = PORTON.k, a1 = up1.position.y, a2 = up2.position.y; abrePorton(1); pedGate.rotation.y = -1.5; up1.position.y = up2.position.y = 0; scene.updateMatrixWorld(true);
+  const giro = pedGate.rotation.y, a1 = up1.position.y, a2 = up2.position.y; pedGate.rotation.y = 1.5; up1.position.y = up2.position.y = 0; scene.updateMatrixWorld(true);
   scene.traverse(o => {
     const m = o.material; if (!o.isMesh || o.isInstancedMesh || o.userData.silueta || !m || !m.isMeshStandardMaterial || m.alphaTest > 0 || HOJAS.has(m) || !o.geometry.attributes.position) return;
     const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); caja.copy(g.boundingBox).applyMatrix4(o.matrixWorld); if (caja.min.y > base + 1.75 || caja.max.y < base - .12) return;
@@ -3825,7 +3825,7 @@ function mapa(l) {
       if (piso && hi > base - .1 && lo < base + .1) pinta(piso, base - .1, base + .1);
     }
   });
-  pedGate.rotation.y = giro; abrePorton(pk); up1.position.y = a1; up2.position.y = a2; scene.updateMatrixWorld(true);
+  pedGate.rotation.y = giro; up1.position.y = a1; up2.position.y = a2; scene.updateMatrixWorld(true);
   const zona = (x1, y1, x2, y2, val) => { for (let j = Math.floor((y1 - y0) / c); j <= (y2 - y0) / c; j++) for (let i = Math.floor((x1 - x0) / c); i <= (x2 - x0) / c; i++) if (i >= 0 && j >= 0 && i < nx && j < ny) occ[j * nx + i] = val; };
   if (piso) for (let i = 0; i < occ.length; i++) if (!piso[i]) occ[i] = 1;   // sin piso (la doble altura, el jacuzzi, el borde) no se pisa
   if (l === 2) zona(7.4, -.2, 12.6, 3.62, 1);   // el techo bajo sobre la recámara 3: es azotea técnica, sin acceso
@@ -3992,7 +3992,7 @@ const HORNO = new URLSearchParams(location.search).has('horno'), SINLUZ = new UR
 if (MOBILE) { try { await (await import('./ligera/ligera.js')).aligera({ THREE, scene, renderer, mat, KMAT, sw }); } catch (e) { console.warn('[ligera]', e.message); } }
 mat.tile.color.setRGB(1.55, 1.6, 1.65);   // el roble del piso media 0.25: con luz real se veia nogal
 mat.wall.color.setRGB(1.22, 1.25, 1.30);   // el aplanado de la biblioteca es beige (0.58): con luz calculada el muro blanco tiene que ser blanco (0.76)
-const LZ_CTX = { THREE, scene, renderer, camera, mat, KMAT, ZONES, LOOKS, U, sun, hemi, CX, CZ, MOBILE, mover: [pedGate, porton, flames], fuera: [backdrop, skyDome, ...mirrors], up1, up2, up3, perg, paIn, furn, paFurn, tFurn, pedGate, flames };
+const LZ_CTX = { THREE, scene, renderer, camera, mat, KMAT, ZONES, LOOKS, U, sun, hemi, CX, CZ, MOBILE, mover: [pedGate, flames], fuera: [backdrop, skyDome, ...mirrors], up1, up2, up3, perg, paIn, furn, paFurn, tFurn, pedGate, flames };
 LZ = HORNO || SINLUZ ? null : await montarLuz(LZ_CTX, lookName);
 if (LZ) LZ_CTX.camera = { position: DENTRO, getWorldDirection: v => camera.getWorldDirection(v) };   // la exposición se mide en el cuarto que se ve, no detrás del muro recortado
 RECORTE = MOBILE ? await import('./ligera/ligera.js').then(m => m.recorta({ THREE, renderer, raices: [furn, paFurn, tFurn] })).catch(e => { console.warn('[ligera]', e.message); return null; }) : null;

@@ -111,8 +111,8 @@ export function amueblarPB(K) {
   K.escalera(12.39, 12.62, P, { alto: 1.75 }); K.escoba(12.39, 13.1, P); spots([[11.7, 12.8], [11.4, 12.4], [11.4, 13.3]]);
 
   /* ---------- cochera ---------- */
-  C.accord(8.0, 16.96); C.crv(10.8, 17.08);   // Honda Accord y Honda CR-V (autos.js), de nariz a la casa. Libres: 1.18 al poniente (el camino a la puerta), .94 entre los dos y .66 al oriente; al portón cerrado (y 19.68) le quedan .24 y .25
-  K.cargador(9.1, 13.96, 0); K.extintor(8.72, 13.96, 0); K.tope(8.0, 14.96); K.tope(10.8, 15.26);
+  C.accord(8.0, 17.08); C.crv(10.8, 17.10);   // Honda Accord y Honda CR-V (autos.js), de nariz a la casa. Libres: 1.18 al poniente (el camino a la puerta), .94 entre los dos y .66 al oriente; al portón cerrado (y 19.68) le quedan .12 y .23, y por enfrente .60 y .76: con el portón siempre cerrado, por ahí se llega a la camioneta y a herramientas
+  K.cargador(9.1, 13.96, 0); K.extintor(8.72, 13.96, 0); K.tope(8.0, 15.08); K.tope(10.8, 15.28);
   en(9.73, 17.4, 0, () => { caja('acero', -.31, -.31, .31, .31, .004, .012, .002); caja('grafito', -.29, -.29, .29, .29, .006, .016, .002); [-.18, .18].forEach(q => plana('negro', q - .05, -.012, q + .05, .012, .016, .0175)); });   // registro de la cisterna (obra/casa.js, CIS.hueco)
   K.bici(10.66, 13.96, 0, { z: 1.3 }); K.repisaAlta(12.39, 17.4, P, { w: 2.0, d: .3, z: 1.98 });
 
@@ -130,11 +130,12 @@ export function amueblarPB(K) {
 
   /* ---------- frente ---------- */
   // la puerta de la calle da a un patio de piedra; de ahí, el paso techado junto al muro de madera lleva a la puerta principal, y al poniente se va al pasillo lateral
-  en(3.63, 18.63, 0, () => caja(mat.paver, -2.23, -1.18, 2.225, 1.19, -.02, .022, .003)); en(2.93, 19.93, 0, () => caja(mat.paver, -.51, -.1, .51, .1, -.02, .022, .003)); en(6.39, 16.79, 0, () => caja(mat.paver, -.51, -2.82, .51, 2.82, -.02, .022, .003)); K.planta(7.27, 14.22, .8, { r: .14, h: .34, sem: 5 });
+  en(3.63, 18.63, 0, () => caja(mat.paver, -2.23, -1.18, 2.225, 1.19, -.02, .022, .003)); en(2.93, 19.93, 0, () => caja(mat.paver, -.51, -.1, .51, .1, -.02, .022, .003)); en(6.39, 16.79, 0, () => caja(mat.paver, -.51, -2.82, .51, 2.82, -.02, .022, .003));
   K.jardinera(2.75, 17.69, 2.2, .42, .47); [-.78, -.26, .26, .78].forEach((d, i) => K.agave(2.75 + d, 17.69, .85 + .12 * (i % 2), .43)); K.planta(5.3, 17.78, .9, { r: .19, h: .42, sem: 7 });
   // basura contra la barda, con techo; se saca desde la calle
-  en(4.2, 19.83, PI, () => { caja('concPot', -.6, .0, .6, .62, -.02, .024, .003); [-.565, .565].forEach(x => caja('blanco', x - .03, .0, x + .03, .6, .024, 1.42, .004)); caja('blanco', -.61, .0, .61, .64, 1.42, 1.48, .004);
+  en(1.68, 19.83, PI, () => { caja('concPot', -.6, .0, .6, .62, -.02, .024, .003); [-.565, .565].forEach(x => caja('blanco', x - .03, .0, x + .03, .6, .024, 1.42, .004)); caja('blanco', -.61, .0, .61, .64, 1.42, 1.48, .004);
     ['verde', 'azulC', 'naranja'].forEach((l, i) => { const x = .35 - i * .35; K.contenedor(x, .32, .05, .33, .48, .88, 'grafito', l); [-.11, .11].forEach(q => disco('goma', x + q, .12, .024, .05, .05, .05, 16)); }); });
+  K.planta(5.2, 19.45, .95, { r: .2, h: .44, sem: 11 });
   C.semilla(9101, () => { C.palm(.5, 19.5, 1.9); C.palm(15.0, 22.0, 1.12); });
   [1.9, 5.2].forEach(x => K.aplique(x, 17.45, 0, 1.95, .3)); K.aplique(8.3, 4.148, PI, 1.75, .3); K.obra(8.32, 4.352, 0, .8, 1.06, 1.55, 'cerros', 'roble'); [15.2, 16.8].forEach(y => K.aplique(5.895, y, O, .32, .2));
 }
