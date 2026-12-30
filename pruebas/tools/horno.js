@@ -190,7 +190,7 @@ const DIRS = (() => { const a = [], n = 24; for (let i = 0; i < n; i++) { const 
 function cuartos(E) {
   const { ZONES, CX, CZ } = C, L = [];
   ZONES.forEach((z, zi) => z.rects.forEach(r => {
-    const y0 = z.y0 || 0, y1 = r[4] === undefined ? y0 + 2.6 : r[4] < 0 ? y0 + 2.76 : r[4];
+    const y0 = z.y0 || 0, y1 = r[4] === undefined ? y0 + 3.05 : r[4] < 0 ? y0 + 3.21 : r[4];
     const q = { z: zi, n: z.name.split(' · ')[0], a: [r[0] - CX, y0, r[1] - CZ], b: [r[2] - CX, y1, r[3] - CZ] };
     if (/^cochera/i.test(z.name)) q.b[2] = Math.min(q.b[2], 19.76 - CZ);   // termina en la cara de adentro del portón: la de la calle lee la luz de afuera
     let up = 0, t = 0; for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) { const x = q.a[0] + (i + .5) / 6 * (q.b[0] - q.a[0]), zz = q.a[2] + (j + .5) / 6 * (q.b[2] - q.a[2]); t++; const h = rayo(E, x, y0 + 1.9, zz, 1e-5, 1, 1e-5, 9); if (h[1] >= 0) up++; }
@@ -199,11 +199,11 @@ function cuartos(E) {
   }));
   // rincones techados que ninguna zona cubre (un paso, el grueso de un muro corrido): se parten en rectangulos y son cuartos tambien
   const G = .1, nx = Math.ceil(12.8 / G), nz = Math.ceil(20.2 / G);
-  for (const y0 of [0, 2.8, 5.6]) { const libre = new Uint8Array(nx * nz);
+  for (const y0 of [0, 3.25, 6.5]) { const libre = new Uint8Array(nx * nz);
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const x = (i + .5) * G - .1 - CX, z = (j + .5) * G - .1 - CZ, y = y0 + 1.35; if (L.some(q => x > q.a[0] && x < q.b[0] && z > q.a[2] && z < q.b[2] && y > q.a[1] && y < q.b[1])) continue;
       const u = rayo(E, x, y, z, 1e-5, 1, 1e-5, 4.6); if (u[1] < 0 || !u[2]) continue; let h = 0, m = 0; for (let k = 0; k < 8; k++) { const a = k * .785 + .1, r = rayo(E, x, y, z, Math.cos(a), 1e-5, Math.sin(a), 9); if (r[1] >= 0) { if (r[2]) h++; else m++; } } if (h > 4 && m < 2) libre[j * nx + i] = 1; }
     for (let v = 0; v < 24; v++) { let mj = 0, me = null; const al = new Int32Array(nx); for (let j = 0; j < nz; j++) { for (let i = 0; i < nx; i++) al[i] = libre[j * nx + i] ? al[i] + 1 : 0; for (let i = 0; i < nx; i++) { let m = al[i]; for (let k = i; k >= 0 && m; k--) { m = Math.min(m, al[k]); const ar = m * (i - k + 1); if (ar > mj && m >= 4 && i - k + 1 >= 4) { mj = ar; me = [k, j - m + 1, i + 1, j + 1]; } } } }
-      if (!me || mj * G * G < .3) break; for (let j = me[1]; j < me[3]; j++) libre.fill(0, j * nx + me[0], j * nx + me[2]); L.push({ z: -1, n: 'paso', a: [me[0] * G - .1 - CX, y0, me[1] * G - .1 - CZ], b: [me[2] * G - .1 - CX, y0 + 2.6, me[3] * G - .1 - CZ], dentro: true }); } }
+      if (!me || mj * G * G < .3) break; for (let j = me[1]; j < me[3]; j++) libre.fill(0, j * nx + me[0], j * nx + me[2]); L.push({ z: -1, n: 'paso', a: [me[0] * G - .1 - CX, y0, me[1] * G - .1 - CZ], b: [me[2] * G - .1 - CX, y0 + 3.05, me[3] * G - .1 - CZ], dentro: true }); } }
   if (L.length > 126) throw Error('demasiados cuartos: ' + L.length);
   // el aire de afuera: una sola rejilla gruesa que envuelve la casa
   L.push({ z: -1, n: 'exterior', a: [-3.2 - CX, 0, -3.2 - CZ], b: [15.7 - CX, 11.2, 23.7 - CZ], dentro: false, ext: true });
@@ -220,7 +220,7 @@ function cuartos(E) {
     for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) for (const hy of [1.5, 1.8, 1.25]) { const X = c[0] + i / 8 * (q.b[0] - q.a[0]), Z = c[2] + j / 8 * (q.b[2] - q.a[2]), Y = q.a[1] + hy; let mn = 9, bf = 0; for (const d of DIRS) { const r = rayo(E, X, Y, Z, ...d, 9); if (r[1] >= 0) { mn = Math.min(mn, r[0]); if (!r[2] && !E.mats[E.M[E.idx[r[1]]]].doble) bf++; } }
       const s = bf > 2 ? -.5 : Math.min(mn, 1) - .06 * Math.hypot(i, j); if (s > bd) { bd = s; q.ojo = [X, Y, Z]; } } });
 }
-const cuartoEn = (E, x, y, z) => { const n = y < 2.72 ? 0 : y < 5.52 ? 1 : 2, i = Math.floor((x + C.CX - PL.x) / PL.c), j = Math.floor((z + C.CZ - PL.z) / PL.c), ext = E.cuartos[E.cuartos.length - 1]; if (i < 0 || j < 0 || i >= PL.nx || j >= PL.nz) return ext; const q = E.cuartos[E.plano[(n * PL.nz + j) * PL.nx + i] % 128]; return y > q.b[1] + .1 ? ext : q; };
+const cuartoEn = (E, x, y, z) => { const n = y < 3.12 ? 0 : y < 6.37 ? 1 : 2, i = Math.floor((x + C.CX - PL.x) / PL.c), j = Math.floor((z + C.CZ - PL.z) / PL.c), ext = E.cuartos[E.cuartos.length - 1]; if (i < 0 || j < 0 || i >= PL.nx || j >= PL.nz) return ext; const q = E.cuartos[E.plano[(n * PL.nz + j) * PL.nx + i] % 128]; return y > q.b[1] + .1 ? ext : q; };
 const ganaEn = (E, x, y, z) => gana(cuartoEn(E, x, y, z));
 /* plano de cuartos a 5 cm: en que cuarto esta cada punto y, cerca de un paso sin muro, cual es el vecino y cuanto pesa: los
    reflejos pasan de un cuarto al otro sin linea. valor = cuarto + vecino * 128 + peso * 16384 */

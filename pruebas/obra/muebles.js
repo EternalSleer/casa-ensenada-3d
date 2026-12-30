@@ -26,7 +26,7 @@ const ESCALERA = [9.03, 12.6, 9.4, 11.9];   // su barandal llega con la canceler
 const VERDE = /hoja|agave|strel|olive|corteza|pampa|eucalipto|verde$/i;
 
 function semana(p, i, verde) {
-  const [cx, , cz, w, nv, r, y0, y1] = p, x = cx + CX, y = cz + CZ, piso = nv ? 2.8 : 0;
+  const [cx, , cz, w, nv, r, y0, y1] = p, x = cx + CX, y = cz + CZ, piso = nv ? 3.25 : 0;
   if (w === 9) return nv ? 32.5 + 0.5 * azar(i) : 33.6 + 0.9 * clamp(y / 20, 0, 1);
   if (x > ESCALERA[0] && x < ESCALERA[1] && y > ESCALERA[2] && y < ESCALERA[3] && w !== 3 && r > 0.3) return nv ? 30.7 : 30.2;
   const q = CUARTOS.find((c) => c[0] === nv && x >= c[1] && x <= c[2] && y >= c[3] && y <= c[4]) || [nv, 0, 0, 0, 0, 34, 35], d = q[6] - q[5], alto = clamp((y0 - piso - 0.02) / 1.4, 0, 1);
@@ -120,12 +120,12 @@ export async function buildMuebles(R, env, phone) {
   { const g = new THREE.BufferGeometry(), w = new Float32Array(dib.w.length * 3); dib.w.forEach((a, i) => w.fill(a, i * 3, i * 3 + 3)); g.setAttribute('position', new THREE.Float32BufferAttribute(dib.p, 3)); g.setAttribute('aWeek', new THREE.BufferAttribute(w, 1)); g.setAttribute('aOut', new THREE.BufferAttribute(new Float32Array(w.length), 1));
     addMesh(group, g, { main: null, paper: DM.paper, nd: DM.ndFurn }); }
   // espejos: aquí reflejan el cielo y no el cuarto
-  J.espejos.forEach((e) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(e.p, 3)); g.setIndex(e.i); g.computeVertexNormals(); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(e.p.length / 3 * 2), 2)); stamp(g, e.p[1] > 2.8 ? 33.8 : 35); addMesh(group, g, { main: R.mirror, paper: null, nd: null }, { shadow: false }); });
+  J.espejos.forEach((e) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(e.p, 3)); g.setIndex(e.i); g.computeVertexNormals(); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(e.p.length / 3 * 2), 2)); stamp(g, e.p[1] > 3.25 ? 33.8 : 35); addMesh(group, g, { main: R.mirror, paper: null, nd: null }, { shadow: false }); });
 
   group.userData.emisores = emisores; group.userData.info = { tri, dibujo: dib.w.length, mallas: J.mallas.length, piezas: N };
   // las lámparas que de veras alumbran, en plano [x, alto, y] y su fuerza: arriba mientras se amuebla la planta alta, abajo hasta la entrega
   const L = (l) => l.map(([x, h, y, k]) => ({ p: V(x - CX, h, y - CZ), k }));
   group.userData.arriba = L([[8.9, 4.7, 18.3, 1], [10, 4.7, 14.9, 1], [3.9, 4.7, 10, 0.9], [10.2, 4.7, 6.7, 0.8]]);
-  group.userData.lights = L([[9.6, 2.0, 5.4, 1], [3.6, 1.9, 9.6, 1], [4.4, 1.9, 6.3, 0.9], [4.4, 4.2, 6.3, 1.1]]);
+  group.userData.lights = L([[9.6, 2.0, 5.4, 1], [3.6, 1.9, 9.6, 1], [4.4, 1.9, 6.3, 0.9], [4.4, 4.65, 6.3, 1.1]]);
   return group;
 }

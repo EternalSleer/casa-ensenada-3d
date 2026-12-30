@@ -3,7 +3,7 @@
 // El cargador es el programa escribiéndose. La hoja se dibuja semana a semana (los seis dibujos a la vez, cada uno hasta su semana).
 // El scroll se zambulle en el dibujo 01 hasta la calle frente al terreno todavía vacío (la obra no arranca hasta que el terreno terminó de
 // dibujarse) y luego recorre la obra mientras la casa sube, piso por piso: la cimentación paso a paso rodeando el lote (trazo, cepas, plantilla,
-// acero, zapatas, contratrabes, impermeabilizante, relleno, drenaje, plástico, malla y firme), los muros de block de planta baja pegados hilada por hilada, la cimbra y el armado de la losa 2.80,
+// acero, zapatas, contratrabes, impermeabilizante, relleno, drenaje, plástico, malla y firme), los muros de block de planta baja pegados hilada por hilada, la cimbra y el armado de la losa 3.25,
 // los muros de planta alta, el bosque de puntales de la sala de doble altura, la azotea y la caseta de su escalera, los aplanados y los acabados cuarto por cuarto,
 // y llega a la entrega en la semana 40; después se aleja hasta que la casa vuelve a ser el dibujo 06.
 //   ?v=12.5  salta a una posición del scroll, en alturas de pantalla      ?still   se salta el cargador y el dibujo, para fotos
@@ -88,7 +88,7 @@ setP(0.48); await raf();
 const cam = new THREE.PerspectiveCamera(2, 1, 1, 2000);
 const EYE_FOV = PHONE ? 74 : 66;   // lente abierta: en cada cuarto se ve el cuarto, no un pedazo de muro
 const PL = (x, h, y) => V(x - CX, h, y - CZ);   // plano [x, altura, y] -> mundo
-// la axonometría de la hoja: centrada en la casa entera (de -0.95 a 8.20 m) para que las láminas 04–06 no se recorten
+// la axonometría de la hoja: centrada en la casa entera (de -0.95 a 9.45 m) para que las láminas 04–06 no se recorten
 const K0 = { T: PL(6.245, 3.2, 10.3), az: 128, el: 33.5, h: 11.5, fov: 2 };
 // dentro del dibujo 01, las cepas llenando la pantalla
 const K1 = { T: PL(6.2, -0.5, 11.5), az: 128, el: 33.5, h: PHONE ? 15 : 8.0, fov: 2 };
@@ -121,27 +121,27 @@ const GUION = [
   [0.9, 7.4, ...ORB(119, 22, 11.5, [6.3, 1, 10.5])],
   [0.9, 7.9, ...ORB(144, 21.5, 11, [6.3, 1, 10.5]), [40, 118, 0]],
   // B  muros de planta baja por dentro, a ras de la corona (aún no hay losa): baño y recámara de abajo, comedor, sala y cocina
-  [0.84, 8.15, -1.2, 6.6, 16.5, 4.6, 0.8, 12.5],
-  [0.85, 8.4, 2.4, 4.1, 16.0, 3.6, 0.8, 11.6],
-  [0.8, 8.62, 3.6, 3.15, 14.0, 3.4, 0.7, 10.0, [46, 140, 0]],
-  [0.8, 8.85, 4.5, 3.05, 12.2, 3.6, 0.8, 8.0],
-  [0.8, 9.1, 5.0, 3.0, 10.2, 5.0, 0.8, 5.8],
-  [0.9, 9.35, 5.7, 3.0, 8.6, 9.8, 0.8, 6.8],
-  [0.9, 9.6, 7.0, 3.0, 7.2, 11.0, 0.9, 4.6],
-  [1.05, 9.85, 7.6, 3.1, 5.6, 10.4, 1.0, 8.8, [48, 170, 0]],
+  [0.84, 8.15, -1.2, 7.39, 16.5, 4.6, 0.80, 12.5],
+  [0.85, 8.4, 2.4, 4.55, 16.0, 3.6, 0.80, 11.6],
+  [0.8, 8.62, 3.6, 3.60, 14.0, 3.4, 0.70, 10.0, [46, 140, 0]],
+  [0.8, 8.85, 4.5, 3.50, 12.2, 3.6, 0.80, 8.0],
+  [0.8, 9.1, 5.0, 3.45, 10.2, 5.0, 0.80, 5.8],
+  [0.9, 9.35, 5.7, 3.45, 8.6, 9.8, 0.80, 6.8],
+  [0.9, 9.6, 7.0, 3.45, 7.2, 11.0, 0.90, 4.6],
+  [1.05, 9.85, 7.6, 3.55, 5.6, 10.4, 1.00, 8.8, [48, 170, 0]],
   // D2  planta baja a corona: sube de la cocina y orbita del poniente al jardín
-  [0.7, 9.95, 4.2, 5.8, 6.4, 8.8, 1.0, 9.4],
-  [0.94, 10.05, -2.6, 8.2, 7.6, 7.0, 1.0, 9.5],
+  [0.7, 9.95, 4.2, 6.42, 6.4, 8.8, 1.00, 9.4],
+  [0.94, 10.05, -2.6, 9.10, 7.6, 7.0, 1.00, 9.5],
   [0.77, 10.18, ...ORB(188, 20.5, 11.5), [40, 197, 0]],
   [0.85, 10.4, ...ORB(230, 20, 11.5)],
   [0.77, 10.65, ...ORB(264, 19, 10), [34, 250, 0]],
-  // C  bajo la cimbra de la losa 2.80: entra por el ventanal del jardín y sale de reversa
-  [0.72, 10.8, 5.6, 4.9, -2.5, 5.8, 1.6, 8.0],
-  [0.72, 11.0, 5.0, 1.75, 2.8, 5.6, 2.0, 10.0],
-  [0.72, 11.2, 5.2, 1.62, 6.2, 6.8, 2.4, 12.0],
-  [0.64, 11.35, 5.0, 1.62, 4.6, 7.0, 2.2, 11.0],
-  [0.64, 11.45, 5.2, 3.3, 0.3, 7.0, 2.4, 9.0],
-  // D3  casetón y armado, el colado de la 2.80 barre de punta a punta, anochece mientras fragua y amanece
+  // C  bajo la cimbra de la losa 3.25: entra por el ventanal del jardín y sale de reversa
+  [0.72, 10.8, 5.6, 6.00, -2.5, 5.8, 1.60, 8.0],
+  [0.72, 11.0, 5.0, 1.95, 2.8, 5.6, 2.00, 10.0],
+  [0.72, 11.2, 5.2, 1.62, 6.2, 6.8, 2.52, 12.0],
+  [0.64, 11.35, 5.0, 1.62, 4.6, 7.0, 2.20, 11.0],
+  [0.64, 11.45, 5.2, 4.00, 0.3, 7.0, 2.52, 9.0],
+  // D3  casetón y armado, el colado de la 3.25 barre de punta a punta, anochece mientras fragua y amanece
   [1.04, 11.8, ...ORB(250, 19.5, 11.5), [36, 247, 0]],
   [1.14, 12.55, ...ORB(232, 20, 12.5), [30, 240, 0]],
   [0.76, 13.1, ...ORB(217, 20.5, 13), [20, 245, 0]],
@@ -150,24 +150,24 @@ const GUION = [
   [0.6, 13.68, ...ORB(188, 20.5, 12.5), [3, 92, 1]],
   [0.85, 13.8, ...ORB(178, 20, 12), [12, 94, 0]],
   // E  muros de planta alta cuarto por cuarto, a ras de la corona (todavía sin losa encima): sala TV, doble altura, recámara 3, baño, escalera, máster y recámara 2
-  [0.72, 13.9, -1.0, 9.5, 13.5, 6.5, 3.0, 8.0],
-  [0.72, 14.1, 2.6, 7.0, 11.4, 4.8, 3.3, 7.0, [30, 99, 0]],
-  [0.7, 14.35, 4.6, 6.4, 9.8, 7.5, 3.2, 6.0],
-  [0.7, 14.6, 6.8, 6.3, 8.8, 9.8, 3.1, 3.8],
-  [0.7, 14.85, 8.2, 6.3, 7.2, 10.4, 3.0, 2.2],
-  [0.8, 15.1, 9.0, 6.3, 5.8, 11.4, 3.0, 3.0],
-  [0.9, 15.35, 9.2, 6.3, 6.8, 12.0, 3.0, 9.4],
-  [0.9, 15.6, 8.6, 6.3, 9.0, 10.2, 3.0, 13.4, [50, 129, 0]],
-  [0.9, 15.9, 7.7, 6.3, 11.4, 9.6, 3.0, 15.4],
-  [0.9, 16.2, 6.6, 6.3, 13.2, 4.0, 3.0, 15.4],
-  [0.9, 16.5, 5.8, 6.3, 14.6, 4.0, 3.0, 17.6],
-  [0.9, 16.8, 6.8, 6.4, 15.8, 9.6, 3.0, 17.4],
-  [0.8, 17.05, 7.8, 7.6, 16.8, 8.2, 3.0, 12.4, [40, 170, 0]],
+  [0.72, 13.9, -1.0, 10.40, 13.5, 6.5, 3.45, 8.0],
+  [0.72, 14.1, 2.6, 7.88, 11.4, 4.8, 3.75, 7.0, [30, 99, 0]],
+  [0.7, 14.35, 4.6, 7.15, 9.8, 7.5, 3.65, 6.0],
+  [0.7, 14.6, 6.8, 7.03, 8.8, 9.8, 3.55, 3.8],
+  [0.7, 14.85, 8.2, 7.03, 7.2, 10.4, 3.45, 2.2],
+  [0.8, 15.1, 9.0, 7.03, 5.8, 11.4, 3.45, 3.0],
+  [0.9, 15.35, 9.2, 7.03, 6.8, 12.0, 3.45, 9.4],
+  [0.9, 15.6, 8.6, 7.03, 9.0, 10.2, 3.45, 13.4, [50, 129, 0]],
+  [0.9, 15.9, 7.7, 7.03, 11.4, 9.6, 3.45, 15.4],
+  [0.9, 16.2, 6.6, 7.03, 13.2, 4.0, 3.45, 15.4],
+  [0.9, 16.5, 5.8, 7.03, 14.6, 4.0, 3.45, 17.6],
+  [0.9, 16.8, 6.8, 7.15, 15.8, 9.6, 3.45, 17.4],
+  [0.8, 17.05, 7.8, 8.50, 16.8, 8.2, 3.45, 12.4, [40, 170, 0]],
   // D4  sale por arriba antes de que llegue la cimbra: dos plantas de block desde la calle
-  [0.85, 17.15, 7.0, 10.6, 19.0, 6.6, 3.0, 11.0],
+  [0.85, 17.15, 7.0, 11.50, 19.0, 6.6, 3.45, 11.0],
   [0.94, 17.35, ...ORB(98, 22, 12, [6.3, 2.5, 11]), [34, 188, 0]],
   [0.94, 17.75, ...ORB(80, 22, 11.5, [6.3, 2.5, 11])],
-  // D5  cimbra, armado y colado de la 5.60, segundo anochecer
+  // D5  cimbra, armado y colado de la 6.50, segundo anochecer
   [1.4, 18.3, ...ORB(92, 21, 13, [6.5, 3, 11]), [34, 211, 0]],
   [1.17, 18.8, ...ORB(105, 21, 14, [6.5, 3, 11]), [27, 236, 0]],
   [1.17, 19.35, ...ORB(120, 21.5, 14, [6.5, 3, 11]), [16, 247, 0]],
@@ -176,11 +176,11 @@ const GUION = [
   [0.6, 19.88, ...ORB(149, 21, 13, [6.5, 3, 11]), [3, 92, 1]],
   [0.75, 20.0, ...ORB(159, 20.5, 12.5, [6.5, 3, 11]), [12, 94, 0]],
   // H  azotea: la caseta de la escalera y los pretiles, a pie sobre la losa
-  [0.96, 20.3, 0.0, 10.5, 9.5, 7.0, 6.0, 11.5, [28, 104, 0]],
-  [0.8, 20.7, 4.00, 7.70, 8.2, 9.4, 6.3, 10.6],
-  [0.75, 21.2, 5.40, 7.25, 7.6, 10.0, 6.7, 10.8],
-  [0.85, 21.8, 5.00, 7.35, 11.0, 10.0, 6.8, 10.6, [46, 140, 0]],
-  [0.88, 22.8, 4.20, 9.80, 13.4, 9.4, 7.7, 10.6],
+  [0.96, 20.3, 0.0, 11.40, 9.5, 7.0, 6.66, 11.5, [28, 104, 0]],
+  [0.8, 20.7, 4.00, 8.60, 8.2, 9.4, 7.03, 10.6],
+  [0.75, 21.2, 5.40, 8.15, 7.6, 10.0, 7.51, 10.8],
+  [0.85, 21.8, 5.00, 8.25, 11.0, 10.0, 7.64, 10.6, [46, 140, 0]],
+  [0.88, 22.8, 4.20, 10.70, 13.4, 9.4, 8.60, 10.6],
   // D6  el techo de la caseta colado, la casa completa en bruto y el tercer anochecer
   [1.17, 23.2, ...ORB(190, 20.5, 14, [6.5, 3.5, 11]), [28, 245, 0]],
   [0.9, 23.8, ...ORB(180, 21, 15, [6.5, 3.5, 11]), [17, 256, 0]],
@@ -196,43 +196,43 @@ const GUION = [
   [0.92, 29.8, ...ORB(224, 20, 11, [6.5, 3, 11]), [45, 211, 0]],
   [0.92, 30.8, ...ORB(250, 19, 11.5, [6.5, 3, 11])],
   // I  acabados con tiempo: azotea, bajada a pie por la escalera de la caseta, recámara principal, sala TV, y por la doble altura a la cocina, el estudio, el comedor y la sala
-  [0.96, 31.35, 2.6, 9.60, 2.8, 6.0, 5.6, 11.0, [50, 155, 0]],
-  [0.9, 31.75, 4.0, 8.10, 6.6, 8.4, 5.9, 11.4],
-  [0.9, 32.1, 5.6, 7.35, 9.4, 10.6, 6.4, 10.5],
-  [0.7, 32.35, 6.9, 7.22, 10.1, 11.6, 5.9, 10.25],
-  [0.5, 32.45, 8.2, 7.16, 10.14, 12.0, 5.2, 10.2],
-  [0.5, 32.55, 9.5, 6.90, 10.06, 12.2, 4.6, 10.5],
-  [0.5, 32.65, 10.8, 6.15, 10.08, 12.1, 4.3, 11.3],
-  [0.45, 32.72, 11.62, 5.85, 10.62, 10.8, 4.2, 11.4],
-  [0.45, 32.8, 10.9, 5.55, 11.17, 8.6, 3.9, 11.3],
-  [0.5, 32.9, 9.7, 4.85, 11.18, 6.9, 3.8, 11.4],
-  [0.55, 33.0, 8.72, 4.44, 10.95, 8.0, 3.9, 14.0],
-  [0.6, 33.15, 8.62, 4.42, 11.9, 9.4, 3.8, 15.6],
-  [0.95, 33.5, 8.70, 4.42, 13.2, 10.8, 3.6, 15.8],
-  [1.05, 33.95, 8.80, 4.42, 15.2, 9.8, 3.6, 19.0],
-  [1.05, 34.3, 8.55, 4.42, 16.6, 11.0, 3.6, 14.6],
-  [0.95, 34.5, 8.70, 4.42, 14.4, 8.7, 4.0, 10.4],
-  [0.8, 34.6, 8.62, 4.42, 11.9, 7.0, 3.9, 9.4],
-  [0.75, 34.72, 7.50, 4.42, 10.6, 3.6, 3.6, 9.8],
-  [0.95, 34.95, 5.70, 4.42, 10.3, 3.0, 3.5, 8.8],
-  [0.8, 35.03, 5.25, 4.66, 8.75, 4.4, 2.2, 5.4],
-  [0.6, 35.08, 4.90, 4.40, 7.5, 5.0, 1.2, 4.6],
-  [0.7, 35.14, 5.10, 3.10, 6.5, 8.0, 1.2, 5.4],
-  [0.7, 35.22, 6.20, 1.95, 6.0, 11.0, 1.1, 6.0, [38, 200, 0]],
+  [0.96, 31.35, 2.6, 10.50, 2.8, 6.0, 6.18, 11.0, [50, 155, 0]],
+  [0.9, 31.75, 4.0, 9.00, 6.6, 8.4, 6.54, 11.4],
+  [0.9, 32.1, 5.6, 8.25, 9.4, 10.6, 7.15, 10.5],
+  [0.7, 32.35, 6.9, 8.12, 10.1, 11.6, 6.54, 10.25],
+  [0.5, 32.45, 8.2, 8.06, 10.14, 12.0, 5.69, 10.2],
+  [0.5, 32.55, 9.5, 7.76, 10.06, 12.2, 5.05, 10.5],
+  [0.5, 32.65, 10.8, 6.84, 10.08, 12.1, 4.75, 11.3],
+  [0.45, 32.72, 11.62, 6.48, 10.62, 10.8, 4.65, 11.4],
+  [0.45, 32.8, 10.9, 6.12, 11.17, 8.6, 4.35, 11.3],
+  [0.5, 32.9, 9.7, 5.30, 11.18, 6.9, 4.25, 11.4],
+  [0.55, 33.0, 8.72, 4.89, 10.95, 8.0, 4.35, 14.0],
+  [0.6, 33.15, 8.62, 4.87, 11.9, 9.4, 4.25, 15.6],
+  [0.95, 33.5, 8.70, 4.87, 13.2, 10.8, 4.05, 15.8],
+  [1.05, 33.95, 8.80, 4.87, 15.2, 9.8, 4.05, 19.0],
+  [1.05, 34.3, 8.55, 4.87, 16.6, 11.0, 4.05, 14.6],
+  [0.95, 34.5, 8.70, 4.87, 14.4, 8.7, 4.45, 10.4],
+  [0.8, 34.6, 8.62, 4.87, 11.9, 7.0, 4.35, 9.4],
+  [0.75, 34.72, 7.50, 4.87, 10.6, 3.6, 4.05, 9.8],
+  [0.95, 34.95, 5.70, 4.87, 10.3, 3.0, 3.95, 8.8],
+  [0.8, 35.03, 5.25, 5.11, 8.75, 4.4, 2.20, 5.4],
+  [0.6, 35.08, 4.90, 4.85, 7.5, 5.0, 1.20, 4.6],
+  [0.7, 35.14, 5.10, 3.55, 6.5, 8.0, 1.20, 5.4],
+  [0.7, 35.22, 6.20, 1.95, 6.0, 11.0, 1.10, 6.0, [38, 200, 0]],
   [0.95, 35.65, 8.10, 1.66, 5.2, 11.3, 1.05, 7.4],
-  [1.15, 36.0, 8.40, 1.66, 7.2, 10.9, 1.0, 9.6],
-  [0.8, 36.12, 7.90, 1.66, 9.0, 7.4, 1.2, 13.2],
-  [0.6, 36.18, 7.15, 1.66, 10.6, 5.0, 1.2, 13.0],
-  [0.5, 36.24, 6.60, 1.66, 11.42, 3.2, 1.2, 13.0],
-  [0.55, 36.32, 5.60, 1.66, 11.46, 2.9, 1.1, 13.4],
-  [1.1, 36.8, 5.00, 1.64, 11.9, 2.7, 1.1, 13.4],
-  [0.9, 36.88, 5.70, 1.66, 11.46, 3.0, 1.2, 12.4],
-  [0.6, 36.95, 6.85, 1.66, 11.1, 4.6, 1.2, 8.8],
+  [1.15, 36.0, 8.40, 1.66, 7.2, 10.9, 1.00, 9.6],
+  [0.8, 36.12, 7.90, 1.66, 9.0, 7.4, 1.20, 13.2],
+  [0.6, 36.18, 7.15, 1.66, 10.6, 5.0, 1.20, 13.0],
+  [0.5, 36.24, 6.60, 1.66, 11.42, 3.2, 1.20, 13.0],
+  [0.55, 36.32, 5.60, 1.66, 11.46, 2.9, 1.10, 13.4],
+  [1.1, 36.8, 5.00, 1.64, 11.9, 2.7, 1.10, 13.4],
+  [0.9, 36.88, 5.70, 1.66, 11.46, 3.0, 1.20, 12.4],
+  [0.6, 36.95, 6.85, 1.66, 11.1, 4.6, 1.20, 8.8],
   [0.8, 37.3, 6.90, 1.62, 9.8, 3.3, 1.05, 9.3],
-  [0.95, 37.75, 7.30, 1.64, 8.8, 3.0, 1.2, 7.8, [28, 245, 0]],
-  [0.95, 38.4, 8.00, 1.66, 7.9, 2.6, 1.6, 6.2],
-  [0.95, 39.2, 8.40, 1.66, 7.2, 2.3, 2.1, 5.9],
-  [0.85, 40.0, 8.50, 1.66, 6.6, 2.2, 2.1, 5.8, [21, 250, 0]],
+  [0.95, 37.75, 7.30, 1.64, 8.8, 3.0, 1.20, 7.8, [28, 245, 0]],
+  [0.95, 38.4, 8.00, 1.66, 7.9, 2.6, 1.60, 6.2],
+  [0.95, 39.2, 8.40, 1.66, 7.2, 2.3, 2.10, 5.9],
+  [0.85, 40.0, 8.50, 1.66, 6.6, 2.2, 2.10, 5.8, [21, 250, 0]],
 ];
 // en celular la lente vertical corta los lados: las tomas lejanas se alejan un poco más
 const farOut = (e, l) => {
@@ -314,8 +314,8 @@ const KF_EYE = 1.65;
 // rodea por el poniente mirándola y baja a la calle frente a la fachada. La mirada gira siempre hacia el mismo lado (≈320° en total),
 // así no hay vaivenes. Llaves [t 0–1, ojo x, altura, y, mira x, altura, y] del plano, curva suave como LEGS.
 const FACE_KEYS = [
-  [0, 8.50, 1.66, 6.60, 2.2, 2.1, 5.8], [0.10, 8.62, 1.70, 5.20, 4.6, 1.5, 1.8], [0.165, 9.45, 1.74, 4.35, 5.4, 1.5, 1.0], [0.215, 9.75, 1.75, 3.50, 5.4, 1.6, 1.2], [0.25, 9.35, 1.75, 3.12, 5.4, 1.7, 2.1], [0.34, 8.10, 1.85, 3.05, 4.2, 1.9, 3.4],
-  [0.405, 7.00, 2.4, 1.8, 2.3, 2.3, 5.8], [0.59, 5.55, 4.8, -1.4, 5.5, 2.8, 9.5], [0.67, -1.5, 9.5, 1.0, 6.6, 3.0, 10.0], [0.79, -6.5, 13.0, 12.5, 6.8, 2.15, 13.0], [0.885, -2.0, 10.6, 26.0, 6.8, 3.3, 17.5], [1.0, ...FRONT_EYE, 6.7, 3.5, 19.3],
+  [0, 8.50, 1.66, 6.60, 2.2, 2.10, 5.8], [0.10, 8.62, 1.70, 5.20, 4.6, 1.50, 1.8], [0.165, 9.45, 1.74, 4.35, 5.4, 1.50, 1.0], [0.215, 9.75, 1.75, 3.50, 5.4, 1.60, 1.2], [0.25, 9.35, 1.75, 3.12, 5.4, 1.70, 2.1], [0.34, 8.10, 1.85, 3.05, 4.2, 1.90, 3.4],
+  [0.405, 7.00, 2.52, 1.8, 2.3, 2.36, 5.8], [0.59, 5.55, 5.25, -1.4, 5.5, 3.19, 9.5], [0.67, -1.5, 10.40, 1.0, 6.6, 3.45, 10.0], [0.79, -6.5, 13.90, 12.5, 6.8, 2.15, 13.0], [0.885, -2.0, 11.50, 26.0, 6.8, 3.75, 17.5], [1.0, ...FRONT_EYE, 6.7, 3.5, 19.3],
 ];
 const FACE_P = new THREE.CatmullRomCurve3(FACE_KEYS.map((k) => PL(k[1], k[2], k[3])), false, 'centripetal');
 const FACE_L = new THREE.CatmullRomCurve3(FACE_KEYS.map((k) => PL(k[4], k[5], k[6])), false, 'centripetal');
@@ -404,7 +404,7 @@ const HEMI = { day: [C('#d2e0ee'), C('#8b7a63')], night: [C('#7d9be0'), C('#514a
 const GLASS = { day: C('#cfe2e6'), lit: C('#ffb35c') };
 // la obra de noche: las lámparas de la entrega sirven de lámparas de obra y se mudan de etapa cuando están apagadas [x, altura, y]
 const WORK = [
-  [[4.4, 1.9, 6.2], [8.0, 4.2, 9.5], [3.8, 1.9, 13.4], [8.0, 4.2, 16.0]],
+  [[4.4, 1.9, 6.2], [8.0, 4.5, 9.5], [3.8, 1.9, 13.4], [8.0, 4.5, 16.0]],
   [[3.8, 4.4, 6.0], [9.5, 6.9, 10.0], [3.8, 4.4, 15.0], [7.0, 6.9, 17.0]],
   [[3.8, 7.0, 7.0], [9.0, 7.2, 10.6], [4.0, 4.4, 14.0], [10.0, 7.6, 15.0]],
 ].map((l) => l.map((p) => PL(...p)));
@@ -593,8 +593,8 @@ function chipFor(v, week, pour, diving) {
     const P = walkAt(v).P, eye = P.y, px = P.x + CX, py = P.z + CZ;
     const drone = eye > 10.8 || px < -1 || px > 13.6 || py < -2 || py > 21.5;
     // la planta nunca va por delante de la obra; mirando desde muy arriba de la planta en curso es una vista general
-    const top = week < 13.6 ? 0 : week < 19.8 ? 1 : 2, lv = Math.min(top, eye < 3.3 ? 0 : eye < 6.5 && !(week > 20 && eye > 5.95) ? 1 : 2);
-    const room = roomAt(px, py, lv), air = drone || (top < 2 && eye > top * 2.8 + 5) || (top === 2 && lv > 0 && !room && (px < 1.43 || py < 4.2));
+    const top = week < 13.6 ? 0 : week < 19.8 ? 1 : 2, lv = Math.min(top, eye < 3.75 ? 0 : eye < 7.35 && !(week > 20 && eye > 6.8) ? 1 : 2);
+    const room = roomAt(px, py, lv), air = drone || (top < 2 && eye > top * 3.25 + 5) || (top === 2 && lv > 0 && !room && (px < 1.43 || py < 4.2));
     const floor = week < 6.3 ? 'Cimentación' : air ? 'Vista general' : ['Planta baja', 'Planta alta', 'Azotea'][lv] + room;
     const pre = wk + (PHONE ? '' : floor + ' &nbsp;//&nbsp; ');
     const B = WORLD.blocksAt ? WORLD.blocksAt(week) : null;   // { pb: [n, N], pa: [n, N], t: [n, N] }
@@ -614,15 +614,15 @@ function chipFor(v, week, pour, diving) {
     else if (week < 5.9) t = ph('Cisterna de 5,000 L · colado de la tapa', 'Cisterna · colado de la tapa');
     else if (week < 6.3) t = 'Firme de planta baja · 10 cm';
     else if (week < 10.6) t = pz('pb', ph('Muros de block 15 × 20 × 40 · hilada por hilada', 'Block'));
-    else if (week < 11.2) t = `${ph('Cimbra de losa N.P.T. 2.80', 'Cimbra 2.80')}${n ? ` · ${n} puntales` : ''}`;
-    else if (week < 12.5) t = ph('Armado de losa · casetón, nervaduras y malla', 'Armado de losa 2.80');
-    else if (week < 13.6) t = 'Colado de losa N.P.T. 2.80';
+    else if (week < 11.2) t = `${ph('Cimbra de losa N.P.T. 3.25', 'Cimbra 3.25')}${n ? ` · ${n} puntales` : ''}`;
+    else if (week < 12.5) t = ph('Armado de losa · casetón, nervaduras y malla', 'Armado de losa 3.25');
+    else if (week < 13.6) t = 'Colado de losa N.P.T. 3.25';
     else if (week < 17.2) t = pz('pa', ph('Muros de block de planta alta · castillos y dalas', 'Block PA'));
-    else if (week < 17.9) t = `${ph('Cimbra de losa N.P.T. 5.60', 'Cimbra 5.60')}${n ? ` · ${n} puntales` : ''}`;
-    else if (week < 18.8) t = 'Armado de losa N.P.T. 5.60';
-    else if (week < 19.8) t = 'Colado de losa N.P.T. 5.60';
+    else if (week < 17.9) t = `${ph('Cimbra de losa N.P.T. 6.50', 'Cimbra 6.50')}${n ? ` · ${n} puntales` : ''}`;
+    else if (week < 18.8) t = 'Armado de losa N.P.T. 6.50';
+    else if (week < 19.8) t = 'Colado de losa N.P.T. 6.50';
     else if (week < 22.6) t = pz('t', ph('Caseta de la escalera y pretiles de la azotea', 'Caseta y pretiles'));
-    else if (week < 23.8) t = ph('Cimbra y armado del techo de la caseta N.P.T. 8.20', 'Cimbra y armado de la caseta');
+    else if (week < 23.8) t = ph('Cimbra y armado del techo de la caseta N.P.T. 9.45', 'Cimbra y armado de la caseta');
     else if (week < 24.55) t = 'Colado del techo de la caseta';
     else if (week < 26.6) t = ph('Impermeabilizante y aplanados de mortero', 'Impermeabilizante y aplanados');
     else if (week < 28) t = 'Aplanados sobre el block';

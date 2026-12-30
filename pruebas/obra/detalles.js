@@ -93,8 +93,8 @@ export function buildDetalles(R) {
 
   // ================================================================ ducto y bajadas (A2, B17)
   {
-    cyl('pvc', 12.1, 12.8, 2.86, F2 + 0.7, 0.055, (x, y) => 14.0 + 3.0 * Math.max(0, Math.min(1, (y - 2.86) / 2.8)), 0, false, 10);   // sanitaria con su ventilación
-    cyl('pvc', 12.25, 13.35, 2.86, F2 + 0.02, 0.045, 25.0, 0, false, 10);
+    cyl('pvc', 12.1, 12.8, 3.31, F2 + 0.7, 0.055, (x, y) => 14.0 + 3.0 * Math.max(0, Math.min(1, (y - 3.31) / 3.25)), 0, false, 10);   // sanitaria con su ventilación
+    cyl('pvc', 12.25, 13.35, 3.31, F2 + 0.02, 0.045, 25.0, 0, false, 10);
     for (let y = 11.92; y < 13.8; y += 0.12) box('steel', 11.9, 12.4, y, y + 0.035, F2 + 0.506, F2 + 0.524, 26.7);   // rejilla sobre el murete
     for (const x of [11.95, 12.33]) box('steel', x, x + 0.03, 11.9, 13.82, F2 + 0.526, F2 + 0.536, 26.7);
   }
@@ -103,12 +103,12 @@ export function buildDetalles(R) {
   {
     const muro = (a, b, o0, o1, hd) => {   // [x, y] a [x, y]; entre o0 y o1 (metros desde a) queda el paso, con dintel desde hd
       const L = Math.hypot(b[0] - a[0], b[1] - a[1]), th = -Math.atan2(b[1] - a[1], b[0] - a[0]), hoja = (mat, u0, u1, h0, h1, t, wk, out) => { const g = new THREE.BoxGeometry(u1 - u0, h1 - h0, t); g.translate((u0 + u1) / 2, (h0 + h1) / 2, 0); g.rotateY(th); g.translate(X(a[0]), 0, Z(a[1])); add(mat, g, wk, out); };
-      for (const [u0, u1, h0, h1] of o1 ? [[0, o0, 0, 2.55], [o1, L, 0, 2.55], [o0, o1, hd, 2.55]] : [[0, L, 0, 2.55]]) hoja('plaster', u0, u1, h0, h1, 0.1, 25.9);
-      for (let u = 0.02; u < L; u += 0.4) if (!o1 || u < o0 || u > o1) hoja('galv', u, u + 0.04, 0.01, 2.53, 0.064, 25.1, 26.1);   // postes metálicos antes del panel
+      for (const [u0, u1, h0, h1] of o1 ? [[0, o0, 0, 3.00], [o1, L, 0, 3.00], [o0, o1, hd, 3.00]] : [[0, L, 0, 3.00]]) hoja('plaster', u0, u1, h0, h1, 0.1, 25.9);
+      for (let u = 0.02; u < L; u += 0.4) if (!o1 || u < o0 || u > o1) hoja('galv', u, u + 0.04, 0.01, 2.98, 0.064, 25.1, 26.1);   // postes metálicos antes del panel
       if (o1) for (const [u0, u1, h0, h1] of [[o0 - 0.05, o0, 0, hd + 0.05], [o1, o1 + 0.05, 0, hd + 0.05], [o0, o1, hd, hd + 0.05]]) hoja('white', u0, u1, h0, h1, 0.128, 32.4);
     };
     muro([10.85, 9.5], [10.85, 8.75]); muro([11.7, 7.9], [12.49, 7.9]); muro([10.85, 8.75], [11.7, 7.9], 0.226, 0.976, 2.2);
-    for (const [x, y] of [[10.85, 8.75], [11.7, 7.9]]) cyl('plaster', x, y, 0, 2.55, 0.05, 25.9, 0, true, 20);
+    for (const [x, y] of [[10.85, 8.75], [11.7, 7.9]]) cyl('plaster', x, y, 0, 3.00, 0.05, 25.9, 0, true, 20);
   }
 
   // ================================================================ pisos claros de los baños y grava del pasillo lateral

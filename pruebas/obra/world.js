@@ -431,7 +431,7 @@ const WEEKLY_APL = (s) => {
   s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec3 vAp;\nvoid main() {\n  vAp = position;');
   s.fragmentShader = s.fragmentShader.replace('void main() {', `varying vec3 vAp;
 void main() {
-  float au = vAp.x + vAp.z, ah = mod(vAp.y - .02, 2.8) / 2.8;
+  float au = vAp.x + vAp.z, ah = mod(vAp.y - .02, 3.25) / 3.25;
   float as = fract(sin(floor(au / .5) * 91.7) * 4375.5);
   float aoff = .25 * ah + .11 * as + .006 * (1. + sin(vAp.y * 23. + au * 9.) * sin(vAp.y * 11. - au * 17.)) + .02 * pow(abs(fract(au / .5) - .5) * 2., 4.);
   float age = uNow - vWk - aoff;
@@ -478,8 +478,8 @@ function litWindows(m) {
     s.fragmentShader = s.fragmentShader.replace('void main() {', 'uniform float uLit; varying vec3 vGl;\nfloat glH(vec3 p){ return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }\nvoid main() {')
       .replace('#include <map_fragment>', `#include <map_fragment>
   if (uLit > 0.) {
-    float u = vGl.x + vGl.z, ly = mod(vGl.y, 2.8);
-    vec3 room = floor(vec3((vGl.x + 4.9) / 3.1, vGl.y / 2.8, (vGl.z + 6.3) / 3.4));
+    float u = vGl.x + vGl.z, ly = mod(vGl.y, 3.25);
+    vec3 room = floor(vec3((vGl.x + 4.9) / 3.1, vGl.y / 3.25, (vGl.z + 6.3) / 3.4));
     float r1 = glH(room), r2 = glH(room + 7.), k = .34 + .74 * r1;
     float cu = fract(u / 1.45 + r2);
     if (r2 > .3 && cu < .36) k = mix(k, .55 + .25 * r1, .7) * (.82 + .18 * sin(u * 46.));
@@ -694,20 +694,20 @@ function partWeeks(p) {
   switch (p.k) {
     case 'firme': return (x, y, z) => FIRME(x, z);
     case 'slab': return p.lvl === 1 ? aff(12.6, 1.0) : p.lvl === 2 ? aff(18.8, 1.0) : aff(23.8, 0.6);
-    case 'stair': return p.st === 2 ? aff(17.3, 0, 0.3, 2.8, 2.8) : aff(13.8, 0, 0.5, 0, 2.8);
-    case 'trabe': return aff(12.6, 1.0);   // T2: se cuela con la losa 2.80
+    case 'stair': return p.st === 2 ? aff(17.3, 0, 0.3, 3.25, 3.25) : aff(13.8, 0, 0.5, 0, 3.25);
+    case 'trabe': return aff(12.6, 1.0);   // T2: se cuela con la losa 3.25
     case 'barda': case 'struct':
       if (p.wid !== undefined && OBRA) return OBRA.bandWeek(p.wid, p.b);
-      if (p.b[1] >= 8.19) return aff(24.8, 0.4);   // murete del ducto en la azotea
-      if (p.k === 'barda') return aff(6.8, 2.6, 0.2, 0, 2.4);
-      if (p.lvl === 0) return aff(6.2, 3.0, 0.5, 0, 2.55);
-      if (p.lvl === 1) return aff(13.2, 3.0, 0.4, 2.55, 2.8);
-      return p.b[4] <= 6.85 ? aff(21.6, 0.8, 0.1, 5.6, 1.2) : aff(19.6, 1.6, 0.3, 5.6, 2.35);   // pretiles / muros de la terraza
+      if (p.b[1] >= 9.40) return aff(24.8, 0.4);   // murete del ducto en la azotea
+      if (p.k === 'barda') return aff(6.8, 2.6, 0.2, 0, 3.0);
+      if (p.lvl === 0) return aff(6.2, 3.0, 0.5, 0, 3.0);
+      if (p.lvl === 1) return aff(13.2, 3.0, 0.4, 3.0, 3.25);
+      return p.b[4] <= 7.45 ? aff(21.6, 0.8, 0.1, 6.5, 1.2) : aff(19.6, 1.6, 0.3, 6.5, 2.7);   // pretiles / muros de la terraza
     case 'columna': return aff(26.9, 0.3);   // postes de la pérgola: ya con la membrana y el aplanado
     case 'frame': case 'glass':
       if (p.lvl === 0) return aff(28.0, 1.2);
       if (p.lvl === 1) return aff(29.4, 1.0);
-      return p.b[4] <= 6.75 ? aff(30.6, 0.5) : aff(30.2, 0.8);   // barandal de vidrio / cancelería de la terraza
+      return p.b[4] <= 7.35 ? aff(30.6, 0.5) : aff(30.2, 0.8);   // barandal de vidrio / cancelería de la terraza
     case 'pergola': return aff(27.2, 0.8);   // (buildHouse la vuelve constante viga por viga)
     case 'dframe': return aff(32.0, 0.8);
     case 'fachada': {
@@ -734,7 +734,7 @@ function partWeeks(p) {
 // acabados: capa de 2.5 mm sobre la estructura; el bruto desaparece cuando llega el acabado.
 // Los aplanados cubren el block: de la terraza hacia abajo (finPl(lvl) = nivel del muro)
 const finPl = (lvl) => (lvl <= 0 ? aff(26.0, 1.6) : lvl === 1 ? aff(25.2, 1.6) : lvl === 2 ? aff(24.6, 1.0) : aff(26.2, 0.6));   // 3: pretil de azotea (sube desde 24.6)
-const lvlFin = (p) => (p.b[1] >= 8.19 ? 3 : p.lvl);
+const lvlFin = (p) => (p.b[1] >= 9.40 ? 3 : p.lvl);
 const FIN = {
   oak: (x, y, z) => (y < 2.5 ? 30.0 + 1.2 * sOf(z) : 30.8 + 1.0 * sOf(z)),
   travertine: (x, y, z) => (y > 5 ? 31.9 + 0.8 * sOf(z) : 31.0 + 1.0 * sOf(z)),   // la loseta de la terraza llega cuando la camara esta ahi
@@ -896,7 +896,7 @@ function wholePieces(boxes) {
     for (const p of g) { p.weeks = () => w; p.fall = [0.35, 0.36]; }
   }
   // barandal de vidrio: arranca en el piso y no pasa de 1.15 m; es transparente, no una ventana encendida
-  for (const p of boxes) if (p.k === 'glass' && p.b[4] - p.b[1] <= 1.15 && [2.8, 5.6].some((f) => Math.abs(p.b[1] - f) < 0.06)) p.m = 'glassR';
+  for (const p of boxes) if (p.k === 'glass' && p.b[4] - p.b[1] <= 1.15 && [3.25, 6.5].some((f) => Math.abs(p.b[1] - f) < 0.06)) p.m = 'glassR';
   for (const p of boxes) if (p.k === 'gate') { p.fall = [0.35, 0.3]; }
   const perg = boxes.filter((p) => p.k === 'pergola').sort((a, b) => Math.round(a.b[1] * 20) - Math.round(b.b[1] * 20) || (a.b[0] + a.b[2]) - (b.b[0] + b.b[2]));
   perg.forEach((p, i) => { const w = 27.2 + 0.8 * (i / Math.max(1, perg.length - 1)); p.weeks = () => w; p.fall = [1.2, 0.3]; });
@@ -969,22 +969,22 @@ async function buildHouse(group, R, samples, tick, phone) {
 // Cada entrada [x0, x1, y0, y1, yb, yt, [semana de llegada], semana de salida]: x e y son del plano (como en index.html),
 // yb..yt la altura que apuntalan. La losa de arriba y el apoyo de abajo dan la forma del triplay y dónde puede haber poste.
 export const PROPS = [
-  [5.9, 12.3, 14.0, 19.7, 0, 2.55, [10.4, 11.0], 19.2],       // cochera, bajo la losa 2.80
-  [1.6, 5.75, 8.4, 17.2, 0, 2.55, [10.5, 11.0], 19.3],        // comedor, recámara de abajo y su baño
-  [5.85, 9.0, 8.4, 13.9, 0, 2.55, [10.5, 11.0], 19.3],        // vestíbulo y paso
-  [9.0, 12.45, 11.75, 13.9, 0, 2.55, [10.4, 11.0], 19.2],     // medio baño y herramientas
-  [7.0, 12.4, 7.0, 9.5, 0, 2.55, [10.4, 11.0], 19.2],         // cocina junto a la alacena
-  [7.7, 12.3, 2.7, 7.0, 0, 2.55, [10.4, 10.9], 19.1],         // cocina
-  [7.6, 12.3, 0.15, 2.6, 0, 2.55, [10.4, 11.0], 19.2],        // lavado, bajo la losa 2.80
-  [1.5, 5.8, 17.35, 18.15, 0, 2.55, [10.4, 11.0], 19.2],      // volado sobre el patio de enfrente
-  [1.6, 7.25, 4.4, 8.1, 0, 5.35, [17.2, 17.8], 23.4],         // sala de doble altura: el bosque de 5.35 m
-  [1.6, 12.3, 0.2, 19.7, 2.80, 5.35, [17.2, 17.8], 23.6],     // planta alta, bajo la losa 5.60
-  [7.95, 12.3, 9.6, 11.7, 5.60, 7.95, [22.4, 22.8], 27.0],    // caseta de la escalera, bajo su techo
-  // volado de la losa 5.60 al frente y al poniente: triplay completo y puntales largos desde el terreno (fuera de la 2.80)
-  [4.79, 5.65, 19.7, 20.69, 0, 5.35, [17.2, 17.8], 23.6, { posts: false }],
-  [5.65, 12.59, 19.7, 20.69, 0, 5.35, [17.2, 17.8], 23.6, { posts: false }],
-  [4.65, 5.85, 18.1, 20.9, 0, 5.35, [17.2, 17.8], 23.6, { deck: false }],
-  [5.7, 12.6, 19.75, 21.1, 0, 5.35, [17.2, 17.8], 23.6, { deck: false }],
+  [5.9, 12.3, 14.0, 19.7, 0, 3.00, [10.4, 11.0], 19.2],       // cochera, bajo la losa 3.25
+  [1.6, 5.75, 8.4, 17.2, 0, 3.00, [10.5, 11.0], 19.3],        // comedor, recámara de abajo y su baño
+  [5.85, 9.0, 8.4, 13.9, 0, 3.00, [10.5, 11.0], 19.3],        // vestíbulo y paso
+  [9.0, 12.45, 11.75, 13.9, 0, 3.00, [10.4, 11.0], 19.2],     // medio baño y herramientas
+  [7.0, 12.4, 7.0, 9.5, 0, 3.00, [10.4, 11.0], 19.2],         // cocina junto a la alacena
+  [7.7, 12.3, 2.7, 7.0, 0, 3.00, [10.4, 10.9], 19.1],         // cocina
+  [7.6, 12.3, 0.15, 2.6, 0, 3.00, [10.4, 11.0], 19.2],        // lavado, bajo la losa 3.25
+  [1.5, 5.8, 17.35, 18.15, 0, 3.00, [10.4, 11.0], 19.2],      // volado sobre el patio de enfrente
+  [1.6, 7.25, 4.4, 8.1, 0, 6.25, [17.2, 17.8], 23.4],         // sala de doble altura: el bosque de 6.25 m
+  [1.6, 12.3, 0.2, 19.7, 3.25, 6.25, [17.2, 17.8], 23.6],     // planta alta, bajo la losa 6.50
+  [7.95, 12.3, 9.6, 11.7, 6.50, 9.20, [22.4, 22.8], 27.0],    // caseta de la escalera, bajo su techo
+  // volado de la losa 6.50 al frente y al poniente: triplay completo y puntales largos desde el terreno (fuera de la 3.25)
+  [4.79, 5.65, 19.7, 20.69, 0, 6.25, [17.2, 17.8], 23.6, { posts: false }],
+  [5.65, 12.59, 19.7, 20.69, 0, 6.25, [17.2, 17.8], 23.6, { posts: false }],
+  [4.65, 5.85, 18.1, 20.9, 0, 6.25, [17.2, 17.8], 23.6, { deck: false }],
+  [5.7, 12.6, 19.75, 21.1, 0, 6.25, [17.2, 17.8], 23.6, { deck: false }],
 ];
 const POSTS = [];   // { w, o, x, z, yt } de cada poste creado: de aquí sale el conteo del chip
 const DECKS = [];   // { a, b, c, d, E } de cada paño de triplay: propsFill() revisa que ninguno quede sin poste cerca
@@ -1004,8 +1004,8 @@ const inPoly = (x, z, poly) => {
 };
 const onSlab = (s, x, z) => inPoly(x, z, s.outer) && !s.holes.some((h) => inPoly(x, z, h));
 
-// andamio tubular de dos cuerpos con plataforma a 2.62, junto al borde de la losa 2.80 (jardín): por ahí sube el ojo en el recorrido. Coordenadas del plano.
-const SCAF = { x0: 6.72, x1: 7.42, y0: 0.15, y1: 1.4, top: 2.62, wIn: 10.4, out: 19.3 };
+// andamio tubular de dos cuerpos con plataforma a 3.07, junto al borde de la losa 3.25 (jardín): por ahí sube el ojo en el recorrido. Coordenadas del plano.
+const SCAF = { x0: 6.72, x1: 7.42, y0: 0.15, y1: 1.4, top: 3.07, wIn: 10.4, out: 19.3 };
 function scaffoldGeo() {
   const { x0, x1, y0, y1, top } = SCAF, tubes = [], boards = [];
   const X0 = x0 - CX, X1 = x1 - CX, Z0 = y0 - CZ, Z1 = y1 - CZ, hr = top + 1.0, r = 0.024;
@@ -1041,8 +1041,8 @@ function scaffoldGeo() {
 
 function propsGeo(E, ctx) {
   const [px0, px1, py0, py1, yb, yt, wIn, out, opt = {}] = E;
-  // reapuntalamiento (A12): bajo la 2.80 la mitad de los puntales, alternados, se queda hasta que la 5.60 (colada en 18.8–19.8) tiene 2.5 semanas
-  const reshore = Math.abs(yt - 2.55) < 0.01 ? 22.3 : 0;
+  // reapuntalamiento (A12): bajo la 3.25 la mitad de los puntales, alternados, se queda hasta que la 6.50 (colada en 18.8–19.8) tiene 2.5 semanas
+  const reshore = Math.abs(yt - 3.00) < 0.01 ? 22.3 : 0;
   const x0 = px0 - CX, x1 = px1 - CX, z0 = py0 - CZ, z1 = py1 - CZ;
   const top = ctx.slabs.find((s) => Math.abs(s.y - yt) < 0.03);                       // la losa que se cuela encima
   const sup = yb > 0.01 ? ctx.slabs.find((s) => Math.abs(s.y + s.d - yb) < 0.03) : null;   // la losa donde se apoyan

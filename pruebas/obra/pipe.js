@@ -166,7 +166,7 @@ export function makePipe(renderer, scene, cam, opt) {
       uniforms: {
         tDiffuse: { value: null }, tDepth: { value: null }, tShadow: { value: null },
         uProjInv: { value: new THREE.Matrix4() }, uCamWorld: { value: new THREE.Matrix4() }, uShadowMat: { value: new THREE.Matrix4() },
-        uCamPos: { value: new THREE.Vector3() }, uSunCol: { value: new THREE.Color() }, uBoxMin: { value: new THREE.Vector3(-4.8, 0.0, -5.6) }, uBoxMax: { value: new THREE.Vector3(1.2, 5.3, -1.7) },
+        uCamPos: { value: new THREE.Vector3() }, uSunCol: { value: new THREE.Color() }, uBoxMin: { value: new THREE.Vector3(-4.8, 0.0, -5.6) }, uBoxMax: { value: new THREE.Vector3(1.2, 6.2, -1.7) },
         uDensity: { value: 0 }, uSunDir: { value: new THREE.Vector3() }, uDebug: { value: new URLSearchParams(location.search).has('shaftsdebug') ? 1 : 0 },
       },
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',

@@ -85,7 +85,7 @@ export function crearSol(ctx) {
   function recoge() {
     const { up1, up2, perg, up3, paIn, furn, paFurn, tFurn } = ctx.grupos, a1 = up1.position.y, a2 = up2.position.y; up1.position.y = up2.position.y = 0; scene.updateMatrixWorld(true);
     const tapan = [], caras = [], v = new T.Vector3(), deMueble = o => { for (let q = o; q; q = q.parent) if (q === furn || q === paFurn || q === tFurn || q === paIn) return true; return false; };
-    let sinHojas = 0; const casa = (x, h, y) => (h < 2.75 ? (x > 1.6 && x < 12.35 && y > 4.4 && y < 13.7) || (x > 1.6 && x < 5.7 && y < 17.2 && y > 4.4) || (x > 9.2 && y > .15 && y < 4.4 && x < 12.35) : h < 5.45 ? (x > 1.6 && x < 12.35 && y > 3.8 && y < 18.05) || (x > 5.95 && x < 12.35 && y > 3.8 && y < 19.8) || (x > 7.75 && x < 12.35 && y > .15 && y < 4) : false);
+    let sinHojas = 0; const casa = (x, h, y) => (h < 3.2 ? (x > 1.6 && x < 12.35 && y > 4.4 && y < 13.7) || (x > 1.6 && x < 5.7 && y < 17.2 && y > 4.4) || (x > 9.2 && y > .15 && y < 4.4 && x < 12.35) : h < 6.35 ? (x > 1.6 && x < 12.35 && y > 3.8 && y < 18.05) || (x > 5.95 && x < 12.35 && y > 3.8 && y < 19.8) || (x > 7.75 && x < 12.35 && y > .15 && y < 4) : false);
     scene.traverse(o => {
       const m = o.material, g = o.geometry; if (!o.isMesh || Array.isArray(m) || !m.isMeshStandardMaterial || !g.attributes.position || !g.attributes.position.array) return;
       for (let q = o; q; q = q.parent) if (q === ctx.fondo || q.userData.persona || q === ctx.persona) return;

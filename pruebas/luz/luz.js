@@ -18,7 +18,7 @@
 
 const URL_BASE = new URL('./', import.meta.url).href;
 const LZ_FUERA = .95;   // afuera manda el sol directo, que no esta en el promedio guardado: se expone como si hubiera mas luz
-const NIV_Y = [2.72, 5.52], CELDA = .05, GX0 = -.45, GZ0 = -.45, GX = 268, GZ = 420;   // plano de cuartos: 5 cm, tres plantas (igual que PL en tools/horno.js)
+const NIV_Y = [3.12, 6.37], CELDA = .05, GX0 = -.45, GZ0 = -.45, GX = 268, GZ = 420;   // plano de cuartos: 5 cm, tres plantas (igual que PL en tools/horno.js)
 
 export function huella(geo) {
   const a = geo.attributes.position.array, n = geo.attributes.position.count; let h = 2166136261 ^ n, k = 0;

@@ -10,9 +10,9 @@ import { SITIO, horizonte } from './sitio.js';
 
 export const CX = 6.245, CZ = 9.965, MESES = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], ALBEDO = .2, PASO = 10;
 /* Volúmenes cerrados por planta [x1, y1, x2, y2], sin huecos entre pisos: lo que mira hacia adentro de ellos no es fachada */
-const DENTRO = [[0, 2.8, [[1.43, 4.25, 12.49, 13.86], [1.43, 13.86, 5.82, 17.38], [9.03, 0, 12.49, 4.25]]],
-  [2.8, 5.6, [[1.43, 4.25, 12.49, 18.21], [5.79, 18.21, 12.49, 19.93], [7.56, 0, 12.49, 4.25]]],
-  [5.6, 8, [[7.85, 9.5, 12.49, 11.8]]]];
+const DENTRO = [[0, 3.25, [[1.43, 4.25, 12.49, 13.86], [1.43, 13.86, 5.82, 17.38], [9.03, 0, 12.49, 4.25]]],
+  [3.25, 6.5, [[1.43, 4.25, 12.49, 18.21], [5.79, 18.21, 12.49, 19.93], [7.56, 0, 12.49, 4.25]]],
+  [6.5, 9.25, [[7.85, 9.5, 12.49, 11.8]]]];
 const adentro = (x, h, y) => DENTRO.some(([a, b, R]) => h >= a && h < b && R.some(r => x > r[0] && x < r[2] && y > r[1] && y < r[3]));
 const PUNTOS = [['norte', 0], ['oriente', 90], ['sur', 180], ['poniente', 270]], giro = a => ((a % 360) + 540) % 360 - 180;
 export const RUMBOS = PUNTOS.map(p => p[0]);
@@ -63,15 +63,15 @@ function deEncima(C) {   // piso sobre piso: cuenta el de arriba; los acabados c
 function recorta(P, e, c, s) { const o = []; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length], x = (a[e] - c) * s, y = (b[e] - c) * s; if (x >= 0) o.push(a); if ((x < 0) !== (y < 0)) { const t = x / (x - y); o.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } } return o; }
 function clase(c, x, h, y, zona) {   // a qué superficie pertenece: grupo (tipo) y nombre
   if (c.plano) {
-    if (c.vidrio) { if (h < 5) return false; c.grupo = 'ventana'; c.nombre = 'Domo de ' + zona(1, x, y); return true; }
+    if (c.vidrio) { if (h < 5.9) return false; c.grupo = 'ventana'; c.nombre = 'Domo de ' + zona(1, x, y); return true; }
     if (h < .35) { c.grupo = 'suelo'; c.nombre = y < 4.3 && x < 9.1 ? 'Patio y jardín trasero' : x < 1.43 && y < 17.31 ? 'Pasillo lateral' : x < 5.84 ? 'Patio frontal' : 'Piso de la cochera'; return y < 19.93; }
-    if (h > 5.5) { const bajo = h < 6.1 && x < 12.49 && !(x > 7.56 && y < 3.62); c.grupo = 'cubierta'; c.nombre = h > 7 ? 'Azotea' : bajo ? 'Azotea' : 'Techo de la recámara 3'; return h > 7 || h < 6.1; }
+    if (h > 6.4) { const bajo = h < 7.0 && x < 12.49 && !(x > 7.56 && y < 3.62); c.grupo = 'cubierta'; c.nombre = h > 7.9 ? 'Azotea' : bajo ? 'Azotea' : 'Techo de la recámara 3'; return h > 7.9 || h < 7.0; }
     return false;
   }
-  const at = [x - c.n[0] * .25, h, y - c.n[2] * .25], casa = adentro(...at), l = h < 2.8 ? 0 : h < 5.6 ? 1 : 2; c.lado = Math.abs(c.n[0]) > .7 ? (c.n[0] > 0 ? 'cochera' : 'pasillo') : Math.abs(c.n[2]) > .7 ? (c.n[2] > 0 ? 'calle' : 'jardin') : null; if (!c.lado) return false;
+  const at = [x - c.n[0] * .25, h, y - c.n[2] * .25], casa = adentro(...at), l = h < 3.25 ? 0 : h < 6.5 ? 1 : 2; c.lado = Math.abs(c.n[0]) > .7 ? (c.n[0] > 0 ? 'cochera' : 'pasillo') : Math.abs(c.n[2]) > .7 ? (c.n[2] > 0 ? 'calle' : 'jardin') : null; if (!c.lado) return false;
   if (c.vidrio) { if (!casa) return false; c.grupo = 'ventana'; c.nombre = 'Ventana de ' + zona(l, at[0], at[2]); return true; }
   if (casa) { c.grupo = 'fachada'; c.nivel = l; return true; }
-  c.grupo = 'barda'; c.nombre = h > 5.6 ? 'Pretiles de la azotea' : 'Bardas y muros exteriores'; return true;
+  c.grupo = 'barda'; c.nombre = h > 6.5 ? 'Pretiles de la azotea' : 'Bardas y muros exteriores'; return true;
 }
 
 /* ---------- cielo: 145 parches de Tregenza ---------- */

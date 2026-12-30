@@ -16,7 +16,7 @@ export const LVP = {                               // calendario del block: inic
   0: { W0: 6.2, SP: 3.0, D: 1.4 }, 1: { W0: 13.2, SP: 3.0, D: 1.4 }, 2: { W0: 19.6, SP: 1.6, D: 1.2 },
   pret: { W0: 21.6, SP: 0.8, D: 0.6 }, azot: { W0: 24.6, SP: 0.6, D: 0.5 }, barda: { W0: 6.8, SP: 2.6, D: 1.2 },
 };
-// semanas de las losas (casetón, varilla, malla, cimbra de trabes). Índice = nivel de la losa (1: 2.80, 2: 5.60, 3: azotea)
+// semanas de las losas (casetón, varilla, malla, cimbra de trabes). Índice = nivel de la losa (1: 3.25, 2: 6.50, 3: caseta)
 const SLABW = {
   1: { cas: [11.2, 0.6], var: [11.5, 0.6], mal: [11.7, 0.6], cim: [11.0, 0.6], cimOut: 19.2 },
   2: { cas: [17.9, 0.5], var: [18.1, 0.5], mal: [18.3, 0.5], cim: [17.2, 0.6], cimOut: 23.4 },
@@ -182,7 +182,7 @@ export function planObra(o) {
   const TONO_A = 0.74;   // las bardas de block aparente van en gris medio, como el concreto liso de antes
   const flatO = (b) => (b.out === 'aparente' ? { col: [TONO_A, TONO_A, TONO_A * 0.985], uv: () => [0.25, 0.5] } : undefined);   // concreto de la barda: la cara lisa del block, al ras
   const lvlOfY = (y) => (y < 2.5 ? 0 : y < 5.3 ? 1 : 2);
-  const slabOf = (lvl) => slabs.find((s) => s.lvl === lvl);   // lvl de la losa: 1 (2.80), 2 (5.60), 3 (azotea)
+  const slabOf = (lvl) => slabs.find((s) => s.lvl === lvl);   // lvl de la losa: 1 (3.25), 2 (6.50), 3 (azotea)
   const pour = (lvl) => { const s = slabOf(lvl); return s ? s.weeks : () => 99; };
   const rebW = (lvl, z) => { const w = SLABW[lvl]; return w.var[0] + w.var[1] * sOf(z); };
   const sorted = [[], [], [], []], castWk = [];
@@ -733,7 +733,7 @@ export function planObra(o) {
     2: [[10.0, 2.0], [10.0, 4.6], [9.8, 6.7], [8.2, 6.7], [3.6, 9.9], [8.0, 10.6], [3.6, 13.6], [3.6, 16.9], [9.9, 12.4], [6.9, 13.8], [10.0, 14.9], [9.2, 18.3], [4.4, 6.2]],
     3: [[8.6, 10.6]],
   };
-  // baños de planta alta sobre la losa 2.80 (plano): [y del ramal, x donde arranca (regadera), x del WC, x y y de la bajada]. El compartido baja a la cocina,
+  // baños de planta alta sobre la losa 3.25 (plano): [y del ramal, x donde arranca (regadera), x del WC, x y y de la bajada]. El compartido baja a la cocina,
   // junto al muro oriente; el de la principal baja en el rincón del baño de la recámara de abajo
   const BANOS = { 1: [[6.4, 11.2, 11.95, 12.1, 7.6], [16.2, 2.3, 4.9, 1.75, 17.2]] };
   function emitSlab(s) {

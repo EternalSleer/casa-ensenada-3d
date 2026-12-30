@@ -31,7 +31,7 @@ const parts = [];
 export const WALLS = [];                                      // registro de muros para block.js (obra gruesa): ver wall()
 export const footWalls = [];
 export const DOORS = [];                                      // vanos con hoja (detalles.js las cuelga): { a, b (plano), base, o0, o1, type, hd, ang }                                  // muros de planta baja con cimiento: { a:[x,z], b:[x,z], t }
-export const LV = [2.55, 5.35];                                    // alturas absolutas donde se corta cada caja (ninguna cruza niveles)
+export const LV = [3.00, 6.25];                                    // alturas absolutas donde se corta cada caja (ninguna cruza niveles)
 const lvlOfY = (y) => (y < LV[0] ? 0 : y < LV[1] ? 1 : 2);
 
 const rect = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];   // igual que index.html línea 515
@@ -102,7 +102,7 @@ function doorFrame(ax, c, t, u0, u1, hd, type, y0) {
 const HOJA = new Set(['door', 'doorR', 'main', 'mainI', 'ext']);
 /* muro: a,b en plano; open = [[ini, fin, tipo, antepecho, dintel, giro, abierta]] medidos desde a (el sentido puede ser negativo) */
 function wall(a, b, o = {}) {
-  const { h = 2.55, t = 0.15, base = 0, open = [], m = mat.wall, transom, parent } = o;
+  const { h = 3.00, t = 0.15, base = 0, open = [], m = mat.wall, transom, parent } = o;
   const A = W2(...a), B = W2(...b);
   const ax = Math.abs(B[0] - A[0]) >= Math.abs(B[1] - A[1]) ? 0 : 1;   // 0: corre en x, 1: corre en z
   const c = A[1 - ax], sg = Math.sign(B[ax] - A[ax]) || 1, lo = Math.min(A[ax], B[ax]), hi = Math.max(A[ax], B[ax]);
@@ -139,7 +139,7 @@ floor(rect(5.79, 13.86, 12.49, 19.93), mat.conc, 0.004);
 floor(rect(0, 17.31, 5.79, 19.93), mat.grass, 0.0);
 
 /* ---------- alturas (N.P.T. del plano) ---------- */
-const H1 = 2.55, F1 = 2.80, H2 = 2.55, F2 = 5.60, F3 = 8.20, LOSA = .25;
+const H1 = 3.00, F1 = 3.25, H2 = 3.00, F2 = 6.50, F3 = 9.20, LOSA = .25, BARDA = 3.00;   // todo a 3.00 de piso a techo, y las bardas también; la caseta de la azotea, 2.70 (pedido del usuario, 30 dic 2026). Si cambia, ver SECO, sol/analisis.js, tools/horno.js y obra/casa.js
 
 /* ---------- planta baja: muros (leídos del plano ARQ-01) ---------- */
 const EXT = .2, PB = { h: H1 };
@@ -172,23 +172,22 @@ wall([9.03, 11.82], [12.49, 11.82], PB);   // ciego: sin vidrio hacia la escaler
 wall([9.03, 11.82], [9.03, 13.86], { ...PB, open: [[0.03, 0.86, 'door', 0, 2.2, -1, 1.45]] });
 wall([10.82, 11.82], [10.82, 13.86], PB);
 // bardas de colindancia
-wall([0, 0], [0, 19.93], { h: 2.4, t: .15, m: mat.fenceL });
-wall([0, 0], [9.03, 0], { h: 2.4, t: .15, m: mat.fence });
-// barda al pie del terreno (2.10, aplanado blanco liso): la puerta de la calle va en medio y da al patio frontal; a su izquierda, la persiana de la basura. La cochera cierra de lado a lado con el portón
-wall([0, 19.93], [2.40, 19.93], { h: 2.1, t: .2, m: mat.plasterW, open: [[1.14, 2.22, 'persiana', .08, 1.35]] });
-wall([3.46, 19.93], [5.85, 19.93], { h: 2.1, t: .2, m: mat.plasterW });
-wall([5.85, 19.93], [12.49, 19.93], { base: 2.1, h: H1 - 2.1, t: .2, m: mat.plasterW });
+wall([0, 0], [0, 19.93], { h: BARDA, t: .15, m: mat.fenceL });
+wall([0, 0], [9.03, 0], { h: BARDA, t: .15, m: mat.fence });
+// barda al pie del terreno (3.00, aplanado blanco liso; pasa completa por encima de la puerta): la puerta de la calle va en medio y da al patio frontal; a su izquierda, la persiana de la basura. La cochera cierra de lado a lado con el portón
+wall([0, 19.93], [5.85, 19.93], { h: BARDA, t: .2, m: mat.plasterW, open: [[1.14, 2.22, 'persiana', .08, 1.35], [2.40, 3.46, 'open', 0, 2.40]] });
+wall([5.85, 19.93], [12.49, 19.93], { base: 2.40, h: H1 - 2.40, t: .2, m: mat.plasterW });
 
-/* escalera en U: rampas de 1.00 casi juntas (ojo de 17 cm; en ARQ-01 eran de 1.13 con ojo de 1.08), huella .28, descanso desde x 11.23; 17 peraltes (8 + 9). Sube por el sur y regresa por el norte */
+/* escalera en U: rampas de 1.00 casi juntas (ojo de 17 cm; en ARQ-01 eran de 1.13 con ojo de 1.08), huella .28, descanso desde x 11.23; 18 peraltes (9 + 9). Sube por el sur y regresa por el norte */
 const escalera = (y0, alto, parent) => {
-  const rh = alto / 17, hu = .28, XD = 11.23, st = M({ color: 0x3a3b3e, roughness: .4, metalness: .55 });   // acero sin poché: en planta se lee como escalera, no como muro
-  for (let i = 0; i < 7; i++) box(hu + .02, .06, .99, XD - hu * (6.5 - i), 11.22, y0 + (i + 1) * rh - .06, st, parent);
-  box(1.16, .16, 2.16, 11.81, 10.64, y0 + 8 * rh - .16, st, parent);
-  for (let j = 0; j < 8; j++) box(hu + .02, .06, .99, XD - hu * (j + .5), 10.06, y0 + (9 + j) * rh - .06, st, parent);
+  const rh = alto / 18, hu = .28, XD = 11.23, st = M({ color: 0x3a3b3e, roughness: .4, metalness: .55 });   // acero sin poché: en planta se lee como escalera, no como muro
+  for (let i = 0; i < 8; i++) box(hu + .02, .06, .99, XD - hu * (7.5 - i), 11.22, y0 + (i + 1) * rh - .06, st, parent);
+  box(1.16, .16, 2.16, 11.81, 10.64, y0 + 9 * rh - .16, st, parent);
+  for (let j = 0; j < 8; j++) box(hu + .02, .06, .99, XD - hu * (j + .5), 10.06, y0 + (10 + j) * rh - .06, st, parent);
 };
 escalera(0, F1, scene);
 
-/* ---------- losa N.P.T. 2.80 y planta alta (envolvente) ---------- */
+/* ---------- losa N.P.T. 3.25 y planta alta (envolvente) ---------- */
 const DUCTO = rect(11.97, 11.9, 12.39, 13.8);   // ducto de instalaciones junto al eje G (ARQ-03/04)
 // el canto de la losa llega al paño exterior del muro (10 cm afuera del eje)
 slab([[1.43, 8.26], [7.56, 8.26], [7.56, 4.15], [7.485, 4.15], [7.485, -0.10], [12.59, -0.10], [12.59, 20.03], [5.69, 20.03], [5.69, 18.31], [1.33, 18.31], [1.33, 8.26]],
@@ -217,7 +216,6 @@ wall([5.79, 16.70], [8.05, 16.70], PAI);
 wall([11.94, 11.80], [11.94, 16.20], { ...PAI, t: .1 }); wall([11.94, 16.20], [12.49, 16.20], PAI);
 wall([7.56, 5.23], [12.49, 5.23], { ...PAI, open: [[.18, 1.08, 'door', 0, 2.2, 1, 1.45]] });
 wall([8.80, 5.23], [8.80, 8.23], { ...PAI, open: [[1.97, 2.77, 'doorR', 0, 2.2, 1, -1.45]] });
-wall([10.84, 7.14], [12.49, 7.14], PAI); wall([10.84, 7.14], [10.84, 8.23], { ...PAI, open: [[.25, .95, 'doorR', 0, 2.2, 1, -1.45]] });   // gabinete del inodoro, con su puerta
 wall([8.80, 8.23], [12.49, 8.23], PAI);
 wall([9.1, 9.5], [12.49, 9.5], PAI);   // cubo de la escalera
 wall([9.1, 8.23], [9.1, 9.5], { ...PAI, open: [[.35, 1.15, 'doorR', 0, 2.2, 1, -1.45]] });   // cuarto de blancos y guardado
@@ -227,7 +225,7 @@ escalera(F1, F2 - F1, paIn);   // a la azotea: mismo trazo, una planta más arri
   pf([[1.43, 8.26], [12.49, 8.26], [12.49, 9.56], [9.1, 9.56], [9.1, 11.8], [1.43, 11.8]], mat.tile); pf(rect(7.56, 0, 12.49, 8.26), mat.tile); pf(rect(1.43, 11.8, 5.79, 18.21), mat.tile); pf(rect(5.79, 11.8, 12.49, 19.93), mat.tile);
 }
 
-/* ---------- losa N.P.T. 5.60: azotea libre con tragaluces ----------
+/* ---------- losa N.P.T. 6.50: azotea libre con tragaluces ----------
    Sin tercer nivel (pedido del usuario): aquí irán después paneles solares, tinaco e instalaciones. Los tragaluces se quedan pegados a lo que
    alumbran para dejar libre la losa. [x0, y0, x1, y1] del hueco; todos con vidrio doble de control solar, y abren los de baños y recámara */
 const TRAGALUZ = { recamara2: [2.25, 12.75, 3.75, 13.65], salaTV: [4.2, 8.75, 5.3, 9.55], vestidor: [6.72, 12.5, 7.12, 15.1], banoCompartido: [9.3, 5.8, 10.7, 6.4], regadera: [11.45, 5.7, 12.15, 6.7], recamara3: [8.5, .5, 10.1, 1.3] };
@@ -246,7 +244,7 @@ const brocal = ([x0, y0, x1, y1], F) => { const xm = (x0 + x1) / 2, ym = (y0 + y
   Object.assign(box(w - .01, .02, d - .01, xm, ym, F + .275, 'glass', up2), { k: 'domo', wk: () => 27.3, fall: [.5, .36] }); };
 HUECOS.forEach(q => brocal(q, F2));
 // caseta: la escalera sale a la azotea bajo techo. Puerta de vidrio, ventana hacia la propia azotea (jardín) y tragaluz: por ahí baja la luz a los tres pisos
-const HC = 2.35, CAS = { base: F2, h: HC, t: .12, parent: up2, cap: false }, DOMO = [9.7, 10.1, 11.9, 11.2];
+const HC = 2.70, CAS = { base: F2, h: HC, t: .12, parent: up2, cap: false }, DOMO = [9.7, 10.1, 11.9, 11.2];
 wall([7.85, 11.8], [7.85, 9.5], { ...CAS, m: mat.plasterW, open: [[1.2, 2.1, 'ext', 0, 2.1, -1, 1.45, [0, 0, 1]]] });
 wall([7.85, 9.5], [12.49, 9.5], { ...CAS, m: mat.plasterW, open: [[1.75, 4.15, 'window', .95, 2.05]] });
 wall([7.85, 11.8], [12.49, 11.8], { ...CAS, m: mat.plasterW }); wall([12.49, 9.5], [12.49, 11.8], { ...CAS, t: EXT, m: mat.plasterW });
@@ -264,11 +262,11 @@ slab(rect(7.69, 9.34, 12.59, 11.96), [rect(...DOMO)], F2 + HC, LOSA, mat.wall, u
   esq(W, [1.43, 17.31, -1, 1], [9.03, 0, -1, -1], [12.49, 0, 1, -1], [9.03, 4.25, 1, 1], [5.79, 10.92, 1, -1, .1, .075]);
   esq({ ...W, m: mat.woodClad }, [5.79, 17.31, 1, 1]); esq({ ...W, m: mat.fence }, [12.49, 19.93, 1, 1]);
   esq({ ...PB, t: .15 }, [9.03, 11.82, -1, -1]);
-  esq({ h: 2.4, t: .15, m: mat.fenceL }, [0, 0, -1, -1]); esq({ h: 2.1, t: .15, m: mat.plasterW }, [0, 19.93, -1, 1, .075, .1]);
+  esq({ h: BARDA, t: .15, m: mat.fenceL }, [0, 0, -1, -1]); esq({ h: BARDA, t: .15, m: mat.plasterW }, [0, 19.93, -1, 1, .075, .1]);
   esq(UP, [7.56, 0, -1, -1, .075, .1], [12.49, 0, 1, -1], [1.43, 18.21, -1, 1]);
   esq({ ...CAS, m: mat.plasterW }, [7.85, 9.5, -1, -1], [7.85, 11.8, -1, 1], [12.49, 9.5, 1, -1, .1, .06], [12.49, 11.8, 1, 1, .1, .06]);
   esq({ ...UP, m: mat.plasterW }, [12.49, 19.93, 1, 1], [5.79, 19.93, -1, 1]);
-  esq(PAI, [10.84, 7.14, -1, -1], [9.1, 9.5, -1, 1], [8.80, 8.23, -1, 1], [8.05, 16.70, 1, 1], [11.94, 16.20, -1, 1]);
+  esq(PAI, [9.1, 9.5, -1, 1], [8.80, 8.23, -1, 1], [8.05, 16.70, 1, 1], [11.94, 16.20, -1, 1]);
   esq(PAR, [7.56, 0, -1, -1], [12.49, 0, 1, -1], [1.43, 4.25, -1, -1], [1.43, 18.21, -1, 1], [12.49, 20.63, 1, 1], [4.79, 20.63, -1, 1]);
 }
 
@@ -280,59 +278,59 @@ const fachT = new THREE.Group(); up2.add(fachT);
 {
   const YF = 18.33, YB = 17.43, D = .04;   // forro del paño 18.21 (cara 18.31)
   // ---- planta baja (fachPB)
-  box(2.40, 2.55, D, 2.53, YB, 0, mat.plasterW, fachPB);            // volumen blanco x 1.33–3.73
+  box(2.40, H1, D, 2.53, YB, 0, mat.plasterW, fachPB);            // volumen blanco x 1.33–3.73
   box(1.00, 1.70, D, 4.23, YB, 0, mat.plasterW, fachPB);            // bajo la ventana 3.73–4.73
-  box(1.00, .35, D, 4.23, YB, 2.20, mat.plasterW, fachPB);
-  box(.06, 2.55, D, 4.76, YB, 0, mat.plasterW, fachPB);
-  box(.90, 2.55, D, 5.24, YB, 0, mat.grayPanel, fachPB);            // remetido gris 4.79–5.69
-  box(.07, 2.25, .004, 1.49, 17.452, .30, mat.frame, fachPB);       // ranura: canal oscuro
-  box(.035, 2.25, .01, 1.49, 17.455, .30, mat.led, fachPB);         //          y tira LED
-  box(1.06, 2.55, .16, 5.32, 20.03, 0, mat.fluted, fachPB);         // lambrín grafito (y 19.95–20.11)
-  for (let i = 0; i < 21; i++) box(.03, 2.55, .04, 4.815 + i * .05, 20.13, 0, mat.fluted, fachPB);   // estrías
-  box(.10, 2.53, .30, 5.84, 19.72, 0, mat.fluted, fachPB);          // guía del portón
-  [2.36, 3.50].forEach(x => box(.08, 2.42, .24, x, 19.93, 0, mat.fluted, fachPB)); box(1.22, .10, .60, 2.93, 19.93, 2.42, mat.fluted, fachPB); box(1.0, .008, .03, 2.93, 20.10, 2.411, mat.led, fachPB);   // marco y visera de la puerta de la calle
+  box(1.00, H1 - 2.2, D, 4.23, YB, 2.20, mat.plasterW, fachPB);
+  box(.06, H1, D, 4.76, YB, 0, mat.plasterW, fachPB);
+  box(.90, H1, D, 5.24, YB, 0, mat.grayPanel, fachPB);            // remetido gris 4.79–5.69
+  box(.07, H1 - .3, .004, 1.49, 17.452, .30, mat.frame, fachPB);       // ranura: canal oscuro
+  box(.035, H1 - .3, .01, 1.49, 17.455, .30, mat.led, fachPB);         //          y tira LED
+  box(1.06, H1, .16, 5.32, 20.03, 0, mat.fluted, fachPB);         // lambrín grafito (y 19.95–20.11)
+  for (let i = 0; i < 21; i++) box(.03, H1, .04, 4.815 + i * .05, 20.13, 0, mat.fluted, fachPB);   // estrías
+  box(.10, H1 - .02, .30, 5.84, 19.72, 0, mat.fluted, fachPB);          // guía del portón
+  [2.409, 3.451].forEach(x => box(.018, 2.40, .16, x, 19.93, 0, mat.frame, fachPB)); box(1.06, .02, .16, 2.93, 19.93, 2.38, mat.frame, fachPB); box(.94, .006, .015, 2.93, 19.988, 2.374, mat.led, fachPB);   // marco delgado de la puerta de la calle, remetido dentro del vano, con su línea de luz
   // persiana de la basura, del lado de la calle, y nicho del medidor de CFE
   [[1.14, 2.22, 1.35, 2]].forEach(([a, b, h, n]) => { const u = (b - a) / n; for (let k = 0; k < n; k++) { const x = a + u * (k + .5); [-1, 1].forEach(s => box(.035, h - .1, .05, x + s * (u / 2 - .022), 19.99, .09, mat.frame, fachPB)); [.09, h - .045].forEach(z => box(u - .08, .035, .05, x, 19.99, z, mat.frame, fachPB)); for (let z = .14; z < h - .07; z += .068) box(u - .078, .05, .02, x, 19.99, z, mat.fluted, fachPB); } });
   box(.30, .46, .02, .62, 20.035, 1.42, mat.frame, fachPB); box(.24, .40, .07, .62, 20.07, 1.45, mat.conc, fachPB);
-  box(4.34, .02, .87, 3.51, 17.87, 2.53, mat.woodSoffit, fachPB);   // la planta alta vuela 90 cm sobre el patio frontal: plafón de madera
-  [2.0, 3.5, 5.0].forEach(x => box(.07, .008, .07, x, 17.9, 2.522, mat.led, fachPB));
+  box(4.34, .02, .87, 3.51, 17.87, H1 - .02, mat.woodSoffit, fachPB);   // la planta alta vuela 90 cm sobre el patio frontal: plafón de madera
+  [2.0, 3.5, 5.0].forEach(x => box(.07, .008, .07, x, 17.9, H1 - .028, mat.led, fachPB));
 
-  box(1.0, .02, 5.96, 6.39, 16.85, 2.53, mat.woodSoffit, fachPB);   // plafón de madera: marca el camino a la puerta principal
-  [15.0, 16.6, 18.2].forEach(y => box(.07, .008, .07, 6.39, y, 2.522, mat.led, fachPB));
+  box(1.0, .02, 5.96, 6.39, 16.85, H1 - .02, mat.woodSoffit, fachPB);   // plafón de madera: marca el camino a la puerta principal
+  [15.0, 16.6, 18.2].forEach(y => box(.07, .008, .07, 6.39, y, H1 - .028, mat.led, fachPB));
   box(.03, .03, 4.10, 5.92, 16.10, .005, mat.led, fachPB);          // LED rasante al pie del muro de madera
   // fondo de la cochera: travertino de la puerta principal a la de herramientas (x 11.60–12.25)
-  box(2.51, 2.55, .03, 8.255, 13.975, 0, mat.stoneLight, fachPB);   // hueco de la ventila del medio baño en x 9.51–9.82
-  box(1.78, 2.55, .03, 10.71, 13.975, 0, mat.stoneLight, fachPB);
+  box(2.51, H1, .03, 8.255, 13.975, 0, mat.stoneLight, fachPB);   // hueco de la ventila del medio baño en x 9.51–9.82
+  box(1.78, H1, .03, 10.71, 13.975, 0, mat.stoneLight, fachPB);
   box(.31, 1.60, .03, 9.665, 13.975, 0, mat.stoneLight, fachPB);
-  box(.31, .35, .03, 9.665, 13.975, 2.20, mat.stoneLight, fachPB);
-  box(.14, 2.55, .03, 12.32, 13.975, 0, mat.stoneLight, fachPB);
-  box(.65, .33, .03, 11.925, 13.975, 2.22, mat.stoneLight, fachPB);
-  box(5.30, .02, .03, 9.74, 14.01, 2.50, mat.led, fachPB);          // LED rasante del muro de fondo
+  box(.31, H1 - 2.2, .03, 9.665, 13.975, 2.20, mat.stoneLight, fachPB);
+  box(.14, H1, .03, 12.32, 13.975, 0, mat.stoneLight, fachPB);
+  box(.65, H1 - 2.22, .03, 11.925, 13.975, 2.22, mat.stoneLight, fachPB);
+  box(5.30, .02, .03, 9.74, 14.01, H1 - .05, mat.led, fachPB);          // LED rasante del muro de fondo
   // exterior: cochera, pasto y losas de paso
   box(6.65, .03, 1.60, 9.175, 20.73, -.02, mat.conc, fachPB);
   box(5.70, .02, 1.50, 2.85, 20.78, -.015, mat.grass, fachPB);
   box(1.02, .02, 1.60, 2.93, 20.73, .004, mat.paver, fachPB);       // el paso de piedra empieza en la banqueta, frente a la puerta de la calle
   box(.02, .012, 5.55, 6.94, 16.75, .012, mat.led, fachPB);         // línea de luz en el piso: de un lado se camina, del otro van los autos
   // ---- planta alta (fachPA)
-  box(.32, 2.80, D, 1.49, YF, 2.55, mat.plasterW, fachPA);          // 1.33–1.65
-  box(.40, 2.80, D, 4.59, YF, 2.55, mat.plasterW, fachPA);          // 4.39–4.79
-  box(2.74, 1.25, D, 3.02, YF, 2.55, mat.plasterW, fachPA);         // bajo la ventana del baño máster
-  box(2.74, .35, D, 3.02, YF, 5.00, mat.plasterW, fachPA);
-  box(.90, 2.77, D, 5.24, YF, 2.55, mat.grayPanel, fachPA);
-  box(.07, 2.80, .004, 1.49, 18.352, 2.55, mat.frame, fachPA); box(.035, 2.80, .01, 1.49, 18.355, 2.55, mat.led, fachPA);
-  box(1.06, 2.77, .16, 5.32, 20.03, 2.55, mat.fluted, fachPA);
-  for (let i = 0; i < 21; i++) box(.03, 2.77, .04, 4.815 + i * .05, 20.13, 2.55, mat.fluted, fachPA);
-  box(6.77, 1.10, .45, 9.235, 20.265, 2.10, mat.plasterW, fachPA);   // caja blanca sobre la cochera (y 20.04–20.49)
-  box(6.50, .012, .03, 9.235, 20.42, 2.088, mat.led, fachPA);        // plafón iluminado de la caja
-  box(5.06, .03, .44, 7.33, 20.26, 5.32, mat.woodSoffit, fachPA);  // plafón del volado: x 4.80–9.86, y 18.80–20.48
-  box(.89, .03, 1.72, 5.245, 19.18, 5.32, mat.woodSoffit, fachPA);   //   x 4.80–5.69, y 18.32–18.80
-  box(2.73, .03, .44, 11.225, 20.26, 5.32, mat.woodSoffit, fachPA); //   x 9.86–12.59, y 20.04–20.48
+  box(.32, 3.25, D, 1.49, YF, H1, mat.plasterW, fachPA);          // 1.33–1.65
+  box(.40, 3.25, D, 4.59, YF, H1, mat.plasterW, fachPA);          // 4.39–4.79
+  box(2.74, 1.25, D, 3.02, YF, H1, mat.plasterW, fachPA);         // bajo la ventana del baño máster
+  box(2.74, .80, D, 3.02, YF, 5.45, mat.plasterW, fachPA);
+  box(.90, 3.22, D, 5.24, YF, H1, mat.grayPanel, fachPA);
+  box(.07, 3.25, .004, 1.49, 18.352, H1, mat.frame, fachPA); box(.035, 3.25, .01, 1.49, 18.355, H1, mat.led, fachPA);
+  box(1.06, 3.22, .16, 5.32, 20.03, H1, mat.fluted, fachPA);
+  for (let i = 0; i < 21; i++) box(.03, 3.22, .04, 4.815 + i * .05, 20.13, H1, mat.fluted, fachPA);
+  box(6.77, 1.25, .45, 9.235, 20.265, 2.40, mat.plasterW, fachPA);   // caja blanca sobre la cochera (y 20.04–20.49)
+  box(6.50, .012, .03, 9.235, 20.42, 2.388, mat.led, fachPA);        // plafón iluminado de la caja
+  box(5.06, .03, .44, 7.33, 20.26, 6.22, mat.woodSoffit, fachPA);  // plafón del volado: x 4.80–9.86, y 18.80–20.48
+  box(.89, .03, 1.72, 5.245, 19.18, 6.22, mat.woodSoffit, fachPA);   //   x 4.80–5.69, y 18.32–18.80
+  box(2.73, .03, .44, 11.225, 20.26, 6.22, mat.woodSoffit, fachPA); //   x 9.86–12.59, y 20.04–20.48
   [[5.25, 20.2], [6.45, 20.2], [7.65, 20.2], [8.85, 20.2], [10.35, 20.26], [11.55, 20.26], [5.25, 18.9]]
-    .forEach(([x, y]) => box(.07, .008, .07, x, y, 5.312, mat.led, fachPA));   // spots empotrados
+    .forEach(([x, y]) => box(.07, .008, .07, x, y, 6.212, mat.led, fachPA));   // spots empotrados
   // ---- pretil de la azotea (fachT)
-  box(3.46, .75, D, 3.06, YF, 5.35, mat.plasterW, fachT);
-  box(.07, .75, .004, 1.49, 18.352, 5.35, mat.frame, fachT); box(.035, .75, .01, 1.49, 18.355, 5.35, mat.led, fachT);
-  box(7.82, .32, .22, 8.69, 20.60, 5.28, mat.plasterW, fachT);      // faldón del volado (x 4.78–12.60), delgado para que se vea el plafón de madera
+  box(3.46, .75, D, 3.06, YF, 6.25, mat.plasterW, fachT);
+  box(.07, .75, .004, 1.49, 18.352, 6.25, mat.frame, fachT); box(.035, .75, .01, 1.49, 18.355, 6.25, mat.led, fachT);
+  box(7.82, .32, .22, 8.69, 20.60, 6.18, mat.plasterW, fachT);      // faldón del volado (x 4.78–12.60), delgado para que se vea el plafón de madera
 }
 
 
@@ -340,7 +338,7 @@ const fachT = new THREE.Group(); up2.add(fachT);
 
 export { H1, F1, F2, F3, LOSA, DUCTO, TRAGALUZ, DOMO, HC };
 export const toW = W2;
-export const ESC = rect(9.1, 9.56, 12.39, 11.72);        // hueco de la escalera en las losas 2.80 y 5.60
+export const ESC = rect(9.1, 9.56, 12.39, 11.72);        // hueco de la escalera en las losas 3.25 y 6.50
 
 // ================================================================ estructura de obra (predimensionamiento: trabes peraltadas h ≈ L/10–L/12, trabes planas dentro de la losa bajo muros sin apoyo, columnas ≥ 20 cm)
 // Trabes y columnas que block.js dibuja (jaula, cimbra, colado). Coordenadas ya en mundo. ax 0: corre en x (c = z); ax 1: corre en z (c = x).
@@ -351,33 +349,33 @@ export const TRABES = [];
     const cw = ax === 0 ? c - CZ : c - CX, a = ax === 0 ? u0 - CX : u0 - CZ, b = ax === 0 ? u1 - CX : u1 - CZ;
     TRABES.push({ id, kind, ax, c: cw, u0: Math.min(a, b), u1: Math.max(a, b), y0, y1, w, lvl });
   };
-  tb('T1', 'T', 0, 4.25, 1.33, 7.66, 2.55, 3.15, 0.20, 1);   // sobre el ventanal: claro 6.13 con muro y losa 5.60 encima, 20 × 60
-  tb('T2', 'T', 0, 19.93, 5.65, 12.59, 2.10, 2.80, 0.20, 1);   // dintel del portón, claro 6.5: monolítica con la losa 2.80, la jaula sube dentro de ella
-  tb('TP-a', 'TP', 1, 7.56, -0.10, 8.26, 2.55, 2.80, 0.30, 1);
-  tb('TP-b', 'TP', 0, 8.26, 1.33, 9.23, 2.55, 2.80, 0.40, 1);   // borde del vacío de doble altura
-  tb('TP-c', 'TP', 0, 0, 7.485, 9.03, 2.55, 2.80, 0.30, 1);
-  tb('TP-d', 'TP', 1, 9.03, 4.25, 9.50, 2.55, 2.80, 0.40, 1);   // de la cocina al cubo de la escalera: de ella vuela la galería 1.47 m
-  tb('TP-e', 'TP', 1, 5.79, 17.31, 20.03, 2.55, 2.80, 0.30, 1);   // orilla de la losa entre el patio y la cochera
-  tb('TP-f1', 'TP', 0, 20.69, 4.79, 12.59, 5.35, 5.60, 0.30, 2);
-  tb('TP-f2', 'TP', 1, 4.79, 18.31, 20.69, 5.35, 5.60, 0.30, 2);
-  tb('TP-g', 'TP', 0, 4.25, 1.33, 7.56, 5.35, 5.60, 0.30, 2);
-  // bordes de hueco: escalera en las dos losas y tragaluces en la 5.60 (rect() da x0,y0 / x1,y0 / x1,y1 / x0,y1)
+  tb('T1', 'T', 0, 4.25, 1.33, 7.66, 3.00, 3.60, 0.20, 1);   // sobre el ventanal: claro 6.13 con muro y losa 6.50 encima, 20 × 60
+  tb('T2', 'T', 0, 19.93, 5.65, 12.59, 2.40, 3.25, 0.20, 1);   // dintel del portón, claro 6.5: monolítica con la losa 3.25, la jaula sube dentro de ella
+  tb('TP-a', 'TP', 1, 7.56, -0.10, 8.26, 3.00, 3.25, 0.30, 1);
+  tb('TP-b', 'TP', 0, 8.26, 1.33, 9.23, 3.00, 3.25, 0.40, 1);   // borde del vacío de doble altura
+  tb('TP-c', 'TP', 0, 0, 7.485, 9.03, 3.00, 3.25, 0.30, 1);
+  tb('TP-d', 'TP', 1, 9.03, 4.25, 9.50, 3.00, 3.25, 0.40, 1);   // de la cocina al cubo de la escalera: de ella vuela la galería 1.47 m
+  tb('TP-e', 'TP', 1, 5.79, 17.31, 20.03, 3.00, 3.25, 0.30, 1);   // orilla de la losa entre el patio y la cochera
+  tb('TP-f1', 'TP', 0, 20.69, 4.79, 12.59, 6.25, 6.50, 0.30, 2);
+  tb('TP-f2', 'TP', 1, 4.79, 18.31, 20.69, 6.25, 6.50, 0.30, 2);
+  tb('TP-g', 'TP', 0, 4.25, 1.33, 7.56, 6.25, 6.50, 0.30, 2);
+  // bordes de hueco: escalera en las dos losas y tragaluces en la 6.50 (rect() da x0,y0 / x1,y0 / x1,y1 / x0,y1)
   const hole = (id, r, y0, y1, lvl, w = 0.25) => {
     const [x0, z0, x1, z1] = [r[0][0], r[0][1], r[2][0], r[2][1]];
     tb(id + 'n', 'TP', 0, z0, x0, x1, y0, y1, w, lvl); tb(id + 's', 'TP', 0, z1, x0, x1, y0, y1, w, lvl);
     tb(id + 'w', 'TP', 1, x0, z0, z1, y0, y1, w, lvl); tb(id + 'e', 'TP', 1, x1, z0, z1, y0, y1, w, lvl);
   };
-  hole('ESC1', ESC, 2.55, 2.80, 1); hole('ESC2', ESC, 5.35, 5.60, 2);
-  Object.values(TRAGALUZ).forEach((q, i) => hole('TG' + i, rect(...q), 5.35, 5.60, 2, 0.15)); hole('DOMO', rect(...DOMO), 7.95, 8.20, 3, 0.15);
+  hole('ESC1', ESC, 3.00, 3.25, 1); hole('ESC2', ESC, 6.25, 6.50, 2);
+  Object.values(TRAGALUZ).forEach((q, i) => hole('TG' + i, rect(...q), 6.25, 6.50, 2, 0.15)); hole('DOMO', rect(...DOMO), 9.20, 9.45, 3, 0.15);
 }
 // columnas de concreto dentro del espesor del muro: sustituyen al castillo del mismo nodo (radio 0.25).
 // segs: un tramo por nivel con altura y semanas [armado, cimbra, colado, descimbra]
 const CW0 = [5.9, 6.3, 6.5, 7.0];
 export const COLS = [
-  { id: 'C1', cx: 1.43 - CX, cz: 4.35 - CZ, wx: 0.20, wz: 0.40, segs: [{ lvl: 0, y0: 0, y1: 2.35, w: CW0 }, { lvl: 1, y0: 2.55, y1: 5.15, w: [13.6, 13.9, 14.1, 14.7] }] },
-  { id: 'C2', cx: 7.66 - CX, cz: 4.25 - CZ, wx: 0.40, wz: 0.20, segs: [{ lvl: 0, y0: 0, y1: 2.35, w: CW0 }] },
-  { id: 'C4', cx: 5.75 - CX, cz: 19.88 - CZ, wx: 0.20, wz: 0.30, segs: [{ lvl: 0, y0: 0, y1: 2.10, w: CW0 }] },   // dentro del remate acanalado, a un lado del portón
-  { id: 'C5', cx: 12.39 - CX, cz: 19.78 - CZ, wx: 0.20, wz: 0.30, segs: [{ lvl: 0, y0: 0, y1: 2.10, w: CW0 }] },
+  { id: 'C1', cx: 1.43 - CX, cz: 4.35 - CZ, wx: 0.20, wz: 0.40, segs: [{ lvl: 0, y0: 0, y1: 2.80, w: CW0 }, { lvl: 1, y0: 3.00, y1: 6.05, w: [13.6, 13.9, 14.1, 14.7] }] },
+  { id: 'C2', cx: 7.66 - CX, cz: 4.25 - CZ, wx: 0.40, wz: 0.20, segs: [{ lvl: 0, y0: 0, y1: 2.80, w: CW0 }] },
+  { id: 'C4', cx: 5.75 - CX, cz: 19.88 - CZ, wx: 0.20, wz: 0.30, segs: [{ lvl: 0, y0: 0, y1: 2.40, w: CW0 }] },   // dentro del remate acanalado, a un lado del portón
+  { id: 'C5', cx: 12.39 - CX, cz: 19.78 - CZ, wx: 0.20, wz: 0.30, segs: [{ lvl: 0, y0: 0, y1: 2.40, w: CW0 }] },
 ];
 // muros de concreto armado de planta alta (vigas de gran peralte): la recámara 3 vuela sobre el jardín sin muro ni columna abajo.
 // MC1 (x 7.56, con su ventana) va de C2 a MC2; MC2 (y 0, ciego) se apoya en el muro de PB de x 9.03 a 12.49 y vuela 1.47 m hasta x 7.56, donde recibe a MC1.
@@ -387,21 +385,21 @@ export const MUROS_CONC = [
   { id: 'MC2', lvl: 1, ax: 0, c: 0 - CZ, u0: 7.56 - CX, u1: 12.49 - CX },
 ];
 
-// trabes planas automáticas: bajo cada muro de block de planta alta (base 2.80 o 5.60) las partes sin muro debajo llevan una TP dentro de la losa
+// trabes planas automáticas: bajo cada muro de block de planta alta (base 3.25 o 6.50) las partes sin muro debajo llevan una TP dentro de la losa
 {
   const near = (a, b) => a.ax === b.ax && Math.abs(a.c - b.c) <= 0.15;
   const cubre = (ivs, lo, hi) => ivs.reduce((n, [a, b]) => n + Math.max(0, Math.min(b, hi) - Math.max(a, lo)), 0);
   let k = 0;
   for (const w of WALLS) {
-    const lvl = Math.abs(w.base - 2.80) < 0.01 ? 1 : Math.abs(w.base - 5.60) < 0.01 ? 2 : 0;
+    const lvl = Math.abs(w.base - F1) < 0.01 ? 1 : Math.abs(w.base - F2) < 0.01 ? 2 : 0;
     if (!lvl || !w.bl || w.h <= 1.5) continue;
     if (MUROS_CONC.some((m) => m.ax === w.ax && Math.abs(m.c - w.c) < 0.02)) continue;
-    const abajo = WALLS.filter((v) => v !== w && near(v, w) && (lvl === 1 ? v.base < 0.01 && v.base + v.h >= 2.5 : (Math.abs(v.base - 2.80) < 0.01 && v.h >= 2.4) || (v.base < 0.01 && v.base + v.h >= 5.3)));
+    const abajo = WALLS.filter((v) => v !== w && near(v, w) && (lvl === 1 ? v.base < 0.01 && v.base + v.h >= 2.5 : (Math.abs(v.base - F1) < 0.01 && v.h >= 2.4) || (v.base < 0.01 && v.base + v.h >= 5.3)));
     let libres = [[w.lo, w.hi]];
     for (const v of abajo) libres = libres.flatMap(([a, b]) => (v.hi <= a || v.lo >= b ? [[a, b]] : [[a, Math.min(b, v.lo)], [Math.max(a, v.hi), b]].filter(([x, y]) => y > x)));
     for (const [a, b] of libres) {
       if (b - a < 0.5) continue;
-      const ya = lvl === 1 ? 2.55 : 5.35, yb = lvl === 1 ? 2.80 : 5.60;
+      const ya = lvl === 1 ? 3.00 : 6.25, yb = lvl === 1 ? 3.25 : 6.50;
       const ex = TRABES.filter((t) => t.ax === w.ax && Math.abs(t.c - w.c) <= 0.25);
       if (cubre(ex.map((t) => [t.u0, t.u1]), a, b) >= 0.8 * (b - a)) continue;
       TRABES.push({ id: 'TPa-' + ++k, kind: 'TP', ax: w.ax, c: w.c, u0: Math.max(w.lo, a - 0.15), u1: Math.min(w.hi, b + 0.15), y0: ya, y1: yb, w: 0.30, lvl });
@@ -476,7 +474,7 @@ export function cimRuns() {
     for (const iv of g.ivs) { const l = m[m.length - 1]; if (l && iv[0] <= l[1] + 0.05) l[1] = Math.max(l[1], iv[1]); else m.push([...iv]); }
     for (const [lo, hi] of m) {
       // una barda con muro de planta alta encima (mismo eje, ±0.15, traslape ≥ 50 %) carga: zapata de lindero de carga
-      const carga = g.tipo === 'barda' && hi - lo >= 0.40 && WALLS.some((w) => Math.abs(w.base - 2.80) < 0.01 && w.ax === g.ax && Math.abs(w.c - g.c) <= 0.15 && Math.min(w.hi, hi) - Math.max(w.lo, lo) >= 0.5 * (hi - lo));
+      const carga = g.tipo === 'barda' && hi - lo >= 0.40 && WALLS.some((w) => Math.abs(w.base - F1) < 0.01 && w.ax === g.ax && Math.abs(w.c - g.c) <= 0.15 && Math.min(w.hi, hi) - Math.max(w.lo, lo) >= 0.5 * (hi - lo));
       runs.push({ ax: g.ax, c: g.c, t: g.t, tipo: hi - lo < 0.40 ? 'pil' : carga ? 'carga' : g.tipo, lo, hi });
     }
   }
@@ -636,10 +634,10 @@ function extras() {
   // puerta de la calle (hoja de madera de 1.02 con jaladera, bisagra en x 2.42) y portón seccional de cuatro paneles grafito, claro por dentro. Los dos cerrados
   {
     const gb = (x0, x1, y0, y1, q0, q1, m, g) => { const [a, za] = W2(x0, q0), [b, zb] = W2(x1, q1); out.push({ t: 'box', b: [a, y0, za, b, y1, zb], m, k: 'gate', lvl: 0, g }); };
-    gb(2.42, 3.44, 0.035, 2.095, 19.905, 19.955, 'walnut', 'peatonal');
-    gb(3.328, 3.353, 0.40, 1.80, 19.96, 19.99, 'steel', 'peatonal'); gb(3.328, 3.353, 0.40, 1.80, 19.87, 19.90, 'steel', 'peatonal');
-    for (let i = 0; i < 4; i++) { const y = 0.004 + i * 0.525, g = 'porton' + i;
-      gb(5.90, 12.38, y, y + 0.525, 19.768, 19.780, 'steel', g); gb(5.90, 12.38, y + 0.008, y + 0.517, 19.780, 19.820, 'grafito', g); gb(5.90, 12.38, y + 0.004, y + 0.521, 19.760, 19.768, 'portonIn', g); }
+    gb(2.42, 3.44, 0.035, 2.37, 19.905, 19.955, 'walnut', 'peatonal');
+    gb(3.328, 3.353, 0.40, 2.00, 19.96, 19.99, 'steel', 'peatonal'); gb(3.328, 3.353, 0.40, 2.00, 19.87, 19.90, 'steel', 'peatonal');
+    for (let i = 0; i < 4; i++) { const y = 0.004 + i * 0.6, g = 'porton' + i;
+      gb(5.90, 12.38, y, y + 0.6, 19.768, 19.780, 'steel', g); gb(5.90, 12.38, y + 0.008, y + 0.592, 19.780, 19.820, 'grafito', g); gb(5.90, 12.38, y + 0.004, y + 0.596, 19.760, 19.768, 'portonIn', g); }
   }
   return out;
 }

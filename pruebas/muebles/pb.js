@@ -9,7 +9,7 @@ export function amueblarPB(K) {
 
   /* ---------- sala, doble altura ---------- */
   // monolito de travertino con chimenea lineal y pantalla al ras; banca de hogar corrida por delante
-  en(1.53, 5.95, O, () => { const W = 1.3, D = .3, H = 5.344, F = .82, a = .5, b = .86, j = .0015;
+  en(1.53, 5.95, O, () => { const W = 1.3, D = .3, H = 6.244, F = .82, a = .5, b = .86, j = .0015;
     caja('travertino', -W, .002, W, D, .3, a, .002); [[-W, -F], [F, W]].forEach(([p, q]) => caja('travertino', p, .002, q, D, a + j, b - j, .002)); caja('travertino', -W, .002, W, D, b, 2.36, .002); caja('travertino', -W, .002, W, D, 2.363, 3.86, .002); caja('travertino', -W, .002, W, D, 3.863, H, .002);
     C.kChimenea(-F, F, .03, D, a, b); K.pantalla(0, D - .014, 1.13, 2.1, 1.72); K.pon('scrCosta', new C.THREE.PlaneGeometry(1.7, .95), 0, D + .0094, 1.615); });
   K.banca(1.53, 6.22, O, { w: 3.7, d: .46, alto: .32, e: .1, m: 'caliza', pie: false });
@@ -19,9 +19,9 @@ export function amueblarPB(K) {
   en(1.53, 6.22, O, () => { K.lomos(-1.75, -1.4, .3, .3205, { h: .24, sem: 3 }); K.plantita(-1.24, .2, .3205, 1.1, 'sansevieria'); K.cesta(1.6, .23, .3205, .17, .2, true); K.vela(1.2, .24, .3205, .16, .04, false); K.vela(1.3, .2, .3205, .11, .04, false); });
   K.sillon(2.95, 7.72, PI + .25, { w: .82, d: .8, tela: 'cuero', asiento: 'cuero' }); en(2.95, 7.72, PI + .25, () => decor(() => K.pluma('crudo', 0, -.12, .43, .42, .36, .14, .3, 0, 4))); K.mesita(3.62, 7.9, { r: .2, alto: .46 }); en(3.62, 7.9, 0, () => { K.libros(0, 0, .4605, ['lomo4', 'lomo3'], .3); K.taza(.02, .0, .51, 'terracotaC', 2); }); K.lamparaPie(2.3, 7.85, { alto: 1.6, giro: 2.2 });
   K.planta(1.98, 4.66, 1.0, { r: .18, h: .36, sem: 3 });
-  K.anillo(4.55, 6.05, { R: .78, z: 3.25 });
-  K.cortinas(4.43, 4.352, 0, 5.5, H1 - .005, .3); K.cajillo(1.53, 4.35, 7.485, 8.2, 5.35, 'NE', .36); K.rejilla(4.5, 4.95, 2.4, 0, 5.35);
-  spots([[2.45, 5.1, 5.35], [2.45, 6.8, 5.35], [6.3, 7.3, 5.35], [3.1, 7.5, 5.35]]);
+  K.anillo(4.55, 6.05, { R: .78, z: 3.7 });
+  K.cortinas(4.43, 4.352, 0, 5.5, H1 - .005, .3); K.cajillo(1.53, 4.35, 7.485, 8.2, 6.25, 'NE', .36); K.rejilla(4.5, 4.95, 2.4, 0, 6.25);
+  spots([[2.45, 5.1, 6.25], [2.45, 6.8, 6.25], [6.3, 7.3, 6.25], [3.1, 7.5, 6.25]]);
 
   /* ---------- comedor ---------- */
   K.mesa(3.83, 9.4, 0, { w: 2.25, d: 1.0 }); [-.72, 0, .72].forEach(d => { K.silla(3.83 + d, 8.78, 0, { tela: 'cuero' }); K.silla(3.83 + d, 10.02, PI, { tela: 'cuero' }); }); K.silla(2.62, 9.4, O, { tela: 'cuero' }); K.silla(5.04, 9.4, P, { tela: 'cuero' }); K.tapete(3.83, 9.4, 3.3, 2.1, 'tapeteGris');
@@ -72,7 +72,7 @@ export function amueblarPB(K) {
   K.altos(11.24, .1, 0, { w: 2.28, d: .34, n: 4 }); en(11.24, .1, 0, () => { K.detergentes(.0, .14, .9205); K.cesta(.86, .3, .9205, .17, .2, true); [0, 1, 2].forEach(i => decor(() => K.cojin(['lino', 'arena', 'terracota'][i], .46, .3, .9205 + i * .058, .34, .26, .06, { r: .03, re: .028, copa: .002, hunde: 0, arruga: .001, costura: 0, panza: .002, ns: 3 }))); K.jabonera(-1.05, .12, .9205); K.plantita(-.36, .14, .9205, .95, 'poto'); }); en(12.39, 1.75, P, () => K.cesta(-.3, .3, 0, .23, .5, true)); spots([[10.4, 1.5], [11.6, 1.5]]);
 
   /* ---------- escalera y vestíbulo ---------- */
-  C.kBarandal(F1); for (let j = 0; j < 8; j++) C.bx(C.G(11.09 - .28 * j, 9.57), .12, .02, .01, 0, (9 + j) * F1 / 17 + .25, 0, mat.led);
+  C.kBarandal(F1); for (let j = 0; j < 8; j++) C.bx(C.G(11.09 - .28 * j, 9.57), .12, .02, .01, 0, (10 + j) * F1 / 18 + .25, 0, mat.led);
   K.banca(10.15, 9.565, 0, { w: 1.9, d: .46, alto: .42, m: 'caliza' }); en(10.15, 9.565, 0, () => { K.manta(-.55, .24, .4205, .5, .36, 'terracota', .04); decor(() => { K.pluma('olivo', .62, .2, .42, .44, .4, .15, .32, .1, 3); K.pluma('crudo', .3, .22, .42, .4, .36, .14, .34, -.12, 5); }); });
   en(11.83, 10.64, 0, () => { decor(() => plana('gravel', -.54, -1.07, .55, 1.08, .006, .035)); caja('negro', -.552, -1.07, -.542, 1.08, .004, .05, .001); }); K.agave(11.85, 10.1, 1.0, .03); K.agave(11.75, 11.2, .75, .03);
   K.tapete(6.75, 12.35, 1.3, 2.3, 'tapeteGris');
