@@ -55,7 +55,7 @@ export function crearKit(C) {
     travertino: () => { const m = tono('travBlock', [2.2, 2.16, 2.14], .85, [.62, .56, .48], .42), b = m.onBeforeCompile, k = m.customProgramCacheKey(); m.customProgramCacheKey = () => k + '_veta';
       m.onBeforeCompile = (sh, q) => { b(sh, q); sh.fragmentShader = sh.fragmentShader.replace(/vec3 p = lkP;(\s*float wv)/, 'vec3 p = abs(lkWN.y) > 0.6 ? lkP.xzy : lkP;$1'); }; return m; },   // cortado a la veta también en las cubiertas: acostado, los poros salían como manchas de leopardo
     caliza: () => tono('quartz', [.98, .95, .9], .6, [.68, .64, .58], .4),
-    laca: () => M({ color: 0xece7dd, roughness: .62 }),
+    laca: () => M({ color: 0xece7dd, roughness: .62 }), lozaOlivo: () => M({ color: 0x7d8467, roughness: .26 }), lozaJunta: () => M({ color: 0x9da18c, roughness: .9 }),
     crudo: () => kTono('boucle', [1.06, 1.06, 1.08], .85), lino: () => kTono('linenW', [.94, .93, .92], .8), arena: () => kTono('oat', [.95, .95, .95], .85), gris: () => kTono('oat', [.62, .615, .60], .45),
     negro: () => M({ color: 0x191816, roughness: .58, metalness: .15 }), bronce: () => M({ color: 0x4a4037, roughness: .42, metalness: .75 }),
     relleno: () => { const m = M({ color: 0xcfc8bb }); m.visible = false; return m; },

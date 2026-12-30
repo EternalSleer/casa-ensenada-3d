@@ -87,6 +87,8 @@ function recolecta() {
     o.children.forEach(c => walk(c, mue, mov));
   };
   walk(scene, false, false);
+  // las casas de junto: tapan el cielo y rebotan luz, pero no llevan cartas (no guardan luz propia). Ver horno() en entorno/barrio.js
+  if (C.vecinos) { C.vecinos.updateMatrixWorld(true); const n0 = mallas.length; walk(C.vecinos, false, false); for (let i = n0; i < mallas.length; i++) mallas[i].ajena = true; }
   let n = 0; mallas.forEach(a => { a.tri = n; n += a.tris; });
   const V = new Float32Array(n * 9), M = new Uint16Array(n), v = new T.Vector3();
   mallas.forEach(a => {
@@ -239,7 +241,7 @@ const dentroDe = (E, x, y, z) => cuartoEn(E, x, y, z).dentro;
 function cartas(E) {
   const { V } = E, L = [];
   E.mallas.forEach((a, mi) => {
-    const mat = E.mats[a.mat]; if (mat.doble || mat.cub < 1) return;
+    const mat = E.mats[a.mat]; if (a.ajena || mat.doble || mat.cub < 1) return;
     const g = new Map();
     for (let i = a.tri; i < a.tri + a.tris; i++) {
       const k = i * 9, ax = V[k + 3] - V[k], ay = V[k + 4] - V[k + 1], az = V[k + 5] - V[k + 2], bx = V[k + 6] - V[k], by = V[k + 7] - V[k + 1], bz = V[k + 8] - V[k + 2];

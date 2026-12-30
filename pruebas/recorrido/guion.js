@@ -8,6 +8,7 @@
      d       cuánto dura · q: la parte del principio en que casi no se mueve (la vista completa)
      lado    en celular de pie, hacia dónde barre el cuarto (1 o -1) · m: { a, b } encuadre propio de pie, si el automático no sirve
      lv      planta en la que está la cámara, si no es la de la estación · pa: desde aquí se ve el interior de la planta alta
+     tope    metros por pantalla de esta toma, si no es TOPE (las vistas desde el aire)
      directo se llega caminando desde la toma anterior en lugar de con un fundido
 
    ESTACIONES son las 16 paradas del scroll: la primera toma es la vista completa y el recorrido lento; la segunda, el lado opuesto.
@@ -16,6 +17,8 @@
 export const ESTACIONES = [
   { id: 'fachada', z: null, lv: 0, tomas: [
     { a: { e: [4.4, 1.55, 30.2], t: [6.3, 3.2, 19.4], f: 62 }, b: { e: [5.6, 1.55, 30.6], t: [6.7, 3.2, 19.4], f: 62 } },
+    // la casa en su calle, con los vecinos de verdad (entorno/barrio.js)
+    { a: { e: [27.5, 15.5, 45.0], t: [5.4, 2.6, 12.5], f: 58 }, b: { e: [15.5, 14.5, 49.5], t: [5.4, 2.6, 12.5], f: 58 }, d: 2.1, tope: 9 },
     { a: { e: [6.4, 1.5, 27.0], t: [6.3, 2.4, 18.6], f: 68 }, b: { e: [6.4, 1.5, 26.6], t: [6.3, 2.35, 18.6], f: 68 } }] },
   { id: 'llegada', z: 12, lv: 0, pa: true, n: 'Sala, comedor y cocina', area: '63.66', plafon: '2.55 y 5.35 m', frase: 'Tres lugares en uno solo, y el jardín al fondo.', tomas: [
     { a: { e: [1.4, 1.5, 10.7], t: [6.6, 1.2, 6.9], f: 76 }, b: { e: [1.4, 1.5, 10.4], t: [6.6, 1.38, 7.0], f: 76 }, corte: ['x', 1.56],
@@ -46,7 +49,7 @@ export const ESTACIONES = [
     { a: { e: [8.55, 1.55, 12.3], t: [9.7, 1.05, 19], f: 80 }, b: { e: [8.95, 1.55, 12.5], t: [9.9, 1.0, 19], f: 80 } },
     { a: { e: [8.35, 1.6, 16.9], t: [11.1, 0.9, 13.2], f: 78 }, b: { e: [8.7, 1.6, 16.95], t: [11.1, 0.9, 13.3], f: 78 } }] },
   { id: 'estancia', z: 25, lv: 1, tomas: [
-    { a: { e: [11.35, 1.6, 19.5], t: [6.9, 0.85, 17.5], f: 76 }, b: { e: [10.9, 1.6, 19.55], t: [6.9, 0.85, 17.5], f: 76 } },
+    { a: { e: [11.75, 1.6, 19.2], t: [6.9, 0.85, 17.5], f: 76 }, b: { e: [11.35, 1.6, 19.2], t: [6.9, 0.85, 17.5], f: 76 } },
     { a: { e: [6.4, 1.6, 18.3], t: [11.6, .9, 18.1], f: 74 }, b: { e: [6.6, 1.6, 18.45], t: [11.6, .9, 18.1], f: 74 } }] },
   { id: 'bano1', z: 24, lv: 1, tomas: [
     { a: { e: [5.6, 1.6, 16.1], t: [2.4, 0.75, 17.3], f: 80 }, b: { e: [5.45, 1.6, 16.35], t: [2.4, 0.75, 17.2], f: 80 } },
@@ -57,11 +60,11 @@ export const ESTACIONES = [
   { id: 'recamara3', z: 20, lv: 1, tomas: [
     { a: { e: [12.1, 1.6, 4.4], t: [8.4, 0.65, 1.2], f: 80 }, b: { e: [11.6, 1.6, 4.42], t: [8.4, 0.65, 1.2], f: 80 } },
     { a: { e: [7.95, 1.6, 4.3], t: [10.9, 0.75, 1.7], f: 78 }, b: { e: [8.2, 1.6, 4.35], t: [10.9, 0.75, 1.7], f: 78 } }] },
-  { id: 'azotea', z: 30, lv: 2, tomas: [
+  { id: 'azotea', z: 32, lv: 2, tomas: [
     { a: { e: [3.0, 2.4, 18.0], t: [8.2, .1, 10.2], f: 74 }, b: { e: [2.4, 2.4, 16.6], t: [8.2, .1, 10.2], f: 74 } },
     { a: { e: [11.6, 2.2, 5.2], t: [5.6, .1, 12.0], f: 74 }, b: { e: [10.9, 2.2, 5.0], t: [5.6, .1, 12.0], f: 74 } }] },
   { id: 'noche', z: null, lv: 0, noche: true, tomas: [
-    { a: { e: [11.3, 1.9, 32.4], t: [6.4, 3.5, 18.8], f: 58 }, b: { e: [10.2, 1.8, 32.2], t: [6.4, 3.5, 18.8], f: 58 } },
+    { a: { e: [11.6, 1.75, 30.4], t: [6.4, 3.4, 18.8], f: 64 }, b: { e: [10.4, 1.7, 30.6], t: [6.4, 3.4, 18.8], f: 64 } },
     { a: { e: [3.4, 1.6, 27.0], t: [6.8, 2.9, 19.4], f: 68 }, b: { e: [3.8, 1.6, 26.8], t: [6.8, 2.9, 19.4], f: 68 } }] }
 ];
 
@@ -78,12 +81,14 @@ export const SUELTAS = {
   14: { a: { e: [10.35, 1.55, 7.45], t: [11.8, 1.15, 8.9], f: 72 }, b: { e: [10.7, 1.55, 7.8], t: [11.85, 1.15, 8.95], f: 72 } },
   15: { a: { e: [11.3, 1.5, 4.0], t: [10.8, 1.05, .6], f: 72 }, b: { e: [10.4, 1.5, 4.0], t: [10.8, 1.05, .6], f: 72 }, corte: ['y', 2.46] },
   17: { a: { e: [8.3, 1.5, 7.3], t: [7.5, 1.2, 12.6], f: 72 }, b: { e: [8.1, 1.5, 7.3], t: [7.6, 1.2, 12.6], f: 72 }, corte: ['y', 8.36] },
-  21: { a: { e: [8.95, 1.6, 7.95], t: [10.1, 0.8, 5.5], f: 82 }, b: { e: [9.1, 1.6, 7.8], t: [10.1, 0.8, 5.5], f: 82 } },
+  21: { a: { e: [9.0, 1.6, 7.85], t: [10.7, 0.95, 5.4], f: 82 }, b: { e: [9.25, 1.6, 7.75], t: [10.7, 0.95, 5.4], f: 82 } },
   23: { a: { e: [7.25, 1.55, 16.4], t: [6.6, 1.05, 12.6], f: 78 }, b: { e: [6.95, 1.55, 16.2], t: [6.7, 1.05, 12.4], f: 78 } },
-  26: { a: { e: [10.75, 1.6, 8.0], t: [11.9, 0.85, 5.6], f: 82 }, b: { e: [10.95, 1.6, 7.95], t: [11.8, 0.85, 5.6], f: 82 } },
+  26: { a: { e: [9.7, 1.6, 7.0], t: [12.0, 1.0, 6.0], f: 74 }, b: { e: [10.0, 1.6, 7.0], t: [12.0, 1.0, 6.0], f: 74 } },
   27: { a: { e: [8.25, 1.6, 10.9], t: [7.8, 0.9, 5.5], f: 80 }, b: { e: [8.2, 1.6, 10.0], t: [7.85, 0.9, 5.4], f: 80 } },
   28: { a: { e: [9.0, 1.55, 15.9], t: [10.6, 1.0, 11.9], f: 68 }, b: { e: [9.3, 1.55, 15.9], t: [10.6, 1.0, 11.9], f: 68 } },
-  29: { a: { e: [8.2, 1.55, 1.6], t: [10.6, 1.0, 5.2], f: 74 }, b: { e: [8.6, 1.55, 1.5], t: [10.6, 1.0, 5.2], f: 74 } }
+  29: { a: { e: [8.2, 1.55, 1.6], t: [10.6, 1.0, 5.2], f: 74 }, b: { e: [8.6, 1.55, 1.5], t: [10.6, 1.0, 5.2], f: 74 } },
+  30: { a: { e: [8.4, 1.55, 9.2], t: [11.2, 1.05, 8.6], f: 70 }, b: { e: [8.7, 1.55, 9.15], t: [11.2, 1.05, 8.6], f: 70 }, corte: ['x', 9.2] },
+  31: { a: { e: [8.05, 1.6, 11.5], t: [10.6, .7, 9.9], f: 82 }, b: { e: [8.05, 1.6, 11.1], t: [10.6, .8, 9.9], f: 82 } }
 };
 
 /* Maquetas: la planta en 3/4, sin techo, girando despacio. az: hacia dónde queda la cámara (grados: 90 = calle, 180 = poniente) · el: altura · r: distancia */
@@ -94,7 +99,7 @@ export const MAQUETAS = [
 ];
 
 /* A qué estación pertenece cada espacio (para volver de «Caminar libre» al lugar correcto) */
-const CERCA = { 0: 'fachada', 1: 'fachada', 2: 'fachada', 3: 'llegada', 5: 'estudio', 6: 'fachada', 7: 'estudio', 8: 'estudio', 9: 'escalera', 12: 'sala', 14: 'cocina', 15: 'cocina', 17: 'salatv', 21: 'recamara3', 23: 'recamara1', 26: 'recamara3', 27: 'salatv', 28: 'recamara1', 29: 'recamara3' };
+const CERCA = { 0: 'fachada', 1: 'fachada', 2: 'fachada', 3: 'llegada', 5: 'estudio', 6: 'fachada', 7: 'estudio', 8: 'estudio', 9: 'escalera', 12: 'sala', 14: 'cocina', 15: 'cocina', 17: 'salatv', 21: 'recamara3', 23: 'recamara1', 26: 'recamara3', 27: 'salatv', 28: 'recamara1', 29: 'recamara3', 30: 'salatv', 31: 'azotea' };
 
 /* ---------- del guion a la línea de tiempo ---------- */
 const FUND = .36, FUND2 = .24;   // fundido entre espacios y entre las dos tomas de un mismo espacio
@@ -127,7 +132,7 @@ export function crearGuion(NIV) {
     const lv = s.lv ?? o.lv, y0 = NIV[lv], A = abs(s.a, y0), B = abs(s.b, y0), lado = s.lado || 1, barre = o.corta ? .12 : .3;
     const m = s.m || {}, Am = m.a ? abs(m.a, y0) : dePie(A, B, 0, s.corte, barre, lado), Bm = m.b ? abs(m.b, y0) : dePie(A, B, 1, s.corte, barre, lado);
     const c = s.corte && { eje: s.corte[0], v: s.corte[1], s: (s.corte[0] === 'x' ? s.a.t[0] : s.a.t[2]) > s.corte[1] ? 1 : -1 };
-    return { tipo: 'toma', ...o, lv, pa: s.pa ?? o.pa, A, B, Am, Bm, corte: c || null };
+    return { tipo: 'toma', ...o, tope: s.tope, lv, pa: s.pa ?? o.pa, A, B, Am, Bm, corte: c || null };
   };
   const pon = (t, d) => { t.u0 = u; t.u1 = u += d; t.i = T.length; T.push(t); return t; };
 
@@ -174,9 +179,9 @@ export function crearGuion(NIV) {
     if (!t.A) return null; const w = lee(t.perf, k); return dePie_ ? fija(t.Am, t.Bm, w) : giro(t.A, t.B, w);
   }
   // tope de velocidad: si una toma pasa de TOPE metros por pantalla, su recorrido se acorta en la misma proporción
-  T.forEach(t => { if (!t.A) return; const n = 200, d = (t.u1 - t.u0) / n, tope = (A, B, paso) => { let v = 0, a = paso(A, B, lee(t.perf, 0)); for (let i = 1; i <= n; i++) { const b = paso(A, B, lee(t.perf, i / n)); v = Math.max(v, Math.hypot(...b.e.map((q, j) => q - a.e[j])) / d); a = b; } return v > TOPE ? paso(A, B, TOPE / v) : B; }; t.B = tope(t.A, t.B, giro); t.Bm = tope(t.Am, t.Bm, fija); });
+  T.forEach(t => { if (!t.A) return; const n = 200, d = (t.u1 - t.u0) / n, lim = t.tope || TOPE, tope = (A, B, paso) => { let v = 0, a = paso(A, B, lee(t.perf, 0)); for (let i = 1; i <= n; i++) { const b = paso(A, B, lee(t.perf, i / n)); v = Math.max(v, Math.hypot(...b.e.map((q, j) => q - a.e[j])) / d); a = b; } return v > lim ? paso(A, B, lim / v) : B; }; t.B = tope(t.A, t.B, giro); t.Bm = tope(t.Am, t.Bm, fija); });
 
-  const sueltas = {}; Object.entries(SUELTAS).forEach(([z, s]) => { z = +z; const t = toma(s, { z, lv: z < 17 ? 0 : z < 30 ? 1 : 2, ext: false, suelta: true, pa: z < 3 }); t.fund = 0; t.perf = perfil(.12); sueltas[z] = t; });
+  const sueltas = {}; Object.entries(SUELTAS).forEach(([z, s]) => { z = +z; const t = toma(s, { z, lv: z < 17 ? 0 : z < 31 ? 1 : 2, ext: false, suelta: true, pa: z < 3 }); t.fund = 0; t.perf = perfil(.12); sueltas[z] = t; });
   const estDe = {}; ESTACIONES.forEach((E, i) => { if (E.z !== null && !(E.z in CERCA)) estDe[E.z] = i; }); Object.entries(CERCA).forEach(([z, id]) => { estDe[z] = ESTACIONES.findIndex(E => E.id === id); });
   const primera = i => T.find(t => t.est === i && t.j === 0);
   return { T, UU: u, enU, enP: p => enU(p * u), pose, sueltas, estDe, primera, maq: l => T.find(t => t.tipo === 'maqueta' && t.lv === l), ESTACIONES,

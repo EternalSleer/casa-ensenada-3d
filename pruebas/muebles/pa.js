@@ -13,9 +13,13 @@ export function amueblarPA(K, grupo) {
   [['cerros', 5.75], ['arcos', 6.32], ['costa', 6.89]].forEach(([k, y]) => K.obra(8.74, y, P, .44, .58, 1.5, k, 'roble'));
   spots([[8.1, 5.9], [8.1, 7.4], [7.7, 9.4], [7.7, 10.9], [6.4, 10.4]]);
 
-  // rincón de lectura en lo que soltó la escalera (y 8.29–9.44): librero corrido y banca al fondo
-  K.librero(10.42, 8.29, 0, { w: 2.5, d: .28, alto: 2.1, nc: 4, nr: 5, sem: 6 }); K.banca(12.39, 8.865, P, { w: 1.13, d: .6, alto: .42, m: 'roble', cojin: 'olivo', luz: false }); en(12.39, 8.865, P, () => decor(() => { K.pluma('terracota', -.28, .16, .52, .42, .36, .14, .3, 0, 4); K.pluma('crudo', .26, .16, .52, .4, .34, .14, .3, 0, 7); }));
-  spots([[9.7, 8.78], [11.2, 8.78], [12.0, 8.78]]);
+  /* ---------- blancos y guardado (y 8.29–9.44): entrepaños a la izquierda y, al fondo, lo alto ---------- */
+  en(10.45, 8.29, 0, () => { const W = 1.15, Zs = [.36, .78, 1.2, 1.62, 2.04]; [-W, -.39, .37, W - .022].forEach(x => caja('robleV', x, .004, x + .022, .4, 0, 2.3, .002)); Zs.forEach(z => { caja('roble', -W + .001, .004, W - .001, .398, z, z + .024, .002); K.tira(-W + .05, .02, W - .05, .028, z - .006, z - .001); });
+    [[-.95, .384, 4, 'lino'], [-.57, .384, 3, 'arena'], [-.2, .384, 4, 'gris'], [.18, .384, 3, 'lino'], [-.95, .804, 5, 'crudo'], [-.57, .804, 4, 'olivo'], [-.2, .804, 3, 'lino'], [.18, .804, 5, 'arena'], [.6, .804, 4, 'terracota'], [.94, .804, 3, 'lino'], [-.76, 1.224, 3, 'arena'], [.0, 1.224, 4, 'lino'], [.76, 1.224, 3, 'gris']].forEach(([x, z, n, m]) => K.toallas(x, .2, z, n, m, .34, .3));
+    [[-.76, 1.644], [0, 1.644], [.76, 1.644], [-.76, .0], [0, .0]].forEach(([x, z]) => { K.bloque('mimbre', x, .21, .6, .32, z + .002, z + .27, .03, .008); K.plana('negro', x - .06, .3702, x + .06, .3712, z + .17, z + .2); });
+    [[.6, .55, 'azulC'], [.93, .4, 'terracota']].forEach(([x, h, m]) => K.bloque(m === 'azulC' ? 'grafito' : 'arena', x, .2, .3, .22, .386, .386 + h * .66, .03, .01)); });
+  en(12.39, 8.865, P, () => { K.bloque('grafito', -.36, .16, .42, .26, .05, .72, .05, .014); K.bloque('terracotaC', .06, .15, .34, .22, .05, .58, .05, .014); [[-.36, .72, .05], [.06, .58, .04]].forEach(([x, z]) => K.barra('negro', [x - .08, .15, z + .04], [x + .08, .15, z + .04], .008, 8)); caja('robleV', -.56, .004, .56, .4, 1.62, 1.644, .002); [-.3, .28].forEach(x => K.bloque('mimbre', x, .2, .48, .34, 1.646, 1.92, .03, .008)); });
+  K.escoba(12.05, 9.44, PI); spots([[9.9, 8.95], [11.5, 8.95]]);
 
   /* ---------- sala de TV sobre la doble altura ---------- */
   K.sofaL(1.56, 8.335, 0, { a: 2.52, b: 2.6, f: .92, esq: 'izq', tela: 'crudo', sueltos: [['tinta', 'A', 2.0, .5], ['mostaza', 'A', 1.6, .44], ['terracota', 'B', 2.2, .5], ['olivo', 'B', 1.75, .44]] });
@@ -41,10 +45,16 @@ export function amueblarPA(K, grupo) {
   K.banca(7.637, 1.9, O, { w: 2.66, d: .5, alto: .43, m: 'roble', cojin: 'olivo', luz: true, pie: false }); en(7.637, 1.9, O, () => { decor(() => { K.pluma('terracota', -1.05, .2, .53, .42, .36, .14, .3, 0, 4); K.pluma('crudo', 1.05, .2, .53, .42, .36, .14, .3, 0, 7); }); K.libros(.35, .26, .54, ['lomo5', 'lomo4'], .2); });
   K.cortinas(7.637, 1.9, O, 3.2, H2 - .005, .26); K.planta(11.95, .55, .95, { r: .18, h: .36, sem: 15 }); K.obra(9.3, .1, 0, 1.0, .7, 1.62, 'ola', 'roble'); K.rejilla(10.45, 4.2, 1.4, 0, H2); spots([[8.9, 3.9], [10.8, 3.9], [10.2, 1.2]]);
 
-  /* ---------- baño compartido: lavabos y, tras otra puerta, regadera e inodoro ---------- */
-  K.revestir(10.44, 6.25, P, -.95, .92, 0, Z, { nx: 1 }); K.lavabo(10.426, 6.2, P, { w: 1.7, d: .46, n: 2 }); K.espejo(10.426, 6.2, P, 1.64, 1.04, 2.04); en(10.426, 6.2, P, () => { K.jabonera(0, .12, .8605); K.plantita(.76, .14, .8605, .8, 'helecho'); });
-  K.nicho(9.62, 5.29, 0, { w: 1.1, d: .4 }); en(9.62, 5.29, 0, () => { K.toallas(.25, .2, 1.3065, 3); K.toallas(-.2, .2, 1.3065, 2, 'olivo'); K.toallas(.1, .2, 1.7265, 3, 'arena'); K.vasija(-.3, .2, 1.7265, .62, 'crudoCeramica', 0); });
-  K.regadera({ x0: 10.56, y0: 5.29, x1: 12.39, y1: 6.52, muro: 'E', muros: 'NOE', vidrios: [[10.572, 6.52, 11.5, 6.52]], alto: H2 }); K.botes(11.9, 5.29, 0, 1.1); K.wc(12.39, 7.3, P); K.tapeteBano(11.35, 6.95, .8, .5, 'olivo'); K.toallero(11.8, 8.17, PI, { w: .6 }); spots([[9.6, 5.8], [9.6, 7.7], [11.4, 7.85], [11.5, 5.9]]);
+  /* ---------- baño compartido: un solo espacio con lavabo doble y regadera abierta; el inodoro, en su gabinete ---------- */
+  const loza = (x, y, g, x0, x1, z1) => { K.revestir(x, y, g, x0, x1, 0, z1, { m: 'lozaJunta', g: .009 }); K.revestir(x, y, g, x0, x1, 0, z1, { m: 'lozaOlivo', g: .012, nx: Math.round((x1 - x0) / .2), nz: Math.round(z1 / .42), junta: .006 }); };   // azulejo de 20 × 42 con junta clara
+  loza(8.86, 5.29, 0, 0, 2.34, Z);   // de la esquina de la puerta hasta el vidrio de la regadera
+  K.lavabo(10.0, 5.303, 0, { w: 2.0, d: .5, n: 2, piedra: 'caliza', mueble: 'roble' }); [-.5, .5].forEach(d => K.espejo(10.0 + d, 5.303, 0, .74, 1.12, 1.86, { redondo: true }));
+  [-.98, 0, .98].forEach(d => K.colgante(10.0 + d, 5.5, { z: 1.62, techo: H2, r: .055 })); en(10.0, 5.303, 0, () => { K.jabonera(0, .13, .8605); K.plantita(-.9, .15, .8605, .9, 'helecho', 'terracotaC'); K.vela(.9, .14, .8605, .1, .034); });
+  K.regadera({ x0: 11.2, y0: 5.29, x1: 12.39, y1: 7.08, muro: 'E', vidrios: [[11.2, 5.31, 11.2, 6.4]], alto: H2, lluvia: .5 }); loza(11.2, 5.29, 0, 0, 1.19, Z); loza(12.39, 6.185, P, -.895, .895, Z); K.revestir(11.795, 7.08, PI, -.595, .595, 0, Z, { m: 'caliza' });
+  K.botes(11.75, 5.29, 0, 1.1, .014); K.toallero(8.86, 6.45, O, { w: .5, m: 'lino', m2: 'arena' }); K.tapeteBano(10.0, 6.12, 1.5, .5, 'crudo'); K.tapeteBano(10.8, 6.78, .6, .45, 'crudo');
+  K.nicho(10.24, 8.17, PI, { w: 1.02, d: .36 }); en(10.24, 8.17, PI, () => { K.toallas(.25, .18, 1.3065, 3); K.toallas(-.2, .18, 1.3065, 2, 'olivo'); K.toallas(.1, .18, 1.7265, 3, 'arena'); K.vasija(-.3, .18, 1.7265, .62, 'crudoCeramica', 0); });
+  K.revestir(12.39, 7.685, P, -.485, .485, 0, 1.2, { m: 'caliza' }); K.wc(12.375, 7.6, P); K.obra(12.39, 7.6, P, .42, .56, 1.55, 'ola', 'roble');
+  spots([[9.6, 7.0], [10.6, 7.0], [11.8, 5.75], [11.5, 7.65]]);
 
   /* ================== MÁSTER ================== */
   /* ---------- antesala y tocador ---------- */
@@ -67,7 +77,7 @@ export function amueblarPA(K, grupo) {
   K.sillon(7.3, 18.2, O, { w: .84, d: .82, tela: 'cuero' }); K.sillon(7.3, 19.16, O, { w: .84, d: .82, tela: 'cuero' }); K.lamparaPie(10.75, 17.35, { alto: 1.65, giro: 2.6 }); K.planta(6.28, 19.4, 1.25, { r: .22, h: .44, sem: 9 }); K.planta(12.02, 19.42, 1.05, { r: .2, h: .4, sem: 21 });
   K.barraMuro(12.39, 17.55, P, { w: 2.3, d: .5, alto: .9, n: 4, cubierta: 'caliza' }); K.revestir(12.39, 17.55, P, -1.15, 1.15, .902, H2 - .14, { nx: 2 }); K.repisa(12.375, 17.55, P, { w: 2.1, d: .24, z: 1.5 }); K.repisa(12.375, 17.55, P, { w: 2.1, d: .24, z: 1.88 });
   en(12.375, 17.55, P, () => { const z = .9005; K.cafetera(-.82, .22, z); K.charola(-.32, .22, z, .4, .26); [0, 1, 2].forEach(i => K.taza(-.42 + i * .11, .2, z + .0125, i % 2 ? 'terracotaC' : 'ceramica', i)); K.plantita(.9, .2, z, 1.1, 'helecho', 'terracotaC'); K.botella(.3, .16, z, .31, 'vino'); K.botella(.41, .18, z, .29, 'ambar'); [0, 1, 2].forEach(i => K.copa(.56 + i * .09, .2, z, .14)); K.lomos(-.98, -.3, .12, 1.533, { h: .24, sem: 51 }); K.vasija(.1, .12, 1.533, .7, 'crudoCeramica', 0); K.lomos(.35, .95, .12, 1.533, { h: .22, sem: 52 }); K.plantita(-.8, .12, 1.913, .9, 'poto'); K.libros(0, .12, 1.913, ['lomo1', 'lomo3'], .1); K.vasija(.7, .12, 1.913, .75, 'terracotaC', 1); });
-  K.cajillo(5.85, 16.76, 12.39, 19.83, H2, 'NSOE', .28); K.cortinas(9.1, 19.79, PI, 6.3, H2 - .14, .5); K.rejilla(9.1, 17.6, 2.2, 0, H2); spots([[7.0, 18.1], [9.3, 18.9], [11.4, 18.9], [11.4, 17.2]]);
+  K.cajillo(5.85, 16.76, 12.39, 19.83, H2, 'NSOE', .28); K.cortinas(9.1, 19.79, PI, 4.1, H2 - .14, .5); K.rejilla(9.1, 17.6, 2.2, 0, H2); spots([[7.0, 18.1], [9.3, 18.9], [11.4, 18.9], [11.4, 17.2]]);
 
   /* ---------- vestidor ---------- */
   K.closet(5.85, 13.72, O, { w: 3.7, h: H2 - .004, d: .58, n: 7, m: 'robleV', abierto: [0, 1, 3, 5] }); K.closet(7.99, 13.72, P, { w: 3.7, h: H2 - .004, d: .58, n: 7, m: 'robleV', abierto: [1, 3, 4, 6] }); K.espejo(6.92, 11.86, 0, .84, .1, 2.2); K.tapete(6.92, 13.9, .8, 2.9);

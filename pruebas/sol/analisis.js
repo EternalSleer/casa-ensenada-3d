@@ -11,8 +11,8 @@ import { SITIO, horizonte } from './sitio.js';
 export const CX = 6.245, CZ = 9.965, MESES = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], ALBEDO = .2, PASO = 10;
 /* Volúmenes cerrados por planta [x1, y1, x2, y2], sin huecos entre pisos: lo que mira hacia adentro de ellos no es fachada */
 const DENTRO = [[0, 2.8, [[1.43, 4.25, 12.49, 13.86], [1.43, 13.86, 5.82, 17.38], [9.03, 0, 12.49, 4.25]]],
-  [2.8, 5.6, [[1.43, 3.65, 12.49, 18.21], [5.79, 18.21, 12.49, 19.93], [7.56, 0, 12.49, 3.65]]],
-  [5.6, 8, [[5.79, 8.26, 12.49, 15.06], [7.56, 15.06, 12.49, 16.62]]]];
+  [2.8, 5.6, [[1.43, 4.25, 12.49, 18.21], [5.79, 18.21, 12.49, 19.93], [7.56, 0, 12.49, 4.25]]],
+  [5.6, 8, [[7.85, 9.5, 12.49, 11.8]]]];
 const adentro = (x, h, y) => DENTRO.some(([a, b, R]) => h >= a && h < b && R.some(r => x > r[0] && x < r[2] && y > r[1] && y < r[3]));
 const PUNTOS = [['norte', 0], ['oriente', 90], ['sur', 180], ['poniente', 270]], giro = a => ((a % 360) + 540) % 360 - 180;
 export const RUMBOS = PUNTOS.map(p => p[0]);

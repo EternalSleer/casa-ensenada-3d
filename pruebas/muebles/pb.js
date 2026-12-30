@@ -18,10 +18,9 @@ export function amueblarPB(K) {
   en(4.2, 6.66, 0, () => { K.charola(.2, -.16, .2905, .46, .32); K.ramas(.3, -.18, .303, .85, { tipo: 'olivo', m: 'terracotaC' }); K.vela(.1, -.12, .303, .09, .034); K.vela(.12, -.22, .303, .06, .03); K.libros(-.24, .18, .2905, ['lomo0', 'lomo1', 'lomo2'], .1); K.taza(-.22, .16, .361, 'crudoCeramica', 1); K.controlJuego(.26, .28, .2905, .4, 'negro'); });
   en(1.53, 6.22, O, () => { K.lomos(-1.75, -1.4, .3, .3205, { h: .24, sem: 3 }); K.plantita(-1.24, .2, .3205, 1.1, 'sansevieria'); K.cesta(1.6, .23, .3205, .17, .2, true); K.vela(1.2, .24, .3205, .16, .04, false); K.vela(1.3, .2, .3205, .11, .04, false); });
   K.sillon(2.95, 7.72, PI + .25, { w: .82, d: .8, tela: 'cuero', asiento: 'cuero' }); en(2.95, 7.72, PI + .25, () => decor(() => K.pluma('crudo', 0, -.12, .43, .42, .36, .14, .3, 0, 4))); K.mesita(3.62, 7.9, { r: .2, alto: .46 }); en(3.62, 7.9, 0, () => { K.libros(0, 0, .4605, ['lomo4', 'lomo3'], .3); K.taza(.02, .0, .51, 'terracotaC', 2); }); K.lamparaPie(2.3, 7.85, { alto: 1.6, giro: 2.2 });
-  en(4.445, 3.99, 0, () => { [-2.35, -1.5, .1, 1.55, 2.4].forEach((x, i) => K.plantita(x, .06, F1 + .001, [1.7, 1.3, 1.6, 1.35, 1.7][i], ['sansevieria', 'poto', 'helecho', 'poto', 'sansevieria'][i], i % 2 ? 'terracotaC' : 'crudoCeramica')); tira(-3.0, .3655, 3.0, .372, F1 - .03, F1 - .015); });   // plantas sobre la repisa del ventanal
   K.planta(1.98, 4.66, 1.0, { r: .18, h: .36, sem: 3 });
   K.anillo(4.55, 6.05, { R: .78, z: 3.25 });
-  K.cortinas(4.43, 4.352, 0, 5.5, H1 - .005, .3); K.cajillo(1.53, 3.75, 7.485, 8.2, 5.35, 'NE', .36); K.rejilla(4.5, 4.35, 2.4, 0, 5.35);
+  K.cortinas(4.43, 4.352, 0, 5.5, H1 - .005, .3); K.cajillo(1.53, 4.35, 7.485, 8.2, 5.35, 'NE', .36); K.rejilla(4.5, 4.95, 2.4, 0, 5.35);
   spots([[2.45, 5.1, 5.35], [2.45, 6.8, 5.35], [6.3, 7.3, 5.35], [3.1, 7.5, 5.35]]);
 
   /* ---------- comedor ---------- */
@@ -136,7 +135,6 @@ export function amueblarPB(K) {
   en(1.68, 19.83, PI, () => { caja('concPot', -.6, .0, .6, .62, -.02, .024, .003); [-.565, .565].forEach(x => caja('blanco', x - .03, .0, x + .03, .6, .024, 1.42, .004)); caja('blanco', -.61, .0, .61, .64, 1.42, 1.48, .004);
     ['verde', 'azulC', 'naranja'].forEach((l, i) => { const x = .35 - i * .35; K.contenedor(x, .32, .05, .33, .48, .88, 'grafito', l); [-.11, .11].forEach(q => disco('goma', x + q, .12, .024, .05, .05, .05, 16)); }); });
   K.planta(5.2, 19.45, .95, { r: .2, h: .44, sem: 11 });
-  C.semilla(9101, () => { C.palm(.5, 19.5, 1.9); C.palm(15.0, 22.0, 1.12); });
   [1.9, 5.2].forEach(x => K.aplique(x, 17.45, 0, 1.95, .3)); [15.2, 16.8].forEach(y => K.aplique(5.895, y, O, .32, .2));
 }
 
